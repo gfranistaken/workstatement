@@ -17,7 +17,9 @@ export const GET: APIRoute = async () => {
     '- [60-Second Format Selector](https://workstatement.com/guides/format-selector): Interactive wizard recommending SOO vs. PWS vs. SOW by maturity, control, and contract pricing.',
     '- [Government ↔ Commercial Rosetta Stone](https://workstatement.com/rosetta): Searchable crosswalk mapping FAR/DoD terms (CDRL, COR, PRS, QASP, CLIN, GRID) to Commercial B2B equivalents (SDRL, TPM, SLA, Stage-Gate, Background/Foreground IP).',
     '- [Project Domain Map](https://workstatement.com/taxonomy): 5-category, 16-archetype catalog of work statement structures.',
-    '- [Work Statement Builder & Red-Team Linter](https://workstatement.com/builder): 100% client-side Golden-Thread outline generator and draft auditor.',
+    '- [Atomic Clause Library](https://workstatement.com/clauses): Battle-tested clauses for Buyer review clocks, MOSA IP boundaries, AI zero-training mandates, Agile DoD, and OCI firewalls.',
+    '- [Annotated Red-Team Teardowns](https://workstatement.com/teardowns): Forensic dissections of real-world SOW/PWS disasters with 1-click surgical fixes.',
+    '- [Scope Engineering Studio (Builder, WS-LINT & RFP Shredder)](https://workstatement.com/builder): 100% client-side zero-egress .docx auditor, compliance matrix shredder, and Word/QASP compiler.',
     '',
     '## Sanitized Downloadable Templates (Gov FAR & Commercial B2B Editions)',
     ...templates.map(

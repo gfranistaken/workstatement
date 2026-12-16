@@ -14,13 +14,14 @@ import {
 
 function parseInline(text: string): TextRun[] {
   const runs: TextRun[] = [];
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = regex.exec(text)) !== null) {
     if (m.index > last) runs.push(new TextRun({ text: text.slice(last, m.index) }));
     const tok = m[0];
     if (tok.startsWith('**')) runs.push(new TextRun({ text: tok.slice(2, -2), bold: true }));
+    else if (tok.startsWith('`')) runs.push(new TextRun({ text: tok.slice(1, -1), font: 'Courier New' }));
     else runs.push(new TextRun({ text: tok.slice(1, -1), italics: true }));
     last = regex.lastIndex;
   }
@@ -47,7 +48,7 @@ export async function compileMarkdownToDocxBlob(markdown: string): Promise<Blob>
         i++;
       }
       const rows = tableLines
-        .filter((l) => !/^\|\s*[-:]+/.test(l))
+        .filter((l) => !/^\|\s*(?::?-{2,}:?\s*\|)+$/.test(l.trim()))
         .map((l) =>
           l
             .replace(/^\|/, '')
@@ -83,7 +84,9 @@ export async function compileMarkdownToDocxBlob(markdown: string): Promise<Blob>
                         },
                         children: [
                           new Paragraph({
-                            children: [new TextRun({ text: cell, bold: rIdx === 0, size: 19 })],
+                            children: rIdx === 0
+                              ? [new TextRun({ text: cell.replace(/\*\*|`/g, ''), bold: true, size: 19 })]
+                              : parseInline(cell),
                             spacing: { before: 60, after: 60 },
                           }),
                         ],

@@ -1,4 +1,4 @@
-import JSZip from 'jszip';
+// JSZip is dynamically imported inside extractDocxText to keep /builder initial JS tiny
 
 export type DocFormat = 'SOO' | 'SOW' | 'PWS';
 export type PricingMode = 'FFP' | 'COST' | 'TM';
@@ -52,20 +52,20 @@ export interface ShredResult {
 
 /**
  * 100% Local Browser-Native .docx OOXML Extractor (Zero Network Egress — CUI/ITAR Safe)
+ * Scans word/document.xml + word/header*.xml + word/footer*.xml (CUI banners) + <w:sdtContent>.
  */
 export async function extractDocxText(buffer: ArrayBuffer): Promise<string> {
+  if (buffer.byteLength > 25 * 1024 * 1024) {
+    throw new Error('File exceeds 25 MB local browser safety limit.');
+  }
+  const JSZip = (await import('jszip')).default;
   const zip = await JSZip.loadAsync(buffer);
   const docXmlFile = zip.file('word/document.xml');
   if (!docXmlFile) {
     throw new Error('Invalid .docx file: missing word/document.xml');
   }
-  const xmlText = await docXmlFile.async('string');
-  const parser = new DOMParser();
-  const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-  const body = xmlDoc.getElementsByTagNameNS('*', 'body')[0];
-  if (!body) return '';
 
-  const blocks: string[] = [];
+  const parser = new DOMParser();
 
   function extractText(el: Element): string {
     const chunks: string[] = [];
@@ -73,6 +73,7 @@ export async function extractDocxText(buffer: ArrayBuffer): Promise<string> {
       if (node.nodeType === 1) {
         const elem = node as Element;
         const ln = elem.localName;
+        if (ln === 'Fallback') return; // Avoid duplicating mc:AlternateContent Choice + Fallback
         if (ln === 't') {
           chunks.push(elem.textContent || '');
           return;
@@ -92,22 +93,51 @@ export async function extractDocxText(buffer: ArrayBuffer): Promise<string> {
     return chunks.join('').trim();
   }
 
-  Array.from(body.children).forEach((child) => {
-    if (child.localName === 'p') {
-      const txt = extractText(child);
-      if (txt) blocks.push(txt);
-    } else if (child.localName === 'tbl') {
-      const rows = Array.from(child.getElementsByTagNameNS('*', 'tr'));
-      rows.forEach((tr) => {
-        const cells = Array.from(tr.getElementsByTagNameNS('*', 'tc')).map((tc) =>
-          extractText(tc).replace(/\|/g, '/')
-        );
-        if (cells.some(Boolean)) {
-          blocks.push(`| ${cells.join(' | ')} |`);
-        }
-      });
+  function parseContainer(container: Element, out: string[]) {
+    Array.from(container.children).forEach((child) => {
+      if (child.localName === 'p') {
+        const txt = extractText(child);
+        if (txt) out.push(txt);
+      } else if (child.localName === 'sdt') {
+        const content = child.getElementsByTagNameNS('*', 'sdtContent')[0];
+        if (content) parseContainer(content, out);
+      } else if (child.localName === 'tbl') {
+        const rows = Array.from(child.children).filter((c) => c.localName === 'tr');
+        rows.forEach((tr) => {
+          const cells = Array.from(tr.children)
+            .filter((c) => c.localName === 'tc')
+            .map((tc) =>
+              Array.from(tc.getElementsByTagNameNS('*', 'p'))
+                .map((p) => extractText(p))
+                .filter(Boolean)
+                .join(' ')
+                .replace(/\|/g, '/')
+            );
+          if (cells.some(Boolean)) out.push(`| ${cells.join(' | ')} |`);
+        });
+      }
+    });
+  }
+
+  const blocks: string[] = [];
+
+  // Scan Word headers & footers first so CUI/FOUO/Distribution banners are caught by WS-010
+  const hfNames = Object.keys(zip.files).filter((n) => /^word\/(header|footer)\d*\.xml$/i.test(n));
+  for (const name of hfNames) {
+    const xmlStr = await zip.file(name)!.async('string');
+    const hfDoc = parser.parseFromString(xmlStr, 'application/xml');
+    if (hfDoc.getElementsByTagName('parsererror').length === 0 && hfDoc.documentElement) {
+      parseContainer(hfDoc.documentElement, blocks);
     }
-  });
+  }
+
+  const xmlText = await docXmlFile.async('string');
+  const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+  if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+    throw new Error('Malformed XML inside word/document.xml');
+  }
+  const body = xmlDoc.getElementsByTagNameNS('*', 'body')[0];
+  if (body) parseContainer(body, blocks);
 
   return blocks.join('\n');
 }
@@ -168,7 +198,9 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
   lines.forEach((line, idx) => {
     const ll = line.toLowerCase();
     for (const w of WEASEL_TERMS) {
-      const re = new RegExp(`\\b${w.term.replace('.', '\\.')}\\b`, 'i');
+      const escaped = w.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const endBoundary = /\w$/.test(w.term) ? '\\b' : '(?!\\w)';
+      const re = new RegExp(`\\b${escaped}${endBoundary}`, 'i');
       if (re.test(ll)) {
         if (!hitWeasels.includes(w.term)) hitWeasels.push(w.term);
         weaselLines.add(idx + 1);
@@ -327,7 +359,7 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
 
   // 6. WS-006: Missing Buyer Review Turnaround Clock
   if (allIdCounts.size > 0 || /\bdeliverable|submittal|approval\b/i.test(text)) {
-    const hasClock = /\b\d+\s+(business|calendar|working)\s+days?\b/i.test(text);
+    const hasClock = /\b(?:\d+|\(\d+\))\s+(business|calendar|working)\s+days?\b|\bA\s*\(\d+d\)/i.test(text);
     if (!hasClock) {
       deductions += 8;
       findings.push({
@@ -406,10 +438,10 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
     }
   }
 
-  // 10. WS-010: CUI / OPSEC & Sanitization Scrubber
+  // 10. WS-010: CUI / OPSEC & Sanitization Scrubber (avoids false positives on "secret-detection" or policy mentions)
   const opsecHits: string[] = [];
-  if (/\b(CUI|FOUO|DISTRO\s+[B-F]|DISTRIBUTION\s+STATEMENT\s+[B-F]|ITAR|NOFORN|SECRET)\b/i.test(text)) {
-    opsecHits.push('CUI / FOUO / Distribution / Export Control marking');
+  if (/\b(CUI\s*\/\/|\/\/\s*CUI|FOUO|DISTRO\s+[B-F]|DISTRIBUTION\s+STATEMENT\s+[B-F]|NOFORN|TOP\s+SECRET|SECRET\s*\/\/)\b/.test(text)) {
+    opsecHits.push('CUI / FOUO / Distribution / Classification banner');
   }
   if (/\b\d{4}-\d{2}-\d{3}-\d{4}\b/.test(text)) {
     opsecHits.push('National Stock Number (NSN)');

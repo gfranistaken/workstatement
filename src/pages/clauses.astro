@@ -8,7 +8,7 @@ const clauses = [
     category: 'Governance & Schedule',
     formats: ['SOW', 'PWS'],
     why: 'Prevents Buyer-Caused Delay & Unabsorbed Overhead claims when an engineering review stalls silently in a COR/TPM inbox.',
-    gov: `For all Deliverables designated Approval ("A") in Exhibit A (CDRL), the Government Program Team shall provide consolidated written approval or specific defect comments within ten (10) business days of receipt. Failure to respond within the review window shall automatically trigger a day-for-day schedule adjustment without equitable price increase unless critical path impact is formally validated by the Contracting Officer (CO).`,
+    gov: `For all Deliverables designated Approval ("A") in Exhibit A (CDRL), the Government Program Team shall provide consolidated written approval or specific defect comments within ten (10) business days of receipt. Where Buyer review delay beyond ten (10) business days demonstrably impacts the IMS critical path (exhausting total float), the Contracting Officer (CO) will execute a bilateral schedule modification (FAR 43.103) extending impacted milestones day-for-day.`,
     comm: `For all Deliverables designated Formal Approval in the Supplier Data Requirements List (SDRL), the Customer Core Team shall provide consolidated written sign-off or actionable defect notes within ten (10) business days of receipt. Any Buyer review overrun beyond ten (10) business days automatically extends dependent downstream milestone dates day-for-day without penalty to Supplier.`,
   },
   {
@@ -17,7 +17,7 @@ const clauses = [
     category: 'IP & Data Rights',
     formats: ['SOO', 'SOW', 'PWS'],
     why: 'Separates vendor proprietary internals ("secret sauce") from open Form-Fit-Function interfaces so the Buyer can re-compete sustainment in Year 3.',
-    gov: `The Contractor shall segregate proprietary Background/Limited Rights designs at the lowest practicable subassembly level and deliver all external mechanical, electrical, thermal, and diagnostic Interface Control Documents (ICDs) with Unlimited Rights (DFARS 252.227-7013). Upfront Government Rights in Data (GRID) assertions shall be submitted prior to contract award; unasserted technical data shall default to Unlimited Rights.`,
+    gov: `The Contractor shall segregate proprietary Background/Limited Rights designs at the lowest practicable subassembly level and deliver all external mechanical, electrical, thermal, and diagnostic Interface Control Documents (ICDs) with Unlimited Rights (DFARS 252.227-7013). Pre-award Government Rights in Data (GRID) assertions shall be submitted per DFARS 252.227-7017 in Section H/K prior to award; any post-award additions require written CO approval for inadvertent omissions prior to delivery per DFARS 252.227-7013(e).`,
     comm: `Supplier retains ownership of pre-existing Background IP isolated at the internal module level, provided that all external Form-Fit-Function mechanical, electrical, and API Interface Specifications are delivered as Buyer-owned Foreground IP (or perpetual, royalty-free, transferable license) sufficient to enable third-party integration and competitive follow-on procurement.`,
   },
   {
@@ -71,7 +71,7 @@ const clauses = [
     category: 'Advisory & SETA',
     formats: ['SOW'],
     why: 'Protects advisory contracts from illegal personal-services conversion and disqualifies advisory firms from unfairly bidding prime hardware/software work.',
-    gov: `This effort is strictly a Non-Personal Services contract (FAR 37.104). Contractor personnel shall not perform inherently governmental functions, direct Government employees, or obligate funds. The Contractor and its affiliates shall execute an Organizational Conflict of Interest (OCI) firewall (FAR Subpart 9.5) barring participation as a prime or subcontractor on hardware/software competitions supported under this SOW for 24 months post-completion.`,
+    gov: `This effort is strictly a Non-Personal Services contract (FAR 37.104). Contractor personnel shall not perform inherently governmental functions, direct Government employees, or obligate funds. The Contractor and its affiliates shall execute an Organizational Conflict of Interest (OCI) firewall (FAR Subpart 9.5) barring participation as a prime or subcontractor on hardware/software competitions supported under this SOW through contract award of those follow-on acquisitions.`,
     comm: `Consultant operates strictly as an independent advisor without authority to bind Customer, direct Customer employees, or approve vendor invoices. Consultant shall maintain an ethical firewall and disclose any commercial partnerships or reseller incentives with vendors evaluated under this engagement.`,
   },
 ];

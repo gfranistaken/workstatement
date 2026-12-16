@@ -28,8 +28,8 @@ order: 7
 ### 3.0 Performance Requirements
 
 #### 3.1 Authorization Package & ATO / Certification Readiness (WBS 1.1)
-**Required Result:** Produce and maintain a complete, audit-ready Authorization Package (System Security Plan, Control Traceability Matrix, Continuous Monitoring Plan, and POA&M) in native OSCAL/eMASS/GRC format (**DLV-01**) achieving full Authorization to Operate (ATO) or ISO/SOC 2 certification without unmitigated High findings.
-**Performance Standard:** 100% control evidence completeness prior to Independent Assessment; zero (0) overdue Critical/High POA&M milestones.
+**Required Result:** Produce and maintain a complete, audit-ready Authorization Package (System Security Plan, Control Traceability Matrix, Continuous Monitoring Plan, and POA&M) in native OSCAL/eMASS/GRC format (**DLV-01**) ready for Independent Assessment and Authorizing Official (AO) review. *(Note: The Government AO owns final ATO authorization timelines; Contractor accountability is strictly bounded to package completeness, zero overdue Contractor-owned POA&Ms, and remediation speed.)*
+**Performance Standard:** 100% control evidence completeness prior to Independent Assessment; zero (0) overdue Critical/High Contractor-owned POA&M milestones; Buyer will return formal package review comments within ten (10) business days.
 
 #### 3.2 Continuous Vulnerability Management & Patch Compliance (WBS 1.2)
 **Required Result:** Operate automated authenticated scanning across 100% of in-scope cloud, container, and endpoint assets, publishing live risk dashboards and monthly Vulnerability & SBOM Compliance Reports (**DLV-02**).
@@ -67,4 +67,4 @@ order: 7
 | PO-1 | CISA KEV / Critical Remediation | 100% within 7 days (KEV) / 15 days (Crit) | Automated Scanner Audit | 5% monthly fee credit |
 | PO-2 | P1 Threat Detection & Containment | MTTA ≤ 15 min; MTTC ≤ 60 min (≥98%) | SIEM Timestamp Audit | 5% credit per P1 miss |
 | PO-3 | Asset Scan Coverage | ≥99% of active CMDB assets scanned weekly | Cloud/EDR Inventory Diff | 2% monthly fee credit |
-| PO-4 | ATO / Certification Maintenance | Zero lapsed authorizations or overdue High POA&Ms | Quarterly GRC Audit | Hold milestone / CPARS |
+| PO-4 | ATO Package & POA&M Hygiene | 100% audit-ready OSCAL evidence; zero overdue Contractor High POA&Ms | Quarterly GRC Audit | Hold milestone / CPARS |

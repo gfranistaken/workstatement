@@ -53,13 +53,21 @@ import DocsLayout from '../layouts/DocsLayout.astro';
           id="b-archetype"
           class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
+          <option value="rd-concept-exploration">R&amp;D &amp; Concept Exploration</option>
           <option value="hardware-redesign">Hardware Subsystem Redesign</option>
+          <option value="system-integration-lrip">System Integration &amp; LRIP</option>
           <option value="build-to-print-manufacturing">Build-to-Print Manufacturing</option>
           <option value="agile-software-devsecops">Agile Software &amp; DevSecOps</option>
+          <option value="cots-saas-integration">Enterprise COTS / SaaS Integration</option>
           <option value="ai-ml-engineering">Data &amp; AI/ML Engineering</option>
+          <option value="cybersecurity-rmf-ato">Cybersecurity, RMF ATO &amp; SOC</option>
           <option value="depot-mro-sustainment">Depot MRO &amp; Sustainment</option>
           <option value="it-managed-services">IT Managed Services &amp; NOC/SOC</option>
+          <option value="logistics-3pl-supply-chain">Logistics, Warehousing &amp; 3PL</option>
           <option value="engineering-advisory">Engineering &amp; Advisory (SETA)</option>
+          <option value="independent-vv-testing">Independent V&amp;V &amp; Certification</option>
+          <option value="training-curriculum-delivery">Training Curriculum &amp; Delivery</option>
+          <option value="ae-design-environmental">A-E Design &amp; Environmental</option>
           <option value="design-build-facility">Design-Build Facility Mod</option>
         </select>
       </div>
@@ -340,7 +348,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 
   <script>
     import { extractDocxText, runWsLint, shredRfp, type DocFormat, type PricingMode, type ShredResult } from '../lib/ws-lint';
-    import { compileMarkdownToDocxBlob } from '../lib/docx-client';
+    // docx-client is dynamically imported on download click to keep /builder initial JS fast
 
     // ================= TAB SWITCHING =================
     const tabBuilder = document.getElementById('studio-tab-builder')!;
@@ -421,6 +429,14 @@ import DocsLayout from '../layouts/DocsLayout.astro';
     };
 
     const archCore: Record<string, { title: string; modules: Array<{ title: string; dlv: string[] }> }> = {
+      'rd-concept-exploration': {
+        title: 'Clean-Sheet System R&D & Concept Exploration',
+        modules: [
+          { title: 'Architecture Trade Study & Modeling', dlv: ['DLV-01', 'Architecture Trade Study & M&S Package', 'Month 4', 'Buyer Approval'] },
+          { title: 'Benchtop Proof-of-Concept Prototype', dlv: ['DLV-02', 'TRL 4 Benchtop Demo & Test Data', 'Month 12', 'Buyer Review'] },
+          { title: 'Open Interface & Transition Roadmap', dlv: ['DLV-03', 'Draft Open ICD & EMD Transition Plan', 'Final Gate', 'Buyer Approval'] },
+        ],
+      },
       'hardware-redesign': {
         title: 'Hardware Subsystem Redesign & Prototyping',
         modules: [
@@ -428,6 +444,66 @@ import DocsLayout from '../layouts/DocsLayout.astro';
           { title: 'Prototype Fabrication & Iterative T&E', dlv: ['DLV-02', 'Prototype Test & Evaluation Report', 'PTA - 5 Bus. Days', 'Buyer Approval'] },
           { title: 'Detailed Product Design & Qualification', dlv: ['DLV-03', 'Qualification Test Report & Final TDP', 'PRR - 10 Bus. Days', 'Buyer Approval'] },
           { title: 'Program Management & Integrated Master Schedule', dlv: ['DLV-04', 'Integrated Master Schedule (IMS)', 'Monthly (5th Bus. Day)', 'Info / Review'] },
+        ],
+      },
+      'system-integration-lrip': {
+        title: 'Full-Scale System Integration, Qualification & LRIP',
+        modules: [
+          { title: 'Qualification Unit Integration & Build', dlv: ['DLV-01', 'Integration Readiness Package', 'TRR - 10 Bus. Days', 'Buyer Approval'] },
+          { title: 'Environmental & EMI Qualification Testing', dlv: ['DLV-02', 'Qualification Test Plan & Final Report', 'FCA - 10 Bus. Days', 'Buyer Approval'] },
+          { title: 'FCA / PCA & Level-3 Product TDP', dlv: ['DLV-03', 'Final Level-3 Product TDP & Open ICD', 'PCA + 10 Bus. Days', 'Buyer Approval'] },
+          { title: 'AS9102 FAI & LRIP Lot Delivery', dlv: ['DLV-04', 'FAI Pack & Lot Certificates of Conformance', 'Per Lot Shipment', 'Buyer Acceptance'] },
+        ],
+      },
+      'cots-saas-integration': {
+        title: 'Enterprise COTS / SaaS Implementation & Integration',
+        modules: [
+          { title: 'Discovery, Fit-Gap & Solution Blueprint', dlv: ['DLV-01', 'Solution Architecture & Fit-Gap Blueprint', 'Week 4', 'Buyer Approval'] },
+          { title: 'Tenant Configuration & API Integrations', dlv: ['DLV-02', 'Configured Tenants & API Integration Repo', 'Week 10', 'Buyer Approval'] },
+          { title: 'Data Cleansing & 100% Reconciled Migration', dlv: ['DLV-03', 'Data Migration Reconciliation Audit', 'Cutover - 5d', 'Buyer Approval'] },
+          { title: 'UAT, Cutover & 30-Day Hypercare', dlv: ['DLV-04', 'Cutover Runbook & Ops Handover Pack', 'Go-Live + 30d', 'Buyer Approval'] },
+        ],
+      },
+      'cybersecurity-rmf-ato': {
+        title: 'Cybersecurity Operations, RMF ATO & Compliance',
+        modules: [
+          { title: 'RMF / OSCAL Authorization Package', dlv: ['DLV-01', 'Living SSP, OSCAL Evidence & POA&M', 'Baseline + Monthly', 'Buyer Approval'] },
+          { title: 'Continuous Vulnerability & KEV Remediation', dlv: ['DLV-02', 'Vulnerability & SBOM Compliance Pack', 'Monthly (3rd Bus. Day)', 'Info / Review'] },
+          { title: 'Adversarial Penetration Testing & Retest', dlv: ['DLV-03', 'Pen-Test & Retest Verification Report', 'Semi-Annual', 'Buyer Approval'] },
+          { title: '24/7 MDR / SOC & Incident Response', dlv: ['DLV-04', 'Security Incident & Post-Mortem Report', '≤72h Post-P1/P2', 'Buyer Approval'] },
+        ],
+      },
+      'logistics-3pl-supply-chain': {
+        title: 'Logistics, Supply Chain, Warehousing & 3PL',
+        modules: [
+          { title: 'Inbound Receiving & Dock-to-Stock', dlv: ['DLV-01', 'Daily Inbound Receipt & OS&D Feed', 'Daily', 'Info / Review'] },
+          { title: 'Inventory Control & Cycle Counting', dlv: ['DLV-02', 'Inventory Accuracy & Shelf-Life Report', 'Monthly', 'Buyer Approval'] },
+          { title: 'Order Fulfillment, PHS&T & Distribution', dlv: ['DLV-03', 'OTIF Fulfillment & Carrier Scorecard', 'Monthly', 'Info / Review'] },
+          { title: 'Reverse Logistics & Hazmat Compliance', dlv: ['DLV-04', 'Hazmat Compliance & Quarantine Audit', 'Quarterly', 'Buyer Approval'] },
+        ],
+      },
+      'independent-vv-testing': {
+        title: 'Independent V&V & Accredited Certification Testing',
+        modules: [
+          { title: 'Independent Test Plan & RVTM Audit', dlv: ['DLV-01', 'Independent Test Plan & RVTM', 'TRR - 10 Bus. Days', 'Buyer Approval'] },
+          { title: 'Accredited ISO 17025 Lab Execution', dlv: ['DLV-02', 'Test Discrepancy / Anomaly Reports', '≤24h of Event', 'Info / Review'] },
+          { title: 'Final Accredited Report & Cert Dossier', dlv: ['DLV-03', 'Accredited Test Report & Raw CSV', 'Test End + 10d', 'Buyer Approval'] },
+        ],
+      },
+      'training-curriculum-delivery': {
+        title: 'Technical Training Curriculum & Competency Delivery',
+        modules: [
+          { title: 'Job Task Analysis & Learning Blueprint', dlv: ['DLV-01', 'Training Program Plan & JTA Matrix', 'Award + 20d', 'Buyer Approval'] },
+          { title: 'Courseware, Labs & SCORM/xAPI Source', dlv: ['DLV-02', 'Native Editable Courseware & SCORM Pack', 'Pilot - 15d', 'Buyer Approval'] },
+          { title: 'Pilot Validation & Operational Cohorts', dlv: ['DLV-03', 'Cohort Exam Scores & Effectiveness Report', 'Cohort End + 5d', 'Info / Review'] },
+        ],
+      },
+      'ae-design-environmental': {
+        title: 'Architect-Engineering (A-E) Design & Environmental',
+        modules: [
+          { title: 'Site Survey, Geotech & NEPA Permitting', dlv: ['DLV-01', 'Site Investigation & Permitting Matrix', 'Week 6', 'Buyer Approval'] },
+          { title: '35% / 65% / 95% / 100% Stamped Design & BIM', dlv: ['DLV-02', 'Stamped Design Submittals & Cost Estimate', 'Per Gate', 'Buyer Approval'] },
+          { title: 'Bid RFI Support & Optional Title II Oversight', dlv: ['DLV-03', 'Record As-Built BIM & Drawings', 'Closeout', 'Buyer Approval'] },
         ],
       },
       'build-to-print-manufacturing': {
@@ -565,16 +641,21 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         lines.push(``);
       });
 
-      lines.push(`## 3.0 Synchronized Work Breakdown Structure (WBS)`);
-      lines.push(`| WBS Code | Section | Work Package Title | Linked Deliverable |`);
-      lines.push(`| --- | --- | --- | --- |`);
-      allMods.forEach((m) => lines.push(`| ${m.code} | ${m.sec} | ${m.title} | ${m.dlv[0]} |`));
-      lines.push(``);
+      if (fmt !== 'SOO') {
+        lines.push(`## 3.0 Synchronized Work Breakdown Structure (WBS)`);
+        lines.push(`| WBS Code | Section | Work Package Title | Linked Deliverable |`);
+        lines.push(`| --- | --- | --- | --- |`);
+        allMods.forEach((m) => lines.push(`| ${m.code} | ${m.sec} | ${m.title} | ${m.dlv[0]} |`));
+        lines.push(``);
 
-      lines.push(`## 4.0 ${r.dlvList}`);
-      lines.push(`| ID | Deliverable Title | WBS | Due / Cadence | Approval Authority |`);
-      lines.push(`| --- | --- | --- | --- | --- |`);
-      allMods.forEach((m) => lines.push(`| ${m.dlv[0]} | ${m.dlv[1]} | ${m.code} | ${m.dlv[2]} | ${m.dlv[3]} |`));
+        lines.push(`## 4.0 ${r.dlvList}`);
+        lines.push(`| ID | Deliverable Title | WBS | Due / Cadence | Approval Authority |`);
+        lines.push(`| --- | --- | --- | --- | --- |`);
+        allMods.forEach((m) => lines.push(`| ${m.dlv[0]} | ${m.dlv[1]} | ${m.code} | ${m.dlv[2]} | ${m.dlv[3]} |`));
+      } else {
+        lines.push(`## 3.0 Offeror Proposal Instructions`);
+        lines.push(`In response to this SOO, Offerors shall propose their tailored Statement of Work (SOW) or Performance Work Statement (PWS), Contract WBS (CWBS), Integrated Master Schedule (IMS), and ${r.dlvList} aligned to the objectives above.`);
+      }
 
       if (fmt === 'PWS') {
         lines.push(``);
@@ -663,11 +744,18 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       setTimeout(() => (btn.textContent = orig), 1600);
     });
 
+    function safeCsvCell(v: unknown) {
+      let s = String(v ?? '');
+      if (/^[=+\-@]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
     document.getElementById('b-dl-docx')!.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
       const orig = btn.textContent;
       btn.textContent = 'Compiling .docx…';
       try {
+        const { compileMarkdownToDocxBlob } = await import('../lib/docx-client');
         const blob = await compileMarkdownToDocxBlob(lastMarkdown);
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -685,6 +773,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       const orig = btn.textContent;
       btn.textContent = 'Compiling QASP…';
       try {
+        const { compileMarkdownToDocxBlob } = await import('../lib/docx-client');
         const blob = await compileMarkdownToDocxBlob(lastQaspMarkdown);
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -763,7 +852,10 @@ Appendix B: Deliverables
     }
 
     lFileInput.addEventListener('change', () => {
-      if (lFileInput.files?.[0]) handleFile(lFileInput.files[0]);
+      if (lFileInput.files?.[0]) {
+        handleFile(lFileInput.files[0]);
+        lFileInput.value = '';
+      }
     });
 
     lDropzone.addEventListener('dragover', (e) => {
@@ -907,7 +999,7 @@ Appendix B: Deliverables
         'Req ID,Section,Line,Actor,Risk Flag,Requirement Text,Compliance Status (Y/N/Partial),Proposal Reference',
         ...lastShred.requirements.map((r) =>
           [r.reqId, r.section, r.line, r.actor, r.riskTag, r.text, '', '']
-            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .map(safeCsvCell)
             .join(',')
         ),
       ].join('\n');

@@ -35,11 +35,36 @@ function parseFrontmatter(raw) {
  * Strip website-only guidance callouts so downloaded .docx / .md are 100% solicitation-ready.
  */
 function stripWebsiteMeta(body) {
-  return body
-    .replace(/<!-- ws-meta-start -->[\s\S]*?<!-- ws-meta-end -->\s*/g, '')
-    .replace(/^- \*\*Archetype:\*\*.*\n?/gm, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+  const lines = body.split(/\r?\n/);
+  const out = [];
+  let skippingBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.includes('<!-- ws-meta-start -->')) {
+      skippingBlock = true;
+      continue;
+    }
+    if (line.includes('<!-- ws-meta-end -->')) {
+      skippingBlock = false;
+      continue;
+    }
+    if (skippingBlock) continue;
+
+    // Strip any website-only guidance callouts or tailoring toggle sections
+    if (/workstatement\.com|Practitioner (Guidance Box|Callout)|Improvements Over Raw Reference File|Tailoring Toggles|Usage Note for Website|Illustrative Scenario:/i.test(line)) {
+      // Skip following bullet list belonging to this website callout
+      while (i + 1 < lines.length && (/^\s*[-*]\s+/.test(lines[i + 1]) || lines[i + 1].trim() === '')) {
+        if (lines[i + 1].trim() === '' && i + 2 < lines.length && !/^\s*[-*]\s+/.test(lines[i + 2])) break;
+        i++;
+      }
+      continue;
+    }
+    if (/^- \*\*Archetype:\*\*/i.test(line)) continue;
+    out.push(line);
+  }
+
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 /**
@@ -105,7 +130,7 @@ function parseInlineRuns(text) {
 
 function parseTableBlock(lines) {
   return lines
-    .filter((l) => !/^\|\s*[-:]+/.test(l))
+    .filter((l) => !/^\|\s*(?::?-{2,}:?\s*\|)+$/.test(l.trim()))
     .map((l) =>
       l
         .replace(/^\|/, '')
@@ -184,13 +209,9 @@ function buildDocxFromMarkdown(title, meta, body, sectorLabel) {
                       },
                       children: [
                         new Paragraph({
-                          children: [
-                            new TextRun({
-                              text: cell,
-                              bold: rIdx === 0,
-                              size: 19,
-                            }),
-                          ],
+                          children: rIdx === 0
+                            ? [new TextRun({ text: cell.replace(/\*\*|`/g, ''), bold: true, size: 19 })]
+                            : parseInlineRuns(cell).map((r) => r),
                           spacing: { before: 60, after: 60 },
                         }),
                       ],
@@ -265,7 +286,8 @@ function toCsv(rows) {
     .map((r) =>
       r
         .map((cell) => {
-          const s = String(cell ?? '');
+          let s = String(cell ?? '');
+          if (/^[=+\-@]/.test(s)) s = `'${s}`;
           return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
         })
         .join(',')

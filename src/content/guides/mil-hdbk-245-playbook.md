@@ -18,9 +18,11 @@ One of the fastest ways to trigger a bid protest or post-award dispute is puttin
 | Contract Section | Commercial Equivalent | What BELONGS Here | What NEVER Belongs Here |
 | --- | --- | --- | --- |
 | **Section B (CLINs)** | Pricing & Fee Schedule | Pricing structure (FFP/CPIF/T&M), quantities, severable vs. non-severable funding lines. | Detailed technical tasks or design tolerances. |
-| **Section C (SOW / PWS / SOO)** | Technical Scope Exhibit | Contractor tasks, engineering reviews, outcomes, WBS alignment, and CDRL/SDRL pointers. | Pricing terms, delivery addresses, legal FAR/MSA clauses, or product design tolerances. |
+| **Section C (SOW / PWS)** | Technical Scope Exhibit | Contractor tasks, engineering reviews, outcomes, WBS alignment, and CDRL/SDRL pointers. *(Note: A solicitation SOO sits in Section J and is replaced by the negotiated SOW/PWS in Section C at award.)* | Pricing terms, delivery addresses, legal FAR/MSA clauses, or product design tolerances. |
+| **Section E (Inspection & Acceptance)** | Acceptance & Audit | Quality Assurance Surveillance Plan (QASP) reference, FAR Part 46 inspection/acceptance rules, DD Form 250 / WAWF acceptance. | Engineering task steps or pricing ceilings. |
 | **Section F (Deliveries)** | Schedule & Acceptance | Period of performance, place of delivery, F.O.B. terms, shipping milestones. | Engineering methodology or data format specs. |
 | **Section H (Special Clauses)** | Special Terms / IP Rider | OCI firewalls, key personnel clauses, GFP/GFE liability, special IP/GRID provisions. | Routine engineering task steps. |
+| **Section J (Attachments)** | Technical Exhibits | Solicitation SOO, System Performance Specification, WBS & Dictionary, QASP, GFP/GFI Schedule. | Contractual pricing CLINs. |
 | **Exhibit A (CDRL / DD 1423)** | Supplier Data List (SDRL) | Deliverable titles, DID numbers, Block 16 tailoring, Approval (`A`) vs Info (`I`) codes, due dates. | New un-tasked engineering work not cited in Section C. |
 | **Sections L & M** | RFP Instructions & Scoring | Proposal page limits, required volumes, and Best-Value evaluation factors. | Hidden post-award requirements missing from Section C. |
 
@@ -50,9 +52,9 @@ Ordering a Data Item Description (DID) **"untailored"** forces the contractor to
 | **`DI-MGMT-81334D`** | Contract Work Breakdown Structure (CWBS) | Static Word tables that drift from IMS. | *"Deliver in Contractor native Excel/XML format aligned to MIL-STD-881F Level 3; WBS Dictionary required for Level 3+ only."* |
 | **`DI-MGMT-81861C`** | Integrated Program Management Data & Analysis (IPMDAR) | Full EVMS imposed on small FFP/prototyping contracts. | *"Tailor to Schedule Submittal (IMS in native MS Project .mpp/.xml) and monthly Variance Narrative only; full ANSI/EIA-748 EVMS certification waived."* |
 | **`DI-SESS-81000F`** | Product Engineering Design Data & TDP | Vendor delivers flattened PDFs instead of native CAD. | *"Deliver Level 2/3 Developmental TDP in native editable 3D CAD (STEP AP242 + native) and native schematic/BOM files; PDF-only submittals rejected."* |
-| **`DI-MGMT-81453B`** | Data Accession List (DAL) | Ordering 30 separate monthly status CDRLs. | *"Contractor internal working artifacts shall be indexed monthly in the DAL and made available via live digital repository within 5 business days of request."* |
+| **`DI-MGMT-81453C`** | Data Accession List (DAL) | Ordering 30 separate monthly status CDRLs. | *"Contractor internal working artifacts shall be indexed monthly in the DAL and made available via live digital repository within 5 business days of request."* |
 | **`DI-NDTI-80566A`** | Test Plan / Test Procedure | Unbounded review cycles delaying test readiness. | *"Contractor format acceptable provided 100% requirements-to-test traceability matrix is included; Buyer approval clock is 10 business days."* |
-| **`DI-SAFT-80101C`** | System Safety Hazard Analysis Report (SSHA) | Exhaustive MIL-STD-882E paperwork for COTS enclosures. | *"Limit formal hazard tracking to Catastrophic (Cat I) and Critical (Cat II) severity hazards; deliver via living Hazard Tracking System export."* |
+| **`DI-SAFT-80101D`** | System Safety Hazard Analysis Report (SSHA) | Exhaustive MIL-STD-882E paperwork for COTS enclosures. | *"Limit formal hazard tracking to Catastrophic (Cat I) and Critical (Cat II) severity hazards; deliver via living Hazard Tracking System export."* |
 
 ---
 

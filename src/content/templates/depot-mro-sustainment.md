@@ -20,7 +20,7 @@ order: 6
 
 - **Practitioner Callout for workstatement.com — Mastering "Over-and-Above" Repair Risk:**
 
-- In MRO and repair contracts, hardware often arrives at the depot with hidden damage beyond standard overhaul scope. Without a structured **Over-and-Above (O&A)** clause (FAR 52.217-90 / DFARS 252.217-7028 or Commercial Tear-Down Quote Authorization), contracts grind to a halt over pricing disputes. Section 3.2 below builds clean tear-down, BER (Beyond Economical Repair), and O&A controls right into the PWS.
+- In MRO and repair contracts, hardware often arrives at the depot with hidden damage beyond standard overhaul scope. Without a structured **Over-and-Above (O&A)** clause (**DFARS 252.217-7028** or Commercial Tear-Down Quote Authorization), contracts grind to a halt over pricing disputes. Section 3.2 below builds clean tear-down, BER (Beyond Economical Repair), and O&A controls right into the PWS.
 
 ## Full-Text Depot MRO & Sustainment Performance Work Statement (PWS)
 
@@ -46,7 +46,7 @@ order: 6
 
 - **Turnaround Time (**TAT**):** Complete standard repair/overhaul and return assets to serviceable shipping status within ≤30 **calendar days** for routine priority and ≤10 **calendar days** for Mission-Critical / AOG (Aircraft-on-Ground / Line-Down) priority, excluding Buyer-caused hold time awaiting Over-and-Above authorization.
 
-- **Zero-Defect Return Quality (Warranty / Escape Rate):** Achieve ≥98% zero-defect acceptance upon return, with <2% of repaired assets experiencing early in-service failure within [90 days / X operating hours] of re-installation.
+- **Zero-Defect Return Quality (Warranty / Escape Rate):** Achieve ≥98% zero-defect acceptance upon return, with <2% of repaired assets experiencing early in-service failure within [90 days / X operating hours] of re-installation. Every returned serviceable unit shall be accompanied by a signed Certificate of Conformance / Return-to-Service Release Tag (**DLV-MRO-05**). Buyer will provide disposition or approval on Approval-coded (`A`) submittals within ten (10) business days of receipt.
 
 #### 3.2 Beyond Economical Repair (BER) & Over-and-Above (O&A) Governance (WBS 1.2)
 
@@ -54,7 +54,7 @@ order: 6
 
 - **Performance Standards:**
 
-- **BER Threshold:** When teardown inspection reveals estimated total repair cost exceeds 75% **of the current replacement unit value**, halt repair and submit a Teardown & BER Disposition Recommendation (DLV-MRO-02) within 5 business days for Buyer Contracting Officer / Procurement Lead disposition (scrap, cannibalize for serviceable parts, or authorize repair).
+- **BER Threshold:** When teardown inspection reveals estimated total repair cost exceeds **65% of the current replacement unit value**, halt repair and submit a Teardown & BER Disposition Recommendation (DLV-MRO-02) within 5 business days for Buyer Contracting Officer / Procurement Lead disposition (scrap, cannibalize for serviceable parts, or authorize repair).
 
 - **Over-and-Above (O&A) Work:** For abnormal damage induced by mishap, foreign object damage, or unauthorized field modification falling outside standard overhaul scope, submit a firm-fixed-price O&A Estimate with photographic evidence (DLV-MRO-02). **Zero (**0**) O&A labor or material costs** shall be incurred prior to written Contracting Officer / Procurement Lead authorization.
 

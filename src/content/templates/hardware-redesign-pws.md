@@ -209,3 +209,47 @@ The table below serves as the contractual **Performance Requirements Summary (PR
 - Re-performance, regression testing, or document re-submittal required to cure a Contractor-caused failure to meet PWS standards shall be performed at **no additional cost or schedule extension** to the Buyer.
 
 - Only the warranted Contracting Officer (Government) or Authorized Procurement Lead (Commercial) has authority to modify PWS performance standards, waive AQL thresholds, or adjust contract price and period of performance.
+- **Buyer Review Turnaround Clock:** Buyer will provide consolidated written approval or defect comments on all Approval-coded (`A`) deliverables within ten (10) business days of receipt.
+
+### Appendix A: Aligned Product-Oriented WBS (MIL-STD-881F)
+
+| WBS Code | Level | WBS Element Title | PWS Ref | Linked Deliverables |
+| --- | --- | --- | --- | --- |
+| 1.1.1.1 | 4 | Phase 1: Preliminary Design & Developmental TDP | 3.1.1 | DLV-01, DLV-02, DLV-03, DLV-04 |
+| 1.1.1.2 | 4 | Phase 2: Prototype Fabrication & Iterative T&E | 3.1.2 | DLV-01, DLV-05, DLV-06, DLV-11, DLV-12, DLV-13 |
+| 1.1.1.3 | 4 | Phase 3: Detailed Design, Qualification & Final TDP | 3.1.3 | DLV-01, DLV-07, DLV-13, DLV-16, DLV-17 |
+| 1.1.2 | 3 | Systems Engineering, RVTM & Configuration Control | 3.2 | DLV-09, DLV-10, DLV-18, DLV-19 |
+| 1.1.3 | 3 | Test, Verification & Buyer Witness Access | 3.3 | DLV-11, DLV-12, DLV-13 |
+| 1.1.4 | 3 | Program Management, IMS & Risk Governance | 3.4 | DLV-05, DLV-08, DLV-20, DLV-22, DLV-23 |
+| 1.1.5 | 3 | System Safety, Cyber / RMF & IP Rights (GRID) | 3.5 | DLV-14, DLV-15, DLV-21, DLV-24, DLV-25, DLV-26 |
+
+### Appendix B: Master Data Requirements List (CDRL / SDRL Matrix)
+
+| ID | Deliverable Title | WBS | Cadence / Gate | Approval |
+| --- | --- | --- | --- | --- |
+| DLV-01 | Technical Data Package (TDP — Prelim / Dev / Final) | 1.1.1 | PDR / PTA / PCA | A (10d) |
+| DLV-02 | Interface Control Document (ICD — Unlimited Rights) | 1.1.1.1 | PDR / CDR | A (10d) |
+| DLV-03 | Architecture Trade Study & Design Analysis Report | 1.1.1.1 | PDR - 10d | A (10d) |
+| DLV-04 | Preliminary Failure Modes & Effects Analysis (FMEA) | 1.1.1.1 | PDR / CDR | A (10d) |
+| DLV-05 | Program Management Review (PMR) & Gate Briefs | 1.1.4 | Monthly / Per Gate | I |
+| DLV-06 | Engineering Development Unit (EDU) Build & Inspection Log | 1.1.1.2 | PTA - 5d | A (10d) |
+| DLV-07 | Functional & Physical Configuration Audit (FCA/PCA) Pack | 1.1.1.3 | FCA / PCA | A (10d) |
+| DLV-08 | Integrated Master Schedule (IMS — Native `.mpp`/`.xml`) | 1.1.4 | Monthly (5th Bus. Day) | I |
+| DLV-09 | Systems Engineering Management Plan (SEMP) | 1.1.2 | Award + 30d | A (10d) |
+| DLV-10 | Requirements Verification Traceability Matrix (RVTM) | 1.1.2 | Living + Per Gate | A (10d) |
+| DLV-11 | Master Test & Evaluation Plan (TEMP / QTP) | 1.1.3 | TRR - 15d | A (10d) |
+| DLV-12 | Detailed Test Procedures & Witness Notice Pack | 1.1.3 | Test - 10d | A (10d) |
+| DLV-13 | Developmental & Qualification Test Reports (Raw CSV) | 1.1.3 | PTA / FCA - 10d | A (10d) |
+| DLV-14 | System Safety Hazard Analysis Report (SSHA) | 1.1.5 | PDR / CDR / TRR | A (10d) |
+| DLV-15 | Pre-Test Safety Release & Mishap Notification Log | 1.1.5 | Pre-Test / ≤24h | A (5d) |
+| DLV-16 | Manufacturing Readiness Assessment (MRA) Package | 1.1.1.3 | PRR - 10d | A (10d) |
+| DLV-17 | Product Baseline Bill of Materials (BOM) & CoC | 1.1.1.3 | PCA + 10d | A (10d) |
+| DLV-18 | Counterfeit Prevention & Parts Obsolescence (DMSMS) Plan | 1.1.2 | CDR / Semi-Annual | A (10d) |
+| DLV-19 | Configuration Management & ECP/Variance Log | 1.1.2 | Continuous / Monthly | I |
+| DLV-20 | Program Risk, Issue & Opportunity (RIO) Register | 1.1.4 | Monthly | I |
+| DLV-21 | Cybersecurity / NIST SP 800-171 / SBOM Compliance Pack | 1.1.5 | Per Gate / Annual | A (10d) |
+| DLV-22 | Monthly Status & Financial Variance Report | 1.1.4 | Monthly (10th Bus. Day) | I |
+| DLV-23 | Data Accession List (DAL — DI-MGMT-81453C) | 1.1.4 | Monthly | I |
+| DLV-24 | Pre-Award & Updated IP Rights Assertions (GRID) | 1.1.5 | Award + Per Mod | A (10d) |
+| DLV-25 | Provisioning Parts List (PPL — Optional CLIN) | 1.1.5 | If Option Exercised | A (10d) |
+| DLV-26 | Operator & Maintainer Technical Manual (Optional CLIN) | 1.1.5 | If Option Exercised | A (10d) |

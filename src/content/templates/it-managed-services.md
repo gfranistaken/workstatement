@@ -105,21 +105,22 @@ order: 10
 
 #### 4.2 Aligned IT Managed Services WBS & Deliverables
 
-- **WBS:** 1.1 Phase-In Transition | 1.2 Tier 1–3 Service Desk & EUC | 1.3 Cloud/NOC Infrastructure & Patching | 1.4 24×7 SOC & Incident Response | 1.5 Problem Management, CMDB & Phase-Out Transition
+| WBS Code | Level | WBS Element Title | PWS Ref | Linked Deliverables |
+| --- | --- | --- | --- | --- |
+| 1.1 | 2 | Phase-In Transition & Operational Cutover | 3.1 | DLV-IT-01 |
+| 1.2 | 2 | Enterprise Service Desk (Tiers 1–3) & EUC | 3.2 | DLV-IT-02 |
+| 1.3 | 2 | Cloud / Network Operations (NOC) & Patching | 3.3 | DLV-IT-03 |
+| 1.4 | 2 | 24×7 Security Operations (SOC) & Incident Response | 3.4 | DLV-IT-04 |
+| 1.5 | 2 | Problem Management, KB & Phase-Out Continuity | 3.5 | DLV-IT-05, DLV-IT-06 |
 
-- **Core Deliverables:**
-
-- DLV-IT-01: Phase-In Cutover Plan & Phase-Out Continuity Package (Award +10d / Close -60d)
-
-- DLV-IT-02: Monthly SLA Performance, Ticket Telemetry, FCR, CSAT & Service-Credit Reconciliation Report (Monthly, 5th Bus. Day)
-
-- DLV-IT-03: Patch Compliance, CMDB Accuracy (≥98%) & Semi-Annual DR Failover Test Report (Monthly / Semi-Annual)
-
-- DLV-IT-04: Security Incident Notification & Forensic Post-Mortem Report (<= 1 Hr Initial / <= 72 Hr Final)
-
-- DLV-IT-05: Major Incident Post-Incident Review (PIR) & Problem Management RCA Log (<= 5 Bus. Days Post-P1/P2)
-
-- DLV-IT-06: Living ITSM Knowledge Base (KB) & Standard Operating Procedure (SOP) Library (Continuous in Buyer ITSM)
+| ID | Deliverable Title | WBS | Cadence / Due | Approval |
+| --- | --- | --- | --- | --- |
+| DLV-IT-01 | Phase-In Cutover Plan & Phase-Out Continuity Package | 1.1 | Award +10d / Close -60d | A (10d) |
+| DLV-IT-02 | Monthly SLA Performance, FCR, CSAT & Service-Credit Report | 1.2 | Monthly (5th Bus. Day) | I |
+| DLV-IT-03 | Patch Compliance, CMDB Accuracy (≥98%) & DR Failover Report | 1.3 | Monthly / Semi-Annual | A (10d) |
+| DLV-IT-04 | Security Incident Notification & Forensic Post-Mortem | 1.4 | ≤1 Hr Initial / ≤72 Hr Final | A (5d) |
+| DLV-IT-05 | Major Incident Post-Incident Review (PIR) & RCA Log | 1.5 | ≤5 Bus. Days Post-P1/P2 | A (5d) |
+| DLV-IT-06 | Living ITSM Knowledge Base (KB) & SOP Library | 1.5 | Continuous in Buyer ITSM | I |
 
 #### 4.3 SLA Fee-at-Risk & Service Credit Schedule
 

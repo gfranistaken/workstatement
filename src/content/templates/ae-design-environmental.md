@@ -23,6 +23,8 @@ order: 14
 ### 2.0 Applicable Codes & Engineering Standards
 - **IBC / NFPA / ASHRAE 90.1 / UFC (Unified Facilities Criteria)** (as applicable to jurisdiction).
 - **CSI MasterFormat** specification organization and **BIM Level of Development (LOD 300/350)**.
+- **FAR 52.236-22 (*Design Within Funding Limitations*):** If the lowest responsive construction bid exceeds Buyer's target construction budget, the A-E Contractor shall redesign the facility at no additional cost to the Buyer.
+- **FAR 52.236-23 (*Responsibility of the A-E Contractor*):** The A-E Contractor shall correct design errors, omissions, or code non-compliances at no cost to the Buyer.
 - **NEPA / EPA / Local Environmental Permitting Regulations**.
 
 ### 3.0 Task Requirements
@@ -34,7 +36,7 @@ The A-E Contractor shall conduct topographical surveying, geotechnical borings, 
 The A-E Contractor shall produce progressive design submittals at **35% (Schematic)**, **65% (Design Development)**, **95% (Pre-Final)**, and **100% (Issued-for-Construction Stamped)** milestones (**DLV-03**), including native Revit/BIM models, CSI MasterFormat technical specifications, and an Independent Construction Cost Estimate (**DLV-04**) aligned to Buyer's target construction budget. Buyer will return consolidated design review comments within ten (10) business days per gate.
 
 #### 3.3 Bid Support & Optional Title II Construction Administration (WBS 1.3)
-During construction solicitation, the A-E Contractor shall respond to bidder technical RFIs within three (3) business days. Upon exercise of the Title II Option CLIN, the A-E Contractor shall review contractor shop drawings within ten (10) business days, perform bi-weekly site inspections, and certify final Record As-Built Drawings (**DLV-05**).
+During construction solicitation, the A-E Contractor shall respond to bidder technical RFIs within three (3) business days. Upon exercise of the Title II Option CLIN, the A-E Contractor shall review contractor shop drawings within ten (10) business days, perform bi-weekly site inspections, and compile Record As-Built Drawings (**DLV-05**) based on verified construction contractor field redlines.
 
 ### 4.0 Synchronized WBS & Deliverables Matrix
 
