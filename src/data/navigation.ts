@@ -16,11 +16,11 @@ export interface TopTab {
 }
 
 export const TOP_TABS: TopTab[] = [
-  { label: 'Guides', href: '/guides/soo-vs-sow-vs-pws', matchPrefix: ['/guides', '/taxonomy'] },
+  { label: 'Guides', href: '/guides/soo-vs-sow-vs-pws', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns'] },
   { label: 'Templates', href: '/templates', matchPrefix: ['/templates'] },
   { label: 'WBS & Data', href: '/guides/wbs-golden-thread', matchPrefix: ['/guides/wbs-golden-thread', '/guides/data-ip-rights'] },
   { label: 'Rosetta Stone', href: '/rosetta', matchPrefix: ['/rosetta'] },
-  { label: 'Builder & Linter', href: '/builder', matchPrefix: ['/builder'] },
+  { label: 'Studio & Linter', href: '/builder', matchPrefix: ['/builder'] },
 ];
 
 export const SIDEBAR_NAV: NavGroup[] = [
@@ -29,7 +29,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     items: [
       { title: 'Overview', href: '/' },
       { title: '60-Second Format Selector', href: '/guides/format-selector', badge: 'TOOL' },
-      { title: 'Project Domain Map', href: '/taxonomy' },
+      { title: 'Project Domain Map (16/16)', href: '/taxonomy' },
       { title: 'Gov ↔ Commercial Rosetta Stone', href: '/rosetta' },
     ],
   },
@@ -42,13 +42,16 @@ export const SIDEBAR_NAV: NavGroup[] = [
       { title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook', badge: 'GUIDE' },
       { title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist', badge: 'GUIDE' },
       { title: 'Atomic Clause Library', href: '/clauses', badge: 'GUIDE' },
+      { title: 'Red-Team Teardowns', href: '/teardowns', badge: 'TOOL' },
     ],
   },
   {
     title: 'Templates · Hardware',
     items: [
-      { title: 'Browse All Templates', href: '/templates' },
+      { title: 'Browse All 16 Templates', href: '/templates' },
+      { title: 'R&D & Concept Exploration', href: '/templates/rd-concept-exploration', badge: 'SOO' },
       { title: 'Hardware Subsystem Redesign', href: '/templates/hardware-redesign', badge: 'SOO · SOW · PWS' },
+      { title: 'System Integration & LRIP', href: '/templates/system-integration-lrip', badge: 'SOW' },
       { title: 'Build-to-Print Manufacturing', href: '/templates/build-to-print-manufacturing', badge: 'SOW' },
     ],
   },
@@ -56,7 +59,9 @@ export const SIDEBAR_NAV: NavGroup[] = [
     title: 'Templates · Software & AI',
     items: [
       { title: 'Agile Software & DevSecOps', href: '/templates/agile-software-devsecops', badge: 'SOO · PWS' },
+      { title: 'Enterprise COTS / SaaS Integration', href: '/templates/cots-saas-integration', badge: 'SOW' },
       { title: 'Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'PWS' },
+      { title: 'Cybersecurity, RMF ATO & SOC', href: '/templates/cybersecurity-rmf-ato', badge: 'PWS' },
     ],
   },
   {
@@ -64,7 +69,11 @@ export const SIDEBAR_NAV: NavGroup[] = [
     items: [
       { title: 'Depot MRO & Sustainment', href: '/templates/depot-mro-sustainment', badge: 'PWS' },
       { title: 'IT Managed Services & NOC/SOC', href: '/templates/it-managed-services', badge: 'PWS' },
+      { title: 'Logistics, Warehousing & 3PL', href: '/templates/logistics-3pl-supply-chain', badge: 'PWS' },
       { title: 'Engineering & Advisory (SETA)', href: '/templates/engineering-advisory', badge: 'SOW' },
+      { title: 'Independent V&V & Certification', href: '/templates/independent-vv-testing', badge: 'SOW' },
+      { title: 'Training Curriculum & Delivery', href: '/templates/training-curriculum-delivery', badge: 'PWS' },
+      { title: 'A-E Design & Environmental', href: '/templates/ae-design-environmental', badge: 'SOW' },
       { title: 'Design-Build Facility Mod', href: '/templates/design-build-facility', badge: 'SOW' },
     ],
   },

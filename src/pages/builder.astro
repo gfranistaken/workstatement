@@ -141,19 +141,32 @@ import DocsLayout from '../layouts/DocsLayout.astro';
           <span id="b-stat-dlv" class="text-slate-600 dark:text-slate-400">6 Deliverables</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="b-copy-memo" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
-            Copy CO/Legal Memo
+          <button type="button" id="b-dl-docx" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer">
+            Download Word (.docx)
           </button>
-          <button type="button" id="b-copy-md" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
-            Copy Markdown
-          </button>
-          <button type="button" id="b-dl-md" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer">
-            Download .md
+          <button type="button" id="b-dl-qasp" class="rounded-lg border border-emerald-500/40 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer">
+            Standalone QASP (.docx)
           </button>
           <button type="button" id="b-dl-csv" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
             WBS + Data (.csv)
           </button>
+          <button type="button" id="b-dl-md" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
+            .md
+          </button>
+          <button type="button" id="b-copy-memo" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
+            Copy CO/Legal Memo
+          </button>
+          <button type="button" id="b-copy-md" class="hidden">Copy</button>
         </div>
+      </div>
+
+      <!-- Visual Synchronized WBS Tree -->
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="mb-2.5 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live Synchronized WBS Tree (100% Rule)</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">1:1 Scope ↔ Deliverable Sync</span>
+        </div>
+        <div id="b-wbs-tree" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
       </div>
 
       <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
@@ -327,6 +340,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 
   <script>
     import { extractDocxText, runWsLint, shredRfp, type DocFormat, type PricingMode, type ShredResult } from '../lib/ws-lint';
+    import { compileMarkdownToDocxBlob } from '../lib/docx-client';
 
     // ================= TAB SWITCHING =================
     const tabBuilder = document.getElementById('studio-tab-builder')!;
@@ -490,7 +504,9 @@ import DocsLayout from '../layouts/DocsLayout.astro';
     };
 
     let lastMarkdown = '';
+    let lastQaspMarkdown = '';
     let lastCsv = '';
+    const bWbsTree = document.getElementById('b-wbs-tree')!;
 
     function renderBuilder() {
       const arch = archCore[bArch.value] || archCore['hardware-redesign'];
@@ -573,6 +589,36 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       lastMarkdown = lines.join('\n');
       bPreview.textContent = lastMarkdown;
 
+      // Render Visual WBS Tree
+      bWbsTree.innerHTML = allMods
+        .map(
+          (m) => `
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/40">
+            <div class="min-w-0">
+              <span class="font-mono font-semibold text-emerald-700 dark:text-emerald-400">WBS ${m.code}</span>
+              <span class="mx-1 text-slate-300 dark:text-slate-700">·</span>
+              <span class="font-medium text-slate-800 dark:text-slate-200">${m.title}</span>
+            </div>
+            <span class="shrink-0 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 border border-slate-200 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400">${m.dlv[0]}</span>
+          </div>`
+        )
+        .join('');
+
+      // Compile Standalone QASP Markdown
+      lastQaspMarkdown = [
+        `# QUALITY ASSURANCE SURVEILLANCE PLAN (QASP): ${sys}`,
+        ``,
+        `- **Sponsoring Organization:** ${org}`,
+        `- **Surveillance Owner:** ${r.rep}`,
+        `- **Contract Authority:** ${r.co}`,
+        `- **Governance Note:** This QASP is a unilateral Buyer management document (FAR 46.4 / Commercial Audit Protocol) and may be updated without bilateral contract modification.`,
+        ``,
+        `## 1.0 Surveillance Matrix`,
+        `| Ref | WBS | Outcome / Requirement | AQL Threshold | Surveillance Method | Linked Deliverable |`,
+        `| --- | --- | --- | --- | --- | --- |`,
+        ...allMods.map((m, idx) => `| PO-${idx + 1} | ${m.code} | ${m.title} | ≥98% on-time (${m.dlv[2]}); 0 Critical defects | ${r.rep} Gate Audit & Telemetry | ${m.dlv[0]} |`),
+      ].join('\n');
+
       lastCsv = [
         'WBS Code,Section,Work Package Title,Deliverable ID,Deliverable Title,Cadence,Approval',
         ...allMods.map((m) =>
@@ -615,6 +661,40 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       const orig = btn.textContent;
       btn.textContent = 'Memo Copied ✓';
       setTimeout(() => (btn.textContent = orig), 1600);
+    });
+
+    document.getElementById('b-dl-docx')!.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const orig = btn.textContent;
+      btn.textContent = 'Compiling .docx…';
+      try {
+        const blob = await compileMarkdownToDocxBlob(lastMarkdown);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `workstatement-${bArch.value}-${bFmt.value.toLowerCase()}.docx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } finally {
+        btn.textContent = orig;
+      }
+    });
+
+    document.getElementById('b-dl-qasp')!.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const orig = btn.textContent;
+      btn.textContent = 'Compiling QASP…';
+      try {
+        const blob = await compileMarkdownToDocxBlob(lastQaspMarkdown);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `qasp-${bArch.value}.docx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } finally {
+        btn.textContent = orig;
+      }
     });
 
     document.getElementById('b-dl-md')!.addEventListener('click', () => {
