@@ -1,0 +1,127 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { ROSETTA_TERMS } from '../data/rosetta';
+
+const categories = ['All', 'Work Statements', 'Governance & Roles', 'WBS & Deliverables', 'Pricing & Structure', 'IP & Security'];
+---
+
+<DocsLayout
+  title="Government ↔ Commercial Rosetta Stone"
+  description="Searchable crosswalk translating federal/defense acquisition terminology (FAR, DFARS, MIL-STD-881F) into commercial enterprise B2B equivalents (MSA, SLA, PMI)."
+  eyebrow="Dual-Sector Crosswalk Dictionary"
+  wide={true}
+  prev={{ title: 'Master Project Taxonomy', href: '/taxonomy' }}
+  next={{ title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws' }}
+>
+  <!-- Search + Category Filter Bar -->
+  <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between mb-6">
+    <div class="relative flex-1 max-w-md">
+      <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        id="rosetta-search"
+        type="text"
+        placeholder="Filter terms (e.g., CDRL, COR, CLIN, GRID, SLA, WBS)…"
+        class="w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+      />
+    </div>
+
+    <div class="flex flex-wrap gap-1.5" id="rosetta-cats">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-cat={cat}
+          class:list={[
+            'rosetta-cat-btn rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
+    <table class="w-full text-left text-sm border-collapse">
+      <thead class="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+        <tr>
+          <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Concept</th>
+          <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">Government (FAR / DoD)</th>
+          <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Commercial (B2B / Industry)</th>
+          <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:table-cell">Practitioner Note</th>
+        </tr>
+      </thead>
+      <tbody id="rosetta-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+        {ROSETTA_TERMS.map((t) => (
+          <tr
+            id={t.id}
+            data-category={t.category}
+            data-search={`${t.concept} ${t.govTerm} ${t.commercialTerm} ${t.notes} ${t.category}`.toLowerCase()}
+            class="rosetta-row hover:bg-slate-50/80 dark:hover:bg-slate-900/60 transition-colors"
+          >
+            <td class="px-4 py-3.5 align-top">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">{t.concept}</div>
+              <span class="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                {t.category}
+              </span>
+            </td>
+            <td class="px-4 py-3.5 align-top font-medium text-slate-800 dark:text-slate-200">
+              {t.govTerm}
+            </td>
+            <td class="px-4 py-3.5 align-top font-medium text-slate-800 dark:text-slate-200">
+              {t.commercialTerm}
+            </td>
+            <td class="px-4 py-3.5 align-top text-xs leading-relaxed text-slate-600 dark:text-slate-400 hidden md:table-cell max-w-xs">
+              {t.notes}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p id="rosetta-empty" class="hidden py-10 text-center text-sm text-slate-500">
+    No matching terms found. Try clearing your filter.
+  </p>
+
+  <script is:inline>
+    const searchInput = document.getElementById('rosetta-search');
+    const rows = Array.from(document.querySelectorAll('.rosetta-row'));
+    const catBtns = Array.from(document.querySelectorAll('.rosetta-cat-btn'));
+    const emptyMsg = document.getElementById('rosetta-empty');
+    let activeCat = 'All';
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+      rows.forEach((row) => {
+        const catMatch = activeCat === 'All' || row.getAttribute('data-category') === activeCat;
+        const textMatch = !q || (row.getAttribute('data-search') || '').includes(q);
+        const show = catMatch && textMatch;
+        row.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      emptyMsg?.classList.toggle('hidden', visible > 0);
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat') || 'All';
+        catBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.className = isAct
+            ? 'rosetta-cat-btn rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+            : 'rosetta-cat-btn rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800';
+        });
+        applyFilter();
+      });
+    });
+  </script>
+</DocsLayout>

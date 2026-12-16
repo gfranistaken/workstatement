@@ -1,0 +1,237 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="60-Second Format Selector: SOO vs. SOW vs. PWS"
+  description="Answer four quick acquisition questions to determine whether your program requires a Statement of Objectives (SOO), Performance Work Statement (PWS), or prescriptive Statement of Work (SOW)."
+  eyebrow="Interactive Decision Tool"
+  wide={true}
+  prev={{ title: 'Overview', href: '/' }}
+  next={{ title: 'Master Project Taxonomy', href: '/taxonomy' }}
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left: Controls -->
+    <div class="lg:col-span-7 space-y-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/40">
+      <div>
+        <label class="block text-sm font-semibold text-slate-900 dark:text-white">
+          1. What are you buying?
+        </label>
+        <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2" id="domain-group">
+          {[
+            { id: 'hardware-dev', label: 'Hardware Redesign / Prototyping' },
+            { id: 'manufacturing', label: 'Build-to-Print Manufacturing' },
+            { id: 'software', label: 'Agile Software / AI / ML' },
+            { id: 'ops', label: 'Depot MRO / IT Managed Ops' },
+            { id: 'advisory', label: 'Engineering Advisory / SETA' },
+            { id: 'facilities', label: 'Facilities / Design-Build' },
+          ].map((d, idx) => (
+            <button
+              type="button"
+              data-domain={d.id}
+              class:list={[
+                'dom-btn rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all cursor-pointer',
+                idx === 0
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300',
+              ]}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between">
+          <label for="slider-maturity" class="text-sm font-semibold text-slate-900 dark:text-white">
+            2. Design &amp; Requirements Maturity
+          </label>
+          <span id="lbl-maturity" class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Balanced</span>
+        </div>
+        <input id="slider-maturity" type="range" min="1" max="5" value="3" class="mt-2 w-full accent-emerald-600" />
+        <div class="mt-1 flex justify-between text-[11px] text-slate-400">
+          <span>1 · Concept / R&amp;D</span>
+          <span>3 · Known Outcomes</span>
+          <span>5 · Locked TDP / Drawings</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between">
+          <label for="slider-control" class="text-sm font-semibold text-slate-900 dark:text-white">
+            3. Who should own "How" the work is done?
+          </label>
+          <span id="lbl-control" class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Shared / Milestones</span>
+        </div>
+        <input id="slider-control" type="range" min="1" max="5" value="3" class="mt-2 w-full accent-emerald-600" />
+        <div class="mt-1 flex justify-between text-[11px] text-slate-400">
+          <span>1 · Vendor Innovates Freely</span>
+          <span>3 · Vendor Process + Buyer SLAs</span>
+          <span>5 · Buyer Dictates Exact Steps</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between">
+          <label for="slider-pricing" class="text-sm font-semibold text-slate-900 dark:text-white">
+            4. Preferred Contract Pricing Structure
+          </label>
+          <span id="lbl-pricing" class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Fixed-Price / Milestone</span>
+        </div>
+        <input id="slider-pricing" type="range" min="1" max="3" value="2" class="mt-2 w-full accent-emerald-600" />
+        <div class="mt-1 flex justify-between text-[11px] text-slate-400">
+          <span>1 · Cost-Plus (CPIF/CPFF)</span>
+          <span>2 · Firm-Fixed-Price / FPIF</span>
+          <span>3 · T&amp;M / Labor-Hour Ceiling</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Live Recommendation -->
+    <div class="lg:col-span-5 rounded-xl border border-emerald-500/40 bg-emerald-50/40 p-6 dark:border-emerald-500/30 dark:bg-emerald-950/20">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          Recommended Vehicle
+        </span>
+        <span id="rec-badge" class="rounded-md bg-emerald-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+          PWS
+        </span>
+      </div>
+
+      <h2 id="rec-title" class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Performance Work Statement (PWS)
+      </h2>
+
+      <p id="rec-summary" class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        Defines measurable outcomes and milestone SLAs while letting the vendor optimize engineering and delivery processes.
+      </p>
+
+      <div class="mt-5 space-y-3 border-t border-emerald-500/20 pt-4 text-xs">
+        <div>
+          <span class="font-semibold text-slate-900 dark:text-white">Optimal Contract Pairing:</span>
+          <p id="rec-pricing" class="mt-0.5 text-slate-600 dark:text-slate-400">Firm-Fixed-Price (FFP) or Fixed-Price Incentive (FPIF)</p>
+        </div>
+        <div>
+          <span class="font-semibold text-slate-900 dark:text-white">Key Watch-Out:</span>
+          <p id="rec-watchout" class="mt-0.5 text-slate-600 dark:text-slate-400">Always pair with a Performance Requirements Summary (PRS) and QASP so SLAs are enforceable.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-2">
+        <a
+          id="rec-template-link"
+          href="/templates/hardware-redesign"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+        >
+          <span id="rec-template-label">Open Matching Flagship Template</span>
+          <span>→</span>
+        </a>
+        <a
+          href="/guides/soo-vs-sow-vs-pws"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300/80 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        >
+          Read Full SOO vs. SOW vs. PWS Guide
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    const domBtns = Array.from(document.querySelectorAll('.dom-btn'));
+    const sMat = document.getElementById('slider-maturity');
+    const sCtrl = document.getElementById('slider-control');
+    const sPrice = document.getElementById('slider-pricing');
+
+    const lblMat = document.getElementById('lbl-maturity');
+    const lblCtrl = document.getElementById('lbl-control');
+    const lblPrice = document.getElementById('lbl-pricing');
+
+    const recBadge = document.getElementById('rec-badge');
+    const recTitle = document.getElementById('rec-title');
+    const recSummary = document.getElementById('rec-summary');
+    const recPricing = document.getElementById('rec-pricing');
+    const recWatchout = document.getElementById('rec-watchout');
+    const recLink = document.getElementById('rec-template-link');
+    const recLabel = document.getElementById('rec-template-label');
+
+    const matLabels = ['', 'Concept / Early R&D', 'Exploratory Trade Studies', 'Known Outcomes / Redesign', 'Mature Spec / Qualification', 'Locked Build-to-Print TDP'];
+    const ctrlLabels = ['', 'Vendor Proposes Everything', 'Vendor-Led Approach', 'Vendor Process + Buyer SLAs', 'Buyer Stage-Gates', 'Buyer Dictates Exact Steps'];
+    const priceLabels = ['', 'Cost-Plus (CPIF / CPFF)', 'Firm-Fixed-Price / FPIF', 'T&M / Labor-Hour Ceiling'];
+
+    const domainTemplates = {
+      'hardware-dev': { href: '/templates/hardware-redesign', label: 'Open 1.2 Hardware Redesign (SOO · SOW · PWS)' },
+      'manufacturing': { href: '/templates/build-to-print-manufacturing', label: 'Open 1.4 Build-to-Print Manufacturing SOW' },
+      'software': { href: '/templates/agile-software-devsecops', label: 'Open 2.1 Agile Software & DevSecOps (SOO · PWS)' },
+      'ops': { href: '/templates/depot-mro-sustainment', label: 'Open 3.1 Depot MRO / 3.2 IT Ops PWS' },
+      'advisory': { href: '/templates/engineering-advisory', label: 'Open 4.1 Engineering & Advisory (SETA) SOW' },
+      'facilities': { href: '/templates/design-build-facility', label: 'Open 5.2 Design-Build Facility SOW' },
+    };
+
+    let domain = 'hardware-dev';
+
+    function recompute() {
+      const m = Number(sMat.value);
+      const c = Number(sCtrl.value);
+      const p = Number(sPrice.value);
+
+      lblMat.textContent = matLabels[m];
+      lblCtrl.textContent = ctrlLabels[c];
+      lblPrice.textContent = priceLabels[p];
+
+      let format = 'PWS';
+      if (domain === 'manufacturing' || domain === 'advisory' || domain === 'facilities') {
+        format = c <= 2 && m <= 2 ? 'SOO' : 'SOW';
+      } else if (m <= 2 && c <= 2) {
+        format = 'SOO';
+      } else if (c >= 4 || m === 5 || p === 3) {
+        format = 'SOW';
+      } else {
+        format = 'PWS';
+      }
+
+      if (format === 'SOO') {
+        recBadge.textContent = 'SOO';
+        recBadge.className = 'rounded-md bg-sky-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white';
+        recTitle.textContent = 'Statement of Objectives (SOO)';
+        recSummary.textContent = 'Keep your solicitation to 2–5 pages of top-level technical, schedule, and management objectives. Let competing offerors propose their own tailored SOW/PWS, WBS, and schedule.';
+        recPricing.textContent = 'CPIF, CPFF, FPIF, or Phased OTA / Stage-Gate';
+        recWatchout.textContent = 'Avoid the "SOO in Name Only" trap—do not sneak prescriptive "Contractor shall hold weekly meetings" tasks into a SOO.';
+      } else if (format === 'PWS') {
+        recBadge.textContent = 'PWS';
+        recBadge.className = 'rounded-md bg-emerald-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white';
+        recTitle.textContent = 'Performance Work Statement (PWS)';
+        recSummary.textContent = 'Define required operational/technical results paired with measurable Acceptable Quality Levels (AQLs) and surveillance methods—keeping internal execution flexible.';
+        recPricing.textContent = 'Firm-Fixed-Price (FFP), Fixed-Price Incentive (FPIF), or Award Fee';
+        recWatchout.textContent = 'Never write a "Fake PWS" by find-and-replacing SOW→PWS. Every section must link to a numeric PRS/SLA metric and QASP.';
+      } else {
+        recBadge.textContent = 'SOW';
+        recBadge.className = 'rounded-md bg-amber-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white';
+        recTitle.textContent = 'Statement of Work (SOW)';
+        recSummary.textContent = 'Prescribe exact engineering stage-gates, configuration locks, inspection milestones, and mandatory standards where process compliance or build-to-print fidelity is non-negotiable.';
+        recPricing.textContent = 'FFP (for Build-to-Print), CPIF/CPFF (for Phased Dev), or T&M Ceiling (for Advisory)';
+        recWatchout.textContent = 'Avoid "Kitchen Sink" standard dumping and unbounded verbs ("support", "as required") in fixed-price clauses.';
+      }
+
+      const tpl = domainTemplates[domain];
+      recLink.setAttribute('href', tpl.href);
+      recLabel.textContent = tpl.label;
+    }
+
+    domBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        domain = b.getAttribute('data-domain');
+        domBtns.forEach((x) => {
+          const act = x === b;
+          x.className = act
+            ? 'dom-btn rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all cursor-pointer border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+            : 'dom-btn rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all cursor-pointer border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300';
+        });
+        recompute();
+      });
+    });
+
+    [sMat, sCtrl, sPrice].forEach((el) => el.addEventListener('input', recompute));
+    recompute();
+  </script>
+</DocsLayout>

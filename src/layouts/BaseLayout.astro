@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import SearchModal from '../components/SearchModal.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'The definitive practitioner handbook and template library for writing Statements of Objectives (SOO), Statements of Work (SOW), Performance Work Statements (PWS), and Work Breakdown Structures (WBS).',
+} = Astro.props;
+
+const fullTitle = title === 'WorkStatement.com' ? title : `${title} · WorkStatement.com`;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const storedTheme = localStorage.getItem('ws-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+        const storedSector = localStorage.getItem('ws-sector') || 'gov';
+        document.documentElement.dataset.sector = storedSector;
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header currentPath={currentPath} />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <SearchModal />
+
+    <script is:inline>
+      // Theme toggle
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('ws-theme', isDark ? 'dark' : 'light');
+      });
+
+      // Global Gov FAR / Commercial sector toggle
+      function syncSectorButtons(sector) {
+        document.documentElement.dataset.sector = sector;
+        document.querySelectorAll('.sector-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-sector') === sector;
+          if (active) {
+            btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs', 'dark:bg-slate-800', 'dark:text-white');
+            btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+          } else {
+            btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs', 'dark:bg-slate-800', 'dark:text-white');
+            btn.classList.add('text-slate-500', 'dark:text-slate-400');
+          }
+        });
+        window.dispatchEvent(new CustomEvent('ws:sector-change', { detail: { sector } }));
+      }
+
+      syncSectorButtons(localStorage.getItem('ws-sector') || 'gov');
+
+      document.querySelectorAll('.sector-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sector = btn.getAttribute('data-sector') || 'gov';
+          localStorage.setItem('ws-sector', sector);
+          syncSectorButtons(sector);
+        });
+      });
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById('docs-sidebar');
+      const backdrop = document.getElementById('mobile-menu-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('mobile-menu-close');
+
+      function setDrawer(open) {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+
+      openBtn?.addEventListener('click', () => setDrawer(true));
+      closeBtn?.addEventListener('click', () => setDrawer(false));
+      backdrop?.addEventListener('click', () => setDrawer(false));
+    </script>
+  </body>
+</html>

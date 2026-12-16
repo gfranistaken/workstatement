@@ -1,0 +1,228 @@
+---
+import { getCollection } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const allTemplates = await getCollection('templates');
+
+// Group by groupSlug so multi-format archetypes (e.g., Hardware Redesign SOO/SOW/PWS) appear as unified cards
+const groupedMap = new Map<string, typeof allTemplates>();
+for (const t of allTemplates.sort((a, b) => a.data.order - b.data.order)) {
+  const list = groupedMap.get(t.data.groupSlug) || [];
+  list.push(t);
+  groupedMap.set(t.data.groupSlug, list);
+}
+
+const groups = Array.from(groupedMap.entries()).map(([slug, items]) => {
+  const primary = items[0];
+  const formats = items.map((i) => i.data.format);
+  return {
+    slug,
+    archetypeCode: primary.data.archetypeCode,
+    category: primary.data.category,
+    title: primary.data.shortTitle.replace(/\s*\((SOO|SOW|PWS)\)$/, ''),
+    description: primary.data.description,
+    formats,
+    items,
+    hasWbs: items.some((i) => i.data.hasWbs),
+    hasDeliverables: items.some((i) => i.data.hasDeliverables),
+    hasPrs: items.some((i) => i.data.hasPrs),
+  };
+});
+
+const categories = ['All', ...Array.from(new Set(groups.map((g) => g.category)))];
+const formatsList = ['All', 'SOO', 'SOW', 'PWS'];
+
+function fmtBadge(fmt: string) {
+  if (fmt === 'SOO') return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800';
+  if (fmt === 'SOW') return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
+  return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
+}
+---
+
+<DocsLayout
+  title="Sanitized Template Library"
+  description="Complete, practitioner-ready SOO, SOW, and PWS templates across hardware, software, AI/ML, sustainment, advisory, and facilities—each with synchronized WBS, deliverables matrices, and one-click Word (.docx), Markdown (.md), and CSV downloads."
+  eyebrow="Template Library · 8 Flagship Archetypes · 11 Full Documents"
+  wide={true}
+  prev={{ title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist' }}
+  next={{ title: 'Work Statement Builder', href: '/builder' }}
+>
+  <!-- Filter bar -->
+  <div class="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5" id="fmt-filters">
+        <span class="mr-1 text-xs font-semibold text-slate-500">Format:</span>
+        {formatsList.map((f, idx) => (
+          <button
+            type="button"
+            data-fmt={f}
+            class:list={[
+              'tpl-fmt-btn rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400',
+            ]}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      <input
+        id="tpl-search"
+        type="text"
+        placeholder="Search templates (e.g., Agile, AI, MRO, Manufacturing)…"
+        class="w-full sm:w-72 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+      />
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5" id="cat-filters">
+      <span class="mr-1 text-xs font-semibold text-slate-500">Domain:</span>
+      {categories.map((c, idx) => (
+        <button
+          type="button"
+          data-cat={c}
+          class:list={[
+            'tpl-cat-btn rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400',
+          ]}
+        >
+          {c}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Template Grid -->
+  <div id="tpl-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {groups.map((g) => (
+      <div
+        data-formats={g.formats.join(',')}
+        data-category={g.category}
+        data-search={`${g.title} ${g.description} ${g.category} ${g.archetypeCode} ${g.formats.join(' ')}`.toLowerCase()}
+        class="tpl-card group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 hover:border-emerald-500/60 dark:border-slate-800 dark:bg-slate-900/40 transition-all"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold text-slate-400">
+              Archetype {g.archetypeCode} · {g.category.split(' ')[0]}
+            </span>
+            <div class="flex items-center gap-1">
+              {g.formats.map((f) => (
+                <span class:list={['rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold', fmtBadge(f)]}>
+                  {f}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <a href={`/templates/${g.slug}`} class="mt-2.5 block">
+            <h2 class="text-base font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400 transition-colors">
+              {g.title}
+            </h2>
+          </a>
+
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            {g.description}
+          </p>
+
+          <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            {g.hasWbs && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">WBS Included</span>}
+            {g.hasDeliverables && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">CDRL / SDRL</span>}
+            {g.hasPrs && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">PRS / SLA Matrix</span>}
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <a
+            href={`/templates/${g.slug}`}
+            class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+          >
+            <span>Open Template</span>
+            <span>→</span>
+          </a>
+
+          <div class="flex items-center gap-1.5">
+            {g.items.length === 1 ? (
+              <>
+                <a
+                  href={`/downloads/${g.items[0].id}.docx`}
+                  download
+                  class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  .docx
+                </a>
+                <a
+                  href={`/downloads/${g.items[0].id}.md`}
+                  download
+                  class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  .md
+                </a>
+              </>
+            ) : (
+              <span class="text-[11px] text-slate-400">{g.items.length} format variants inside</span>
+            )}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <script is:inline>
+    const cards = Array.from(document.querySelectorAll('.tpl-card'));
+    const fmtBtns = Array.from(document.querySelectorAll('.tpl-fmt-btn'));
+    const catBtns = Array.from(document.querySelectorAll('.tpl-cat-btn'));
+    const searchEl = document.getElementById('tpl-search');
+    let activeFmt = 'All';
+    let activeCat = 'All';
+
+    function filterCards() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      cards.forEach((c) => {
+        const fmts = (c.getAttribute('data-formats') || '').split(',');
+        const cat = c.getAttribute('data-category') || '';
+        const text = c.getAttribute('data-search') || '';
+        const okFmt = activeFmt === 'All' || fmts.includes(activeFmt);
+        const okCat = activeCat === 'All' || cat === activeCat;
+        const okQ = !q || text.includes(q);
+        c.classList.toggle('hidden', !(okFmt && okCat && okQ));
+      });
+    }
+
+    function setActiveBtn(btns, clicked) {
+      btns.forEach((b) => {
+        const act = b === clicked;
+        b.classList.toggle('border-emerald-500/50', act);
+        b.classList.toggle('bg-emerald-50', act);
+        b.classList.toggle('text-emerald-700', act);
+        b.classList.toggle('dark:bg-emerald-950/50', act);
+        b.classList.toggle('dark:text-emerald-300', act);
+        b.classList.toggle('border-slate-200', !act);
+        b.classList.toggle('bg-white', !act);
+        b.classList.toggle('text-slate-600', !act);
+        b.classList.toggle('dark:border-slate-800', !act);
+        b.classList.toggle('dark:bg-slate-900', !act);
+        b.classList.toggle('dark:text-slate-400', !act);
+      });
+    }
+
+    fmtBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeFmt = b.getAttribute('data-fmt') || 'All';
+        setActiveBtn(fmtBtns, b);
+        filterCards();
+      })
+    );
+    catBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeCat = b.getAttribute('data-cat') || 'All';
+        setActiveBtn(catBtns, b);
+        filterCards();
+      })
+    );
+    searchEl?.addEventListener('input', filterCards);
+  </script>
+</DocsLayout>

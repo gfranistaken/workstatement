@@ -1,0 +1,128 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents, { type HeadingItem } from '../components/TableOfContents.astro';
+
+interface NavLink {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  headings?: HeadingItem[];
+  prev?: NavLink;
+  next?: NavLink;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headings = [],
+  prev,
+  next,
+  wide = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="mx-auto flex w-full max-w-[1440px] gap-8 px-4 sm:px-6 lg:px-8">
+    <Sidebar currentPath={currentPath} />
+
+    <main class:list={['min-w-0 flex-1 py-8 lg:py-10', wide ? 'max-w-5xl' : 'max-w-3xl']}>
+      {eyebrow && (
+        <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          {eyebrow}
+        </div>
+      )}
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        {title}
+      </h1>
+      {description && (
+        <p class="mt-3 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+          {description}
+        </p>
+      )}
+
+      <div class="mt-8">
+        <slot />
+      </div>
+
+      {(prev || next) && (
+        <nav
+          aria-label="Page navigation"
+          class="mt-14 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-6 sm:grid-cols-2 dark:border-slate-800/80"
+        >
+          {prev ? (
+            <a
+              href={prev.href}
+              class="group flex flex-col rounded-xl border border-slate-200/80 p-4 hover:border-emerald-500/60 hover:bg-emerald-50/30 dark:border-slate-800 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-950/20 transition-all"
+            >
+              <span class="text-xs font-medium text-slate-400">Previous</span>
+              <span class="mt-1 text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-slate-100 dark:group-hover:text-emerald-400">
+                ← {prev.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {next && (
+            <a
+              href={next.href}
+              class="group flex flex-col items-end rounded-xl border border-slate-200/80 p-4 text-right hover:border-emerald-500/60 hover:bg-emerald-50/30 dark:border-slate-800 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-950/20 transition-all"
+            >
+              <span class="text-xs font-medium text-slate-400">Next</span>
+              <span class="mt-1 text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-slate-100 dark:group-hover:text-emerald-400">
+                {next.title} →
+              </span>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <footer class="mt-14 border-t border-slate-200/70 pt-6 text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-500 flex flex-wrap items-center justify-between gap-2">
+        <span>WorkStatement.com — Practitioner Reference &amp; Template Library</span>
+        <span>Built for Program Managers, Systems Engineers &amp; Contracting Officers</span>
+      </footer>
+    </main>
+
+    {!wide && <TableOfContents headings={headings} />}
+  </div>
+
+  <script is:inline>
+    // Lightweight scrollspy for right-hand TOC
+    const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+    if (tocLinks.length > 0) {
+      const headingEls = tocLinks
+        .map((a) => document.getElementById(a.getAttribute('data-toc-link')))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((a) => {
+                const active = a.getAttribute('data-toc-link') === id;
+                a.classList.toggle('text-emerald-600', active);
+                a.classList.toggle('dark:text-emerald-400', active);
+                a.classList.toggle('font-medium', active);
+                a.classList.toggle('text-slate-500', !active);
+                a.classList.toggle('dark:text-slate-400', !active);
+              });
+            }
+          }
+        },
+        { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+      );
+
+      headingEls.forEach((el) => observer.observe(el));
+    }
+  </script>
+</BaseLayout>

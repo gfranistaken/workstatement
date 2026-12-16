@@ -1,0 +1,626 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Work Statement Builder & Red-Team Linter"
+  description="Configure modular work statement outlines with live Golden-Thread synchronization across Scope, WBS, and Deliverables—or paste any existing draft into our 100% client-side Red-Team Linter."
+  eyebrow="Interactive Practitioner Studio · Runs 100% Locally in Your Browser"
+  wide={true}
+  prev={{ title: 'Template Library', href: '/templates' }}
+  next={{ title: 'Red-Team Checklist', href: '/guides/red-team-checklist' }}
+>
+  <!-- Mode Tabs -->
+  <div class="mb-6 flex items-center gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+    <button
+      type="button"
+      id="studio-tab-builder"
+      class="studio-tab rounded-lg border border-emerald-500/60 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
+    >
+      1. Golden-Thread Outline Builder
+    </button>
+    <button
+      type="button"
+      id="studio-tab-linter"
+      class="studio-tab rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 cursor-pointer"
+    >
+      2. Red-Team Draft Linter
+    </button>
+  </div>
+
+  <!-- ================= PANEL 1: GOLDEN-THREAD BUILDER ================= -->
+  <section id="panel-builder" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left: Configuration -->
+    <div class="lg:col-span-4 space-y-5 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Archetype</label>
+        <select
+          id="b-archetype"
+          class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        >
+          <option value="hardware">1.2 Hardware Subsystem Redesign</option>
+          <option value="software">2.1 Agile Software &amp; DevSecOps</option>
+          <option value="aiml">2.3 Data &amp; AI/ML Engineering</option>
+          <option value="mro">3.1 Depot MRO &amp; Sustainment</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Format</label>
+          <select
+            id="b-format"
+            class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          >
+            <option value="PWS">PWS (Outcome)</option>
+            <option value="SOW">SOW (Prescriptive)</option>
+            <option value="SOO">SOO (Objectives)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Sector Mode</label>
+          <select
+            id="b-sector"
+            class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          >
+            <option value="gov">Gov (FAR / DoD)</option>
+            <option value="comm">Commercial (B2B)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Project Variables</div>
+        <div>
+          <label class="block text-xs text-slate-500">Sponsoring Organization</label>
+          <input id="b-org" type="text" value="Program Executive Office (PEO)" class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500">System / Product Name</label>
+          <input id="b-system" type="text" value="High-Reliability Power Subsystem" class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500">Period of Performance</label>
+          <input id="b-pop" type="text" value="18 Months (Base + 2 Option Phases)" class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+        </div>
+      </div>
+
+      <div class="space-y-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Modular Scope Toggles <span class="text-emerald-600">(Live Sync)</span>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" class="b-mod accent-emerald-600" value="cyber" checked />
+          <span>Cybersecurity / RMF / SBOM Compliance</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" class="b-mod accent-emerald-600" value="safety" checked />
+          <span>System Safety &amp; Hazard Analysis</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" class="b-mod accent-emerald-600" value="evm" />
+          <span>Earned Value / Monthly Cost Reporting</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" class="b-mod accent-emerald-600" value="spares" />
+          <span>Initial Spares &amp; Provisioning Option</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" class="b-mod accent-emerald-600" value="training" />
+          <span>Operator &amp; Maintainer Training Package</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Right: Synchronized Output -->
+    <div class="lg:col-span-8 space-y-4">
+      <!-- Health & Export Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+          <span class="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            0 Orphan Deliverables
+          </span>
+          <span id="b-stat-wbs" class="text-slate-600 dark:text-slate-400">6 WBS Nodes</span>
+          <span id="b-stat-dlv" class="text-slate-600 dark:text-slate-400">6 Deliverables</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="b-copy-md"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+          >
+            Copy Markdown
+          </button>
+          <button
+            type="button"
+            id="b-dl-md"
+            class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
+          >
+            Download .md
+          </button>
+          <button
+            type="button"
+            id="b-dl-csv"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+          >
+            Export WBS + Deliverables (.csv)
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Rendered Markdown Preview -->
+      <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live Synchronized Outline</span>
+          <span id="b-rosetta-tag" class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">Gov FAR Mode (COR / CDRL / CLIN)</span>
+        </div>
+        <pre
+          id="b-preview"
+          class="ws-scroll max-h-[540px] overflow-auto rounded-lg bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 whitespace-pre-wrap dark:bg-[#0b0f14] dark:text-slate-200"
+        ></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2: RED-TEAM DRAFT LINTER ================= -->
+  <section id="panel-linter" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <label for="l-doc-type" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Document Type:</label>
+          <select id="l-doc-type" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900">
+            <option value="PWS">PWS</option>
+            <option value="SOW">SOW</option>
+            <option value="SOO">SOO</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          id="l-load-sample"
+          class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer"
+        >
+          Load Sample Flawed Draft
+        </button>
+      </div>
+
+      <textarea
+        id="l-input"
+        rows="18"
+        placeholder="Paste your draft SOO, SOW, or PWS text here. Analysis runs 100% locally in your browser—zero data is transmitted."
+        class="w-full rounded-xl border border-slate-200 bg-white p-4 font-mono text-xs leading-relaxed text-slate-800 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
+      ></textarea>
+
+      <button
+        type="button"
+        id="l-run"
+        class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
+      >
+        <span>Run 6-Point Red-Team Audit</span>
+      </button>
+    </div>
+
+    <div class="lg:col-span-5 space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Red-Team Audit Score</div>
+          <div id="l-score" class="mt-0.5 text-3xl font-bold font-mono text-slate-900 dark:text-white">— / 100</div>
+        </div>
+        <span id="l-grade" class="rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          Ready
+        </span>
+      </div>
+
+      <div id="l-findings" class="space-y-3 text-xs text-slate-600 dark:text-slate-400">
+        <p>Paste draft text on the left and click <strong>Run 6-Point Red-Team Audit</strong> to inspect format purity, weasel words, passive voice, orphan deliverables, contradictions, and CUI/OPSEC leaks.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // ================= TAB SWITCHING =================
+    const tabBuilder = document.getElementById('studio-tab-builder');
+    const tabLinter = document.getElementById('studio-tab-linter');
+    const panelBuilder = document.getElementById('panel-builder');
+    const panelLinter = document.getElementById('panel-linter');
+
+    function showTab(mode) {
+      const isBuilder = mode === 'builder';
+      panelBuilder.classList.toggle('hidden', !isBuilder);
+      panelBuilder.classList.toggle('grid', isBuilder);
+      panelLinter.classList.toggle('hidden', isBuilder);
+      panelLinter.classList.toggle('grid', !isBuilder);
+
+      tabBuilder.className = isBuilder
+        ? 'studio-tab rounded-lg border border-emerald-500/60 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer'
+        : 'studio-tab rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 cursor-pointer';
+      tabLinter.className = !isBuilder
+        ? 'studio-tab rounded-lg border border-emerald-500/60 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer'
+        : 'studio-tab rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 cursor-pointer';
+    }
+
+    tabBuilder.addEventListener('click', () => showTab('builder'));
+    tabLinter.addEventListener('click', () => showTab('linter'));
+    if (window.location.hash === '#linter') showTab('linter');
+
+    // ================= BUILDER LOGIC =================
+    const bArch = document.getElementById('b-archetype');
+    const bFmt = document.getElementById('b-format');
+    const bSec = document.getElementById('b-sector');
+    const bOrg = document.getElementById('b-org');
+    const bSys = document.getElementById('b-system');
+    const bPop = document.getElementById('b-pop');
+    const bMods = Array.from(document.querySelectorAll('.b-mod'));
+    const bPreview = document.getElementById('b-preview');
+    const bStatWbs = document.getElementById('b-stat-wbs');
+    const bStatDlv = document.getElementById('b-stat-dlv');
+    const bRosettaTag = document.getElementById('b-rosetta-tag');
+
+    // Sync initial sector with global header toggle
+    const savedSec = localStorage.getItem('ws-sector') || 'gov';
+    bSec.value = savedSec;
+    window.addEventListener('ws:sector-change', (e) => {
+      bSec.value = e.detail.sector;
+      renderBuilder();
+    });
+
+    const rosettaMap = {
+      gov: {
+        rep: "Contracting Officer's Representative (COR)",
+        co: 'Contracting Officer (CO)',
+        dlvList: 'Contract Data Requirements List (CDRL)',
+        prs: 'Performance Requirements Summary (PRS)',
+        clin: 'CLIN Option Gate',
+        ip: 'Government Rights in Data (GRID)',
+        tag: 'Gov FAR Mode (COR / CDRL / CLIN / GRID)',
+      },
+      comm: {
+        rep: 'Technical Project Monitor (TPM)',
+        co: 'Procurement Lead',
+        dlvList: 'Supplier Data Requirements List (SDRL)',
+        prs: 'Service Level Agreement (SLA) Matrix',
+        clin: 'Stage-Gate Milestone Option',
+        ip: 'Foreground / Background IP Schedule',
+        tag: 'Commercial B2B Mode (TPM / SDRL / SLA / IP)',
+      },
+    };
+
+    const archCore = {
+      hardware: {
+        title: 'Hardware Subsystem Redesign & Prototyping',
+        modules: [
+          { code: '1.1.1', sec: '3.1', title: 'Preliminary Design & Developmental TDP', dlv: ['DLV-01', 'Preliminary Design Package (PDR)', 'PDR - 10 Bus. Days', 'Buyer Approval'] },
+          { code: '1.1.2', sec: '3.2', title: 'Prototype Fabrication & Iterative T&E', dlv: ['DLV-02', 'Prototype Test & Evaluation Report', 'PTA - 5 Bus. Days', 'Buyer Approval'] },
+          { code: '1.1.3', sec: '3.3', title: 'Detailed Product Design & Qualification', dlv: ['DLV-03', 'Qualification Test Report & Final TDP', 'PRR - 10 Bus. Days', 'Buyer Approval'] },
+          { code: '1.2.1', sec: '3.4', title: 'Program Management & Integrated Master Schedule', dlv: ['DLV-04', 'Integrated Master Schedule (IMS)', 'Monthly (5th Bus. Day)', 'Info / Review'] },
+        ],
+      },
+      software: {
+        title: 'Agile Custom Software & DevSecOps Delivery',
+        modules: [
+          { code: '1.1', sec: '3.1', title: 'Architecture Runway & MVP Release', dlv: ['DLV-01', 'Living Architecture & CI/CD Pipeline Repo', 'Sprint 2 Exit', 'Buyer Approval'] },
+          { code: '1.2', sec: '3.2', title: 'Iterative Agile Delivery & Backlog Execution', dlv: ['DLV-02', 'Working Production Software Increment', 'Every 2-Week Sprint', 'Automated DoD'] },
+          { code: '1.3', sec: '3.3', title: 'Automated Quality, Testing & DevSecOps', dlv: ['DLV-03', 'Automated Test Coverage & SAST/DAST Telemetry', 'Continuous (CI/CD)', 'Zero Crit/High'] },
+          { code: '1.4', sec: '3.4', title: 'Agile Governance & Flow Metrics', dlv: ['DLV-04', 'Live DORA & Backlog Burn-Up Dashboard', 'Continuous', 'Info / Review'] },
+        ],
+      },
+      aiml: {
+        title: 'Data, Analytics & AI/ML Model Engineering',
+        modules: [
+          { code: '1.1', sec: '3.1', title: 'Data Lineage, Curation & Golden Evaluation Set', dlv: ['DLV-01', 'Versioned Golden Evaluation Dataset & Lineage Log', 'Milestone 1', 'Buyer Approval'] },
+          { code: '1.2', sec: '3.2', title: 'Model Engineering, Grounding & Quantitative Validation', dlv: ['DLV-02', 'Model Evaluation & Hallucination Benchmark Report', 'Pre-Release', 'Buyer Approval'] },
+          { code: '1.3', sec: '3.3', title: 'Adversarial Red-Teaming & Model Cards', dlv: ['DLV-03', 'Model Card & Red-Team Vulnerability Assessment', 'Pre-ATO / Prod', 'Buyer Approval'] },
+          { code: '1.4', sec: '3.4', title: 'MLOps Productionization & Drift Telemetry', dlv: ['DLV-04', 'Live Drift & Latency Monitoring Dashboard', 'Continuous', 'SLA Enforced'] },
+        ],
+      },
+      mro: {
+        title: 'Depot Maintenance, Repair & Overhaul (MRO)',
+        modules: [
+          { code: '1.1', sec: '3.1', title: 'Asset Induction, Teardown & Standard Overhaul', dlv: ['DLV-01', 'Asset Induction & Return-to-Service Certificate', 'Per Asset (TAT <= 30d)', 'Buyer Acceptance'] },
+          { code: '1.2', sec: '3.2', title: 'Beyond Economical Repair (BER) & Over-and-Above Governance', dlv: ['DLV-02', 'BER / Over-and-Above Inspection Report', 'Within 5 Bus. Days', 'CO/Procurement Approval'] },
+          { code: '1.3', sec: '3.3', title: 'Spares Buffer & Obsolescence / DMSMS Management', dlv: ['DLV-03', 'Quarterly DMSMS & Buffer Stock Health Report', 'Quarterly', 'Info / Review'] },
+          { code: '1.4', sec: '3.4', title: 'Failure Reporting & Corrective Action System (FRACAS)', dlv: ['DLV-04', 'FRACAS Trend & Root-Cause Analysis Log', 'Monthly', 'Buyer Review'] },
+        ],
+      },
+    };
+
+    const optionalModules = {
+      cyber: { code: '1.2.2', title: 'Cybersecurity, RMF & SBOM Compliance', dlv: ['DLV-OPT-1', 'CycloneDX/SPDX SBOM & Vulnerability Scan Package', 'Each Release / Gate', 'Zero Criticals'] },
+      safety: { code: '1.2.3', title: 'System Safety & Hazard Analysis', dlv: ['DLV-OPT-2', 'System Safety Hazard Analysis Report (SSHA)', 'PDR & CDR', 'Buyer Approval'] },
+      evm: { code: '1.2.4', title: 'Earned Value & Monthly Cost/Schedule Analytics', dlv: ['DLV-OPT-3', 'Integrated Program Management Report (IPMR/EVM)', 'Monthly (10th Bus. Day)', 'Info / Review'] },
+      spares: { code: '1.2.5', title: 'Initial Spares & Provisioning Option', dlv: ['DLV-OPT-4', 'Provisioning Parts List (PPL) & Spares Delivery', 'Option Exercise + 60d', 'Buyer Approval'] },
+      training: { code: '1.2.6', title: 'Operator & Maintainer Training Curriculum', dlv: ['DLV-OPT-5', 'Training Syllabus, Courseware & Delivery Sign-Off', 'IOC - 30 Days', 'Buyer Approval'] },
+    };
+
+    let lastMarkdown = '';
+    let lastCsv = '';
+
+    function renderBuilder() {
+      const arch = archCore[bArch.value];
+      const fmt = bFmt.value;
+      const r = rosettaMap[bSec.value];
+      const org = bOrg.value.trim() || '[Sponsoring Organization]';
+      const sys = bSys.value.trim() || '[System Name]';
+      const pop = bPop.value.trim() || '[Period of Performance]';
+
+      bRosettaTag.textContent = r.tag;
+
+      const enabledOpt = bMods.filter((m) => m.checked).map((m) => optionalModules[m.value]);
+      const allMods = [
+        ...arch.modules,
+        ...enabledOpt.map((m, idx) => ({ ...m, sec: `3.${arch.modules.length + idx + 1}` })),
+      ];
+
+      bStatWbs.textContent = `${allMods.length} WBS Nodes`;
+      bStatDlv.textContent = `${allMods.length} Deliverables`;
+
+      const titleMap = {
+        SOO: `STATEMENT OF OBJECTIVES (SOO)`,
+        SOW: `STATEMENT OF WORK (SOW)`,
+        PWS: `PERFORMANCE WORK STATEMENT (PWS)`,
+      };
+
+      const lines = [
+        `# ${titleMap[fmt]}: ${sys}`,
+        ``,
+        `- **Sponsoring Organization:** ${org}`,
+        `- **Archetype:** ${arch.title}`,
+        `- **Period of Performance:** ${pop}`,
+        `- **Contract Authority:** ${r.co}`,
+        `- **Technical Oversight:** ${r.rep}`,
+        `- **IP / Data Governance:** ${r.ip}`,
+        ``,
+        `## 1.0 Purpose & Scope`,
+        `This ${fmt} establishes the ${fmt === 'SOO' ? 'top-level program objectives and constraints' : fmt === 'PWS' ? 'required performance outcomes and measurable quality standards' : 'prescriptive technical tasks, engineering gates, and deliverables'} for ${org} to execute the **${sys}** program using phased ${r.clin} governance.`,
+        ``,
+        `## 2.0 ${fmt === 'SOO' ? 'Program Objectives' : fmt === 'PWS' ? 'Performance Requirements' : 'Task Requirements'}`,
+        ``,
+      ];
+
+      allMods.forEach((m) => {
+        lines.push(`### ${m.sec} ${m.title} (WBS ${m.code})`);
+        if (fmt === 'SOO') {
+          lines.push(`**Objective:** Achieve ${m.title.toLowerCase()} for ${sys}. Offerors shall propose their tailored execution methodology, WBS decomposition, and verification milestones.`);
+        } else if (fmt === 'PWS') {
+          lines.push(`**Required Result:** Deliver verified ${m.title.toLowerCase()} for ${sys} in accordance with ${m.dlv[0]}.`);
+          lines.push(`**Performance Standard:** 100% traceability to baseline requirements; zero (0) unresolved Critical defects at gate review (${m.dlv[2]}).`);
+        } else {
+          lines.push(`The Contractor shall execute ${m.title.toLowerCase()} for ${sys}, coordinate formal reviews with the ${r.rep}, and submit **${m.dlv[1]} (${m.dlv[0]})** by ${m.dlv[2]}.`);
+        }
+        lines.push(``);
+      });
+
+      lines.push(`## 3.0 Synchronized Work Breakdown Structure (WBS)`);
+      lines.push(`| WBS Code | Section | Work Package Title | Linked Deliverable |`);
+      lines.push(`| --- | --- | --- | --- |`);
+      allMods.forEach((m) => {
+        lines.push(`| ${m.code} | ${m.sec} | ${m.title} | ${m.dlv[0]} |`);
+      });
+      lines.push(``);
+
+      lines.push(`## 4.0 ${r.dlvList}`);
+      lines.push(`| ID | Deliverable Title | WBS | Due / Cadence | Approval Authority |`);
+      lines.push(`| --- | --- | --- | --- | --- |`);
+      allMods.forEach((m) => {
+        lines.push(`| ${m.dlv[0]} | ${m.dlv[1]} | ${m.code} | ${m.dlv[2]} | ${m.dlv[3]} |`);
+      });
+
+      if (fmt === 'PWS') {
+        lines.push(``);
+        lines.push(`## 5.0 ${r.prs}`);
+        lines.push(`| Ref | Required Outcome | Acceptable Quality Level (AQL) | Surveillance Method |`);
+        lines.push(`| --- | --- | --- | --- |`);
+        allMods.forEach((m, idx) => {
+          lines.push(`| PO-${idx + 1} | ${m.title} | 100% on-time (${m.dlv[2]}); 0 Critical defects | ${r.rep} Gate Audit / Telemetry |`);
+        });
+      }
+
+      lastMarkdown = lines.join('\n');
+      bPreview.textContent = lastMarkdown;
+
+      const csvLines = [
+        'WBS Code,Section,Work Package Title,Deliverable ID,Deliverable Title,Cadence,Approval',
+        ...allMods.map((m) =>
+          [m.code, m.sec, m.title, m.dlv[0], m.dlv[1], m.dlv[2], m.dlv[3]]
+            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .join(',')
+        ),
+      ];
+      lastCsv = csvLines.join('\n');
+    }
+
+    [bArch, bFmt, bSec, bOrg, bSys, bPop, ...bMods].forEach((el) => {
+      el.addEventListener('input', renderBuilder);
+      el.addEventListener('change', renderBuilder);
+    });
+    renderBuilder();
+
+    document.getElementById('b-copy-md').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(lastMarkdown);
+      const btn = e.currentTarget;
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => (btn.textContent = orig), 1600);
+    });
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('b-dl-md').addEventListener('click', () => {
+      triggerDownload(`workstatement-${bArch.value}-${bFmt.value.toLowerCase()}.md`, lastMarkdown, 'text/markdown');
+    });
+    document.getElementById('b-dl-csv').addEventListener('click', () => {
+      triggerDownload(`wbs-deliverables-${bArch.value}.csv`, lastCsv, 'text/csv');
+    });
+
+    // ================= RED-TEAM LINTER LOGIC =================
+    const lInput = document.getElementById('l-input');
+    const lType = document.getElementById('l-doc-type');
+    const lScore = document.getElementById('l-score');
+    const lGrade = document.getElementById('l-grade');
+    const lFindings = document.getElementById('l-findings');
+
+    const sampleFlawed = `STATEMENT OF OBJECTIVES (SOO) — CUI // FOUO
+NSN 6135-01-492-8812 — Legacy System Upgrade
+
+3.1 Program Management
+The Contractor shall hold 60-minute weekly meetings and provide ongoing engineering support as appropriate in a timely manner. Monthly reports shall be delivered to the PMO, etc.
+
+3.2 Testing & Provisioning
+The system shall be tested using best efforts prior to delivery (TBD). The Contractor shall host a Provisioning Conference and submit DLV-01 and DLV-09.
+
+3.9 Logistics
+Provisioning is not required under this contract.
+
+Appendix B: Deliverables
+DLV-01 | Test Report | Monthly`;
+
+    document.getElementById('l-load-sample').addEventListener('click', () => {
+      lType.value = 'SOO';
+      lInput.value = sampleFlawed;
+      runLinter();
+    });
+
+    function runLinter() {
+      const text = lInput.value || '';
+      const docType = lType.value;
+      if (!text.trim()) return;
+
+      const findings = [];
+      let deductions = 0;
+
+      // 1. Weasel words
+      const weasels = ['as appropriate', 'best efforts', 'timely manner', 'etc.', 'tbd', 'as required', 'ongoing support'];
+      const foundWeasels = weasels.filter((w) => text.toLowerCase().includes(w));
+      if (foundWeasels.length > 0) {
+        deductions += Math.min(25, foundWeasels.length * 6);
+        findings.push({
+          sev: 'High',
+          title: `Ambiguous / Weasel Words (${foundWeasels.length} found)`,
+          detail: `Detected unenforceable phrasing: ${foundWeasels.map((w) => `"${w}"`).join(', ')}. Replace with objective thresholds, counts, or deadlines.`,
+        });
+      }
+
+      // 2. Passive voice / split responsibility
+      const passiveMatches = text.match(/\b(shall be|will be)\s+(tested|delivered|verified|provided|completed|reviewed|submitted)\b/gi) || [];
+      if (passiveMatches.length > 0) {
+        deductions += Math.min(18, passiveMatches.length * 6);
+        findings.push({
+          sev: 'Medium',
+          title: `Passive Voice / Split Responsibility (${passiveMatches.length} instances)`,
+          detail: `Found: ${[...new Set(passiveMatches)].join(', ')}. Name the responsible party explicitly ("The Contractor shall...").`,
+        });
+      }
+
+      // 3. Format Purity
+      if (docType === 'SOO') {
+        const shalls = (text.match(/\bcontractor shall\b/gi) || []).length;
+        if (shalls >= 2) {
+          deductions += 20;
+          findings.push({
+            sev: 'Critical',
+            title: `"SOO in Name Only" Violation (${shalls} prescriptive "Contractor shall" clauses)`,
+            detail: 'A true SOO states top-level objectives and lets offerors propose the SOW/PWS. Remove prescriptive "Contractor shall" instructions or reclassify as SOW/PWS.',
+          });
+        }
+      } else if (docType === 'PWS') {
+        const hasMetrics = /(\d+%|\bAQL\b|\bSLA\b|\bPRS\b|≤|≥|<=|>=)/i.test(text);
+        if (!hasMetrics) {
+          deductions += 20;
+          findings.push({
+            sev: 'Critical',
+            title: '"Fake PWS" Risk — No Measurable Standards Detected',
+            detail: 'No numeric thresholds, percentages, AQLs, or PRS/SLA references found. Every PWS requires measurable performance standards.',
+          });
+        }
+      }
+
+      // 4. Orphan / Ghost Deliverables
+      const dlvMatches = text.match(/\b(DLV-\d+|CDRL\s+[A-Z]\d{3})\b/gi) || [];
+      const counts = {};
+      dlvMatches.forEach((id) => {
+        const key = id.toUpperCase().replace(/\s+/g, ' ');
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      const singles = Object.entries(counts)
+        .filter(([, c]) => c === 1)
+        .map(([k]) => k);
+      if (singles.length > 0) {
+        deductions += 15;
+        findings.push({
+          sev: 'High',
+          title: `Potential Orphan / Ghost Deliverables (${singles.join(', ')})`,
+          detail: 'These deliverable IDs appear only once in the document—meaning they are either cited in prose without an Appendix table entry (Ghost) or listed in the table without a scope pointer (Orphan).',
+        });
+      }
+
+      // 5. Internal Contradictions
+      if (/provisioning/i.test(text) && /provisioning\s+is\s+not\s+required/i.test(text) && /provisioning\s+conference/i.test(text)) {
+        deductions += 15;
+        findings.push({
+          sev: 'High',
+          title: 'Internal Scope Contradiction Detected',
+          detail: 'Draft references a "Provisioning Conference" while another section states "Provisioning is not required." Reconcile optional scope blocks.',
+        });
+      }
+
+      // 6. CUI / OPSEC Scrubber
+      const opsecHits = [];
+      if (/\b(CUI|FOUO|DISTRO\s+[B-F])\b/i.test(text)) opsecHits.push('CUI / FOUO / Distribution marking');
+      if (/\b\d{4}-\d{2}-\d{3}-\d{4}\b/.test(text)) opsecHits.push('National Stock Number (NSN)');
+      if (opsecHits.length > 0) {
+        deductions += 20;
+        findings.push({
+          sev: 'Critical',
+          title: 'CUI / OPSEC Sanitization Alert',
+          detail: `Detected sensitive identifiers: ${opsecHits.join(', ')}. Scrub before sharing externally or publishing.`,
+        });
+      }
+
+      const score = Math.max(0, 100 - deductions);
+      lScore.textContent = `${score} / 100`;
+      if (score >= 90) {
+        lGrade.textContent = 'Solicitation Ready';
+        lGrade.className = 'rounded-lg bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      } else if (score >= 70) {
+        lGrade.textContent = 'Needs Tightening';
+        lGrade.className = 'rounded-lg bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      } else {
+        lGrade.textContent = 'High Risk · Red-Team Fail';
+        lGrade.className = 'rounded-lg bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+      }
+
+      if (findings.length === 0) {
+        lFindings.innerHTML = `<div class="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"><strong>Clean Audit!</strong> Zero weasel words, passive voice traps, format violations, orphan deliverables, or OPSEC markers detected.</div>`;
+      } else {
+        lFindings.innerHTML = findings
+          .map((f) => {
+            const badgeCls =
+              f.sev === 'Critical'
+                ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                : f.sev === 'High'
+                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                : 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300';
+            return `
+              <div class="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-slate-900 dark:text-white">${f.title}</strong>
+                  <span class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${badgeCls}">${f.sev}</span>
+                </div>
+                <p class="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">${f.detail}</p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    document.getElementById('l-run').addEventListener('click', runLinter);
+  </script>
+</DocsLayout>
