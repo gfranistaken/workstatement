@@ -9,7 +9,7 @@ nextTitle: "Atomic Clause Library"
 nextHref: "/clauses"
 ---
 
-> **Why MIL-HDBK-245E Matters:** Even for commercial B2B engineering leads, `MIL-HDBK-245E` (*DoD Handbook for Preparation of Statement of Work*) is the most battle-tested engineering grammar ever written for separating **what a product must be** from **what a contractor must do** and **what data must be delivered**.
+> **Handbook, Not Dogma:** `MIL-HDBK-245E` (*DoD Handbook for Preparation of Statement of Work*) is a **guidance handbook, not a binding mandate**. Use it from first principles: adopt its battle-tested grammar for preventing ambiguity, separating specs from scope, and avoiding contract disputes—and deliberately modernize past its 1990s paper-heavy assumptions wherever living digital repositories, Agile/AI delivery, or modular pathways serve the mission better.
 
 ## 1. Uniform Contract Format (UCF) Boundary Rules
 
