@@ -106,6 +106,6 @@ order: 6
 
 | Objective | Metric | Acceptable Quality Level (AQL) | Surveillance | Remedy / Incentive |
 | --- | --- | --- | --- | --- |
-| Routine & UrgentTAT | Calendar days from induction to serviceable shipment (less Buyer hold days) | ≥95%on-time (≤30d Routine; ≤10d Critical/AOG) | Weekly Audit of DLV-MRO-01 & Shipping Logs | 2%per-unit invoice credit per week late (capped at 10%); Incentive fee for ≥99% on-time |
-| Repair Quality / Reliability | Zero-defect receipt & 90-day warranty survival rate | ≥98%defect-free return; <2% 90-day repeat failure | Quality Audits & Field Return Tracking | Free-of-charge expedited warranty re-work + two-way freight at Contractor expense |
+| Routine & Urgent TAT | Calendar days from induction to serviceable shipment (less Buyer hold days) | ≥95% on-time (≤30d Routine; ≤10d Critical/AOG) | Weekly Audit of DLV-MRO-01 & Shipping Logs | 2%per-unit invoice credit per week late (capped at 10%); Incentive fee for ≥99% on-time |
+| Repair Quality / Reliability | Zero-defect receipt & 90-day warranty survival rate | ≥98% defect-free return; <2% 90-day repeat failure | Quality Audits & Field Return Tracking | Free-of-charge expedited warranty re-work + two-way freight at Contractor expense |
 | O&A & BER Compliance | Timely teardown quotes & zero unauthorized O&A billing | 100%quotes within ≤5 bus. days; Zero (0) unapproved O&A charges | 100%Contracting Officer / TPM Invoice Review | Disallowance of any unapproved O&A charges |

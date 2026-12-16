@@ -1,24 +1,67 @@
 ---
+import { getCollection } from 'astro:content';
 import { SIDEBAR_NAV } from '../data/navigation';
 import { ROSETTA_TERMS } from '../data/rosetta';
+import { TAXONOMY } from '../data/taxonomy';
+
+const guides = await getCollection('guides');
+const templates = await getCollection('templates');
+
+function extractSnippet(body: string) {
+  return body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/[#>*`|_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1200);
+}
 
 const searchIndex = [
-  ...SIDEBAR_NAV.flatMap((group) =>
-    group.items.map((item) => ({
-      title: item.title,
-      href: item.href,
-      category: group.title,
-      badge: item.badge || '',
-      keywords: `${item.title} ${group.title} ${item.badge || ''}`.toLowerCase(),
-    }))
-  ),
+  ...guides.map((g) => ({
+    title: g.data.title,
+    href: `/guides/${g.id}`,
+    category: g.data.eyebrow || 'Practitioner Guide',
+    badge: 'GUIDE',
+    snippet: g.data.description,
+    keywords: `${g.data.title} ${g.data.description} ${extractSnippet(g.body || '')}`.toLowerCase(),
+  })),
+  ...templates.map((t) => ({
+    title: t.data.title,
+    href: `/templates/${t.data.groupSlug}?format=${t.data.format.toLowerCase()}`,
+    category: t.data.category,
+    badge: t.data.format,
+    snippet: t.data.description,
+    keywords: `${t.data.title} ${t.data.description} ${t.data.category} ${t.data.contractTypes} ${extractSnippet(t.body || '')}`.toLowerCase(),
+  })),
   ...ROSETTA_TERMS.map((t) => ({
     title: `${t.govTerm} ↔ ${t.commercialTerm}`,
     href: `/rosetta#${t.id}`,
     category: 'Rosetta Stone',
     badge: t.category,
+    snippet: t.notes,
     keywords: `${t.concept} ${t.govTerm} ${t.commercialTerm} ${t.notes}`.toLowerCase(),
   })),
+  ...TAXONOMY.flatMap((cat) =>
+    cat.archetypes.map((a) => ({
+      title: a.name,
+      href: a.templateHref || `/taxonomy#${cat.id}`,
+      category: `Domain Map · ${cat.title}`,
+      badge: a.bestFormats.join(' · '),
+      snippet: `${a.govContext} | ${a.commercialContext}`,
+      keywords: `${a.name} ${a.govContext} ${a.commercialContext} ${cat.title} ${a.bestFormats.join(' ')}`.toLowerCase(),
+    }))
+  ),
+  ...SIDEBAR_NAV.filter((g) => g.title === 'Interactive Tools' || g.title === 'Getting Started').flatMap((group) =>
+    group.items.map((item) => ({
+      title: item.title,
+      href: item.href,
+      category: group.title,
+      badge: item.badge || '',
+      snippet: '',
+      keywords: `${item.title} ${group.title} ${item.badge || ''}`.toLowerCase(),
+    }))
+  ),
 ];
 ---
 
@@ -27,9 +70,9 @@ const searchIndex = [
   role="dialog"
   aria-modal="true"
   aria-label="Search documentation"
-  class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/50 p-4 pt-[12vh] backdrop-blur-xs"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/50 p-4 pt-[11vh] backdrop-blur-xs"
 >
-  <div class="w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+  <div class="w-full max-w-2xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
     <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
       <svg class="h-4 w-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -37,7 +80,7 @@ const searchIndex = [
       <input
         id="search-input"
         type="text"
-        placeholder="Search SOO, SOW, PWS, WBS, CDRL, templates, Rosetta terms…"
+        placeholder="Search guides, templates, MIL-STD-881F, DD 1423, DFARS, QASP, AS9102…"
         autocomplete="off"
         class="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100"
       />
@@ -46,11 +89,11 @@ const searchIndex = [
       </kbd>
     </div>
 
-    <ul id="search-results" class="ws-scroll max-h-80 overflow-y-auto divide-y divide-slate-100 p-2 dark:divide-slate-800/70"></ul>
+    <ul id="search-results" class="ws-scroll max-h-96 overflow-y-auto divide-y divide-slate-100 p-2 dark:divide-slate-800/70"></ul>
 
     <div class="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
-      <span>Type to filter guides, templates &amp; Rosetta terms</span>
-      <span><kbd class="font-mono">↵</kbd> to open · <kbd class="font-mono">ESC</kbd> to close</span>
+      <span id="search-count">Full-text search across guides, templates, DIDs &amp; Rosetta terms</span>
+      <span><kbd class="font-mono">↑↓</kbd> navigate · <kbd class="font-mono">↵</kbd> open · <kbd class="font-mono">ESC</kbd> close</span>
     </div>
   </div>
 </div>
@@ -59,10 +102,14 @@ const searchIndex = [
   const modal = document.getElementById('search-modal');
   const input = document.getElementById('search-input');
   const resultsEl = document.getElementById('search-results');
+  const countEl = document.getElementById('search-count');
   const triggers = [
     document.getElementById('search-trigger'),
     document.getElementById('search-trigger-mobile'),
   ];
+
+  let activeIdx = 0;
+  let currentMatches = [];
 
   function openSearch() {
     modal?.classList.remove('hidden');
@@ -79,32 +126,70 @@ const searchIndex = [
     modal?.classList.remove('flex');
   }
 
+  function updateActiveRow() {
+    const links = Array.from(resultsEl?.querySelectorAll('a[data-idx]') || []);
+    links.forEach((a, i) => {
+      const act = i === activeIdx;
+      a.classList.toggle('bg-emerald-50/90', act);
+      a.classList.toggle('dark:bg-emerald-950/40', act);
+      if (act) a.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   function renderResults(query) {
     if (!resultsEl) return;
-    const q = query.trim().toLowerCase();
-    const matches = q
-      ? searchIndex.filter((item) => item.keywords.includes(q)).slice(0, 12)
-      : searchIndex.slice(0, 10);
+    const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    activeIdx = 0;
 
-    if (matches.length === 0) {
-      resultsEl.innerHTML = `<li class="px-3 py-8 text-center text-sm text-slate-500">No matches for "${q.replace(/</g, '&lt;')}"</li>`;
+    if (tokens.length === 0) {
+      currentMatches = searchIndex.slice(0, 10);
+    } else {
+      currentMatches = searchIndex
+        .map((item) => {
+          const allMatch = tokens.every((t) => item.keywords.includes(t));
+          if (!allMatch) return null;
+          let score = 0;
+          const titleL = item.title.toLowerCase();
+          for (const t of tokens) {
+            if (titleL.includes(t)) score += 10;
+            else score += 2;
+          }
+          return { item, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 15)
+        .map((x) => x.item);
+    }
+
+    if (countEl) {
+      countEl.textContent = tokens.length
+        ? `${currentMatches.length} result${currentMatches.length === 1 ? '' : 's'} for "${query.trim()}"`
+        : `Full-text search across ${searchIndex.length} guides, templates & terms`;
+    }
+
+    if (currentMatches.length === 0) {
+      resultsEl.innerHTML = `<li class="px-3 py-8 text-center text-sm text-slate-500">No matches for "${query.replace(/</g, '&lt;')}"</li>`;
       return;
     }
 
-    resultsEl.innerHTML = matches
+    resultsEl.innerHTML = currentMatches
       .map(
-        (m) => `
+        (m, idx) => `
       <li>
-        <a href="${m.href}" class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 transition-colors">
+        <a href="${m.href}" data-idx="${idx}" class="flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 transition-colors">
           <div class="min-w-0">
             <div class="truncate text-sm font-medium text-slate-900 dark:text-slate-100">${m.title}</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">${m.category}</div>
+            ${m.snippet ? `<div class="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">${m.snippet}</div>` : ''}
+            <div class="mt-0.5 text-[11px] text-emerald-600/90 dark:text-emerald-400/90">${m.category}</div>
           </div>
           ${m.badge ? `<span class="shrink-0 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">${m.badge}</span>` : ''}
         </a>
       </li>`
       )
       .join('');
+
+    updateActiveRow();
   }
 
   triggers.forEach((btn) => btn?.addEventListener('click', openSearch));
@@ -118,8 +203,23 @@ const searchIndex = [
       e.preventDefault();
       if (modal?.classList.contains('hidden')) openSearch();
       else closeSearch();
-    } else if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
+      return;
+    }
+    if (modal?.classList.contains('hidden')) return;
+
+    if (e.key === 'Escape') {
       closeSearch();
+    } else if (e.key === 'ArrowDown' && currentMatches.length > 0) {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % currentMatches.length;
+      updateActiveRow();
+    } else if (e.key === 'ArrowUp' && currentMatches.length > 0) {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
+      updateActiveRow();
+    } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
+      e.preventDefault();
+      window.location.href = currentMatches[activeIdx].href;
     }
   });
 </script>

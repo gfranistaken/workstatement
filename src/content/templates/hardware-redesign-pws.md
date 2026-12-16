@@ -16,7 +16,9 @@ order: 3
 
 - **Archetype:** 1.2 Hardware Subsystem Redesign & Phased Prototyping (Form-Fit-Function Replacement)
 
-- **Practitioner Guidance Box for workstatement.com — Avoiding the "Fake PWS" Trap:**
+<!-- ws-meta-start -->
+> **Practitioner Guidance Box for workstatement.com — Avoiding the "Fake PWS" Trap:**
+<!-- ws-meta-end -->
 
 - One of the most common mistakes in government (FAR Subpart 37.6) and commercial contracting is taking a prescriptive Statement of Work (SOW), running a global *Find & Replace* of "SOW" → "PWS", and calling it performance-based.
 
@@ -177,7 +179,7 @@ The table below serves as the contractual **Performance Requirements Summary (PR
 | PO-3 (3.1.3 / WBS 1.1.1.3) | Phase 3 Qualification & LRIP-Ready TDP | Production-representative units pass full Qualification; FCA/PCA verify build-to Product TDP | 100% Qualification test pass (post-RCCA); 100% FCA/PCA discrepancy closure | Witnessed Qual Testing + 100% Audit at CDR, TRR, FCA & PCA | Final Milestone / Incentive Fee release; CPARS / Supplier Scorecard rating; non-conforming re-test at Contractor cost |
 | PO-4 (3.2 / WBS 1.1.2) | Requirements Traceability & Config Control | Bi-directional RVTM, CCB-controlled baselines, and counterfeit-free BOM | 100% requirements traced; Zero (0) unauthorized baseline changes or counterfeit parts | Periodic Audit of Digital Repository, DLV-10, & BOM (DLV-18) | Immediate stop-ship / quarantine and replacement of non-conforming/counterfeit material at Contractor expense |
 | PO-5 (3.3 / WBS 1.1.3) | Test Validity & Buyer Witness Access | Calibrated testing per approved procedures with advance Buyer witness notification | 100% calibrated setups; ≥10 bus. days advance witness notice; ≤1 report rework cycle | On-site / Virtual Test Witnessing & Review of DLV-11–DLV-13 | Unwitnessed tests (without prior Buyer waiver) or uncalibrated runs invalidated and repeated at Contractor expense |
-| PO-6 (3.4 / WBS 1.1.4) | Data Timeliness, First-Time Quality & Schedule Control | On-time, accurate CDRL/SDRL submittals and critical-path IMS predictability | ≥95%on-time delivery; ≥90% first-time acceptance; Major gates within ≤10 bus. days of baseline | Monthly Surveillance of Deliverable Log, DLV-05, & DLV-08 | Cure notice / corrective action plan; payment withhold on delinquent deliverables; CPARS / Scorecard adjustment |
+| PO-6 (3.4 / WBS 1.1.4) | Data Timeliness, First-Time Quality & Schedule Control | On-time, accurate CDRL/SDRL submittals and critical-path IMS predictability | ≥95% on-time delivery; ≥90% first-time acceptance; Major gates within ≤10 bus. days of baseline | Monthly Surveillance of Deliverable Log, DLV-05, & DLV-08 | Cure notice / corrective action plan; payment withhold on delinquent deliverables; CPARS / Scorecard adjustment |
 | PO-7 (3.5 / WBS 1.1.5) | System Safety, IP Clarity & Security Compliance | Pre-test safety releases approved; timely mishap reporting; zero undisclosed proprietary lock-in or data breaches | Zero (0) unauthorized tests, data breaches, or undisclosed IP claims; 100% timely incident reporting | 100% Verification of DLV-14, DLV-15, DLV-21, DLV-24 & Safety Audits | Immediate test suspension for safety/cyber non-compliance; removal of unauthorized proprietary markings per contract clauses |
 
 ### 5.0 Quality Assurance Surveillance Plan (QASP) & Governance Framework

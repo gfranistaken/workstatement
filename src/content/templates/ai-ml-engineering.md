@@ -60,7 +60,7 @@ order: 9
 
 - **Generative / RAG Faithfulness Benchmark (if applicable):** Achieve ≥95% citation groundedness (faithfulness to retrieved source chunks) and ≤2% ungrounded hallucination rate on the Golden Evaluation Set, returning deterministic abstention responses when source confidence falls below threshold.
 
-- **Inference Latency & Unit Economics:** Maintain p95 end-to-end inference latency ≤[2.5] seconds at [X] concurrent requests while maintaining average compute/token cost ≤$[X.XX] per 1,000 queries.
+- **Inference Latency & Unit Economics:** Maintain p95 end-to-end inference latency ≤[2.5] seconds at [X] concurrent requests while maintaining average compute/token cost ≤$[X.XX] per 1,000 queries.
 
 #### 3.3 Adversarial Red-Teaming, Explainability & Model Cards (WBS 1.3)
 
@@ -80,7 +80,7 @@ order: 9
 
 - **Reproducible Model Registry:** Version 100% of training code, prompts, model weights/adapters, hyperparameters, and evaluation scores in a Buyer-owned Model Registry ([MLflow / Weights & Biases / Cloud Native]).
 
-- **Continuous Drift Detection:** Instrument live telemetry monitoring input covariate shift, embedding drift, latency spikes, and user feedback thumbs-down rates, alerting within ≤1 hour if rolling accuracy/faithfulness degrades >3% below baseline.
+- **Continuous Drift Detection:** Instrument live telemetry monitoring input covariate shift, embedding drift, latency spikes, and user feedback thumbs-down rates, alerting within ≤1 hour if rolling accuracy/faithfulness degrades >3% below baseline.
 
 ### 4.0 Data Sovereignty, IP Rights & Zero-External-Training Mandate
 
@@ -119,6 +119,6 @@ order: 9
 
 | Objective | Metric | Acceptable Quality Level (AQL) | Surveillance | Remedy / Incentive |
 | --- | --- | --- | --- | --- |
-| Model Accuracy & Groundedness | Holdout F1 / Precision & RAG Citation Faithfulness | F1≥[0.90]; Faithfulness ≥95%; Hallucination≤2% | Automated Evaluation Harness on Buyer Holdout Set | Blocks production promotion; mandatory model remediation/retraining if live drift exceeds3% |
+| Model Accuracy & Groundedness | Holdout F1 / Precision & RAG Citation Faithfulness | F1≥[0.90]; Faithfulness ≥95%; Hallucination ≤2% | Automated Evaluation Harness on Buyer Holdout Set | Blocks production promotion; mandatory model remediation/retraining if live drift exceeds 3% |
 | Inference Speed & Efficiency | End-to-end p95 latency & unit query cost | p95 ≤[2.5]s; Cost ≤$[X.XX]/1k queries | Live OpenTelemetry Logs | Architectural optimization at Contractor expense if unit cost/latency breaches ceiling |
 | Data Sovereignty & AI Security | Unauthorized external data egress & Critical prompt-injection bypasses | Zero (0) external data leaks; Zero (0) Critical bypasses | VPC Flow Logs & Red-Team Suite | Immediate suspension, breach remediation, and contractual damages for data egress violation |

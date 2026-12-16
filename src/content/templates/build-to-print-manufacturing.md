@@ -22,7 +22,7 @@ order: 11
 
 - Once a hardware design is locked (post-CDR/PCA) and the Buyer owns a validated **Product-Level Technical Data Package (TDP)**, innovation on product geometry or part selection is *dangerous* without formal engineering review.
 
-- **How this Template Solves It:** Unlike Archetype 1.2 (where we solicited design creativity), this **Build-to-Print SOW** enforces **zero (**0**) unauthorized deviations** from the build-to TDP, strict **First Article Inspection & Testing (FAI/FAT)** before unlocking volume production, **Statistical Process Control (**Cpk≥1.33**)** on Critical-to-Quality (CTQ) features, counterfeit-part traceability, and **Lot Acceptance Testing (LAT)**.
+- **How this Template Solves It:** Unlike Archetype 1.2 (where we solicited design creativity), this **Build-to-Print SOW** enforces **zero (**0**) unauthorized deviations** from the build-to TDP, strict **First Article Inspection & Testing (FAI/FAT)** before unlocking volume production, **Statistical Process Control (**Cpk ≥1.33**)** on Critical-to-Quality (CTQ) features, counterfeit-part traceability, and **Lot Acceptance Testing (LAT)**.
 
 ## Full-Text Build-to-Print Manufacturing Statement of Work (SOW)
 
@@ -60,7 +60,7 @@ order: 11
 
 - **Process Capability (**Cpk**):** Track real-time Statistical Process Control (SPC) charts on all drawing Key Characteristics / Critical-to-Quality (CTQ) dimensions, maintaining process capability index:
 
-Cpk≥1.33
+Cpk ≥1.33
 
 Any process dropping below Cpk=1.33 requires immediate 100% containment inspection and documented corrective action (DLV-MFG-04).
 

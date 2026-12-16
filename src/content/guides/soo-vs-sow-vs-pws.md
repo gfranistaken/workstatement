@@ -31,11 +31,11 @@ This guide demystifies the three core work statement architectures—**SOO**, **
 
 At their core, SOOs, PWSs, and SOWs sit along a **Spectrum of Buyer Prescription**—ranging from *maximum vendor flexibility* on the left to *strict buyer process control* on the right:
 
-SOO (Why / Strategic Ends)⟶PWS (What / Measurable Outcomes)⟶SOW (How / Specific Tasks)
+> **The Spectrum of Prescription:** `SOO (Why / Strategic Ends)` → `PWS (What / Measurable Outcomes)` → `SOW (How / Specific Tasks)`
 
 ### 2.1 Statement of Objectives (SOO)
 
-- **Core Question Answered:* "What strategic business or mission outcomes are we trying to achieve, and within what constraints?"*
+- **Core Question Answered:** *"What strategic business or mission outcomes are we trying to achieve, and within what constraints?"*
 
 - **How It Works:** A concise buyer-authored solicitation document (typically 2--6 pages) that states high-level program objectives, operational constraints, and top-level schedule/budget boundaries. Crucially, **the SOO does not become the final contract work statement** in most acquisitions. Instead, competing vendors respond to the SOO by proposing their own technical solution, **Contractor Statement of Work (CSOW) or PWS**, Work Breakdown Structure (WBS), and Integrated Master Schedule (IMS).
 
@@ -45,7 +45,7 @@ SOO (Why / Strategic Ends)⟶PWS (What / Measurable Outcomes)⟶SOW (Ho
 
 ### 2.2 Performance Work Statement (PWS)
 
-- **Core Question Answered:* "What required results must be delivered, and against what measurable quality/timeliness standards will success be judged?"*
+- **Core Question Answered:** *"What required results must be delivered, and against what measurable quality/timeliness standards will success be judged?"*
 
 - **How It Works:** An outcome-driven contract document (8--25 pages) that specifies **what** outputs and performance levels are required without dictating **how** the supplier organizes its internal workflows to achieve them. Every PWS pairs directly with a **Performance Requirements Summary (PRS)** (or commercial **Service Level Agreement [SLA] Matrix**) and a **Quality Assurance Surveillance Plan (QASP)**.
 
@@ -55,7 +55,7 @@ SOO (Why / Strategic Ends)⟶PWS (What / Measurable Outcomes)⟶SOW (Ho
 
 ### 2.3 Statement of Work (SOW)
 
-- **Core Question Answered:* "Exactly what step-by-step tasks, processes, compliance standards, and milestones must the contractor execute?"*
+- **Core Question Answered:** *"Exactly what step-by-step tasks, processes, compliance standards, and milestones must the contractor execute?"*
 
 - **How It Works:** A task- and process-specific contract document (10--50+ pages) where the buyer defines explicit work packages, engineering gate reviews, mandatory standards, testing sequences, and administrative controls. An SOW is **not** an outdated mistake—it is the *correct* choice whenever process deviation creates unacceptable safety, regulatory, manufacturing, or legal risk.
 
@@ -68,7 +68,7 @@ SOO (Why / Strategic Ends)⟶PWS (What / Measurable Outcomes)⟶SOW (Ho
 | Dimension | Statement of Objectives (SOO) | Performance Work Statement (PWS) | Statement of Work (SOW) |
 | --- | --- | --- | --- |
 | Primary Focus | High-level strategic objectives & constraints (Why) | Required outputs & measurable quality metrics (What) | Specific tasks, methods & step-by-step procedures (How) |
-| Typical Length | 2--6pages | 8--25pages (plus PRS/SLA Matrix) | 10--50+pages |
+| Typical Length | 2–6 pages | 8–25 pages (plus PRS/SLA Matrix) | 10–50+ pages |
 | Who Writes the Execution Plan? | Competing Vendors propose the SOW/PWS, WBS & IMS during bidding | Buyer defines outcomes/metrics; Vendor controls internal execution methods | Buyer defines tasks, sequence, reviews & compliance steps upfront |
 | Technical Risk Allocation | Shared or shifted to Vendor based on proposed solution & fee type | Shifted primarily to Vendor to meet Acceptable Quality Levels (AQLs) | Retained largely by Buyer (if Vendor follows Buyer's steps and fails, Buyer owns design/process flaw) |
 | Primary Surveillance Mechanism | Source Selection Evaluation → Executed via resulting CSOW/PWS | PRS / SLA Matrix & QASP (objective KPIs, AQLs, remedies/incentives) | COR / Technical Monitor Inspection, Milestone Gate Reviews & Audits |
@@ -111,7 +111,7 @@ A valid PWS never stops at Section 3.0 requirements. To function legally and ope
 
 Use a traditional SOW when *how* the work is performed is inseparable from the validity of the result:
 
-- **Build-to-Print Manufacturing:** A supplier fabricating flight-critical hardware against a locked Technical Data Package (TDP) must follow exact special processes (NADCAP heat treat, AS9102 First Article Inspection, Cpk≥1.33 process capability) with **zero** unauthorized creative design changes.
+- **Build-to-Print Manufacturing:** A supplier fabricating flight-critical hardware against a locked Technical Data Package (TDP) must follow exact special processes (NADCAP heat treat, AS9102 First Article Inspection, Cpk ≥1.33 process capability) with **zero** unauthorized creative design changes.
 
 - **Engineering & Advisory Services (SETA / A&AS):** Where strict legal firewalls govern Organizational Conflicts of Interest (OCI) and Non-Personal Services boundaries.
 
@@ -125,19 +125,19 @@ Nothing clarifies the difference between an SOO, SOW, and PWS faster than viewin
 
 ### Scenario A: Hardware Subsystem Redesign & Prototyping
 
-- **SOO Version (Solicitation Objective):* "Objective 3.1 — Prototyping & Risk Reduction: Mature the proposed power module architecture through iterative prototyping and developmental testing in an operationally representative environment to retire thermal, shock/vibration, and producibility risks prior to committing to detailed build-to product baselines."*
+- **SOO Version (Solicitation Objective):** *"Objective 3.1 — Prototyping & Risk Reduction: Mature the proposed power module architecture through iterative prototyping and developmental testing in an operationally representative environment to retire thermal, shock/vibration, and producibility risks prior to committing to detailed build-to product baselines."*
 
-- **SOW Version (Prescriptive Task):* "3.1.2 Phase 2 Prototyping: The Contractor shall fabricate twelve (12) brassboard prototype units in accordance with approved Preliminary TDP drawings (**DLV-06**), conduct biweekly 60-minute Integrated Test Team (ITT) meetings, submit Test Procedures (**DLV-13**) thirty (30) calendar days prior to testing, execute environmental shock and thermal testing at [Designated Facility]**, and present results at a formal Prototype Testing Assessment (PTA)."*
+- **SOW Version (Prescriptive Task):** *"3.1.2 Phase 2 Prototyping: The Contractor shall fabricate twelve (12) brassboard prototype units in accordance with approved Preliminary TDP drawings (**DLV-06**), conduct biweekly 60-minute Integrated Test Team (ITT) meetings, submit Test Procedures (**DLV-13**) thirty (30) calendar days prior to testing, execute environmental shock and thermal testing at [Designated Facility]**, and present results at a formal Prototype Testing Assessment (PTA)."*
 
-- **PWS Version (Measurable Outcome):* "3.1.2 Phase 2 Prototype Validation — Required Result: Fabricate and test operationally representative prototypes demonstrating full compliance with System Specification [SPEC-001] across thermal and dynamic envelopes. Performance Standard: Achieve* 100% *specification threshold verification during witnessed developmental testing, deliver validated Test Reports (**DLV-14**) within* 10 *business days of test completion, and close* 100% *of Critical-1 Request for Action (RFA) items prior to Phase 2 Gate exit."*
+- **PWS Version (Measurable Outcome):** *"3.1.2 Phase 2 Prototype Validation — Required Result: Fabricate and test operationally representative prototypes demonstrating full compliance with System Specification [SPEC-001] across thermal and dynamic envelopes. Performance Standard: Achieve* 100% *specification threshold verification during witnessed developmental testing, deliver validated Test Reports (**DLV-14**) within* 10 *business days of test completion, and close* 100% *of Critical-1 Request for Action (RFA) items prior to Phase 2 Gate exit."*
 
 ### Scenario B: Software Development & Security
 
-- **SOO Version:* "Objective 3.2 — Continuous DevSecOps Delivery: Establish an automated cloud-native software delivery pipeline capable of releasing secure, accessible capability increments continuously to production with zero vendor lock-in."*
+- **SOO Version:** *"Objective 3.2 — Continuous DevSecOps Delivery: Establish an automated cloud-native software delivery pipeline capable of releasing secure, accessible capability increments continuously to production with zero vendor lock-in."*
 
-- **SOW Version:* "3.2.1 Software Build & Scanning: The Contractor shall configure GitLab CI pipelines using Terraform v1.x, run SonarQube static analysis and OWASP ZAP dynamic scans every night at 0200 UTC, hold daily 15-minute standups at 0900 EST, and submit monthly PDF Software Quality Assurance Reports."*
+- **SOW Version:** *"3.2.1 Software Build & Scanning: The Contractor shall configure GitLab CI pipelines using Terraform v1.x, run SonarQube static analysis and OWASP ZAP dynamic scans every night at 0200 UTC, hold daily 15-minute standups at 0900 EST, and submit monthly PDF Software Quality Assurance Reports."*
 
-- **PWS Version:* "3.2.1 Continuous Secure Delivery — Required Result: Deliver working, tested production-ready software increments into the Buyer repository every 2-week Sprint. Performance Standard: Maintain* ≥85% *rolling 3-sprint backlog commitment reliability,* ≥80% *automated unit test coverage,* ≤10% *Change Failure Rate, and **zero (***0***)** unremediated Critical or High vulnerabilities deployed to production."*
+- **PWS Version:** *"3.2.1 Continuous Secure Delivery — Required Result: Deliver working, tested production-ready software increments into the Buyer repository every 2-week Sprint. Performance Standard: Maintain* ≥85% *rolling 3-sprint backlog commitment reliability,* ≥80% *automated unit test coverage,* ≤10% *Change Failure Rate, and **zero (***0***)** unremediated Critical or High vulnerabilities deployed to production."*
 
 ## 6. Aligning Work Statements with Contract Pricing Types
 
@@ -175,7 +175,7 @@ While defense/federal agencies and commercial enterprises use different acronyms
 
 A work statement never exists in isolation. World-class program architecture enforces an unbroken, 1-to-1 relational link—the **Golden Thread**—across five artifacts:
 
-System Spec (Technical Performance)⟷WBS (Cost/Work Buckets)⟷SOW/PWS (Tasks/Outcomes)⟷IMS (Schedule)⟷CDRL/SDRL (Data Evidence)
+System Spec (Technical Performance)⟷WBS (Cost/Work Buckets)⟷SOW/PWS (Tasks/Outcomes)⟷IMS (Schedule)⟷CDRL/SDRL (Data Evidence)
 
 ### Rules for Maintaining the Golden Thread
 
@@ -209,7 +209,7 @@ Before releasing any RFP or signing any commercial SOW, run your draft through t
 
 ### 3. Split Responsibility & Passive Voice Traps
 
-- **Symptom:* "The Contractor and Buyer shall jointly validate the interface"* or *"Test fixtures will be calibrated prior to TRR."*
+- **Symptom:** *"The Contractor and Buyer shall jointly validate the interface"* or *"Test fixtures will be calibrated prior to TRR."*
 
 - **Fix:** Joint responsibility means **nobody** is legally accountable when schedules slip. Assign one party to *author/execute* and the other party to *witness/approve within* X *business days*.
 
@@ -243,22 +243,22 @@ Ask these four sequential questions to pick the right work statement architectur
 
 - **Do we want competing vendors to propose fundamentally different technical architectures, methodologies, or schedules?**
 
-- **YES** ⟶ Issue a **Statement of Objectives (SOO)** in the RFP and require offerors to submit a proposed PWS or CSOW.
+- **YES** → Issue a **Statement of Objectives (SOO)** in the RFP and require offerors to submit a proposed PWS or CSOW.
 
-- **NO** ⟶ Proceed to Question 2.
+- **NO** → Proceed to Question 2.
 
 - **Must the vendor follow an exact, pre-defined step-by-step recipe where process deviation creates safety, manufacturing, construction-code, or legal/OCI non-compliance?**
 
-- **YES** ⟶ Write a **Prescriptive Statement of Work (SOW)** (e.g., *Build-to-Print Manufacturing, Design-Build Construction, SETA Advisory*).
+- **YES** → Write a **Prescriptive Statement of Work (SOW)** (e.g., *Build-to-Print Manufacturing, Design-Build Construction, SETA Advisory*).
 
-- **NO** ⟶ Proceed to Question 3.
+- **NO** → Proceed to Question 3.
 
 - **Can we define objective, measurable quality, timeliness, or availability outcomes (SLAs/AQLs) and let the vendor optimize its internal staffing and workflows?**
 
-- **YES** ⟶ Write a **Performance Work Statement (PWS)** paired with a **PRS/SLA Matrix** and **QASP** (e.g., *Agile DevSecOps, Depot MRO, IT Managed Services, AI/ML Pipelines, Stage-Gate Subsystem Development*).
+- **YES** → Write a **Performance Work Statement (PWS)** paired with a **PRS/SLA Matrix** and **QASP** (e.g., *Agile DevSecOps, Depot MRO, IT Managed Services, AI/ML Pipelines, Stage-Gate Subsystem Development*).
 
-- **NO** ⟶ Proceed to Question 4.
+- **NO** → Proceed to Question 4.
 
 - **Is this a large, multi-phase hybrid program (e.g., R&D + Production + Sustainment)?**
 
-- **YES** ⟶ Use a **Modular / Hybrid Contract Structure**: pair an **SOW or Stage-Gate PWS** for Engineering Development CLINs, a **Build-to-Print SOW** for Full-Rate Production CLINs, and an **Availability PWS** for Depot Sustainment CLINs!
+- **YES** → Use a **Modular / Hybrid Contract Structure**: pair an **SOW or Stage-Gate PWS** for Engineering Development CLINs, a **Build-to-Print SOW** for Full-Rate Production CLINs, and an **Availability PWS** for Depot Sustainment CLINs!

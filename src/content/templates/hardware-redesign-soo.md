@@ -16,9 +16,13 @@ order: 1
 
 - **Archetype:** 1.2 Hardware Subsystem Redesign & Phased Prototyping (Form-Fit-Function Replacement)
 
-- **Illustrative Scenario:** High-Reliability Thermal Power Module Redesign (Sanitized from legacy weapon-system battery replacement; 100% public-domain safe)
+<!-- ws-meta-start -->
+> **Illustrative Scenario:** High-Reliability Thermal Power Module Redesign (Sanitized from legacy weapon-system battery replacement; 100% public-domain safe)
+<!-- ws-meta-end -->
 
-- **Usage Note for Website:** A true SOO does **not** dictate weekly meeting durations or detailed task steps. Instead, it establishes top-level technical, schedule, and management objectives so competing offerors can propose their own tailored Statement of Work (SOW) or Performance Work Statement (PWS), Contract WBS (CWBS), and Integrated Master Schedule (IMS).
+<!-- ws-meta-start -->
+> **Usage Note for Website:** A true SOO does **not** dictate weekly meeting durations or detailed task steps. Instead, it establishes top-level technical, schedule, and management objectives so competing offerors can propose their own tailored Statement of Work (SOW) or Performance Work Statement (PWS), Contract WBS (CWBS), and Integrated Master Schedule (IMS).
+<!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)
 

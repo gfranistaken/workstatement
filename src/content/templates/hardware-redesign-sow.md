@@ -311,7 +311,7 @@ The Contractor shall establish a centralized Program Management function oversee
 | 1.1.3 | 3 | System Test & Evaluation (Program Level) | 3.3 | Active (Phases 1–3) |
 | 1.1.4 | 3 | Program Management & Controls | 3.4 | Active (Phases 1–3) |
 | 1.1.5 | 3 | System Safety, Data & Compliance | 3.5 | Active (Phases 1–3) |
-| 1.1.6 | 3 | Product Support & Modular Logistics Elements | 3.5.5, 3.6 | Partial / Modular |
+| 1.1.6 | 3 | Product Support & Modular Logistics Elements | 3.5, 3.6 | Partial / Modular |
 | 1.1.6.1 | 4 | Operator & Maintenance Training | 3.6.1 | Optional Toggle (Inactive) |
 | 1.1.6.2 | 4 | Peculiar Support Equipment | 3.6.2 | Optional Toggle (Inactive) |
 | 1.1.6.3 | 4 | Operational Site Activation | 3.6.3 | Optional Toggle (Inactive) |

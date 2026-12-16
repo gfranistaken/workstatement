@@ -31,6 +31,53 @@ function parseFrontmatter(raw) {
   return { meta, body: match[2].trim() };
 }
 
+/**
+ * Strip website-only guidance callouts so downloaded .docx / .md are 100% solicitation-ready.
+ */
+function stripWebsiteMeta(body) {
+  return body
+    .replace(/<!-- ws-meta-start -->[\s\S]*?<!-- ws-meta-end -->\s*/g, '')
+    .replace(/^- \*\*Archetype:\*\*.*\n?/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/**
+ * Rosetta Stone Commercial B2B translator for dual-sector downloads.
+ */
+const COMMERCIAL_REPLACEMENTS = [
+  [/Contracting Officer's Representative \(COR\)/g, 'Technical Project Monitor (TPM)'],
+  [/Contracting Officer \(CO\s*\/\s*KO\)/g, 'Procurement Lead'],
+  [/Contracting Officer \(CO\)/g, 'Procurement Lead'],
+  [/Government Program Team \(GPT\)/g, 'Customer Core Team'],
+  [/Contract Data Requirements List \(CDRL\)/g, 'Supplier Data Requirements List (SDRL)'],
+  [/Performance Requirements Summary \(PRS\)/g, 'Service Level Agreement (SLA) Matrix'],
+  [/Quality Assurance Surveillance Plan \(QASP\)/g, 'Buyer Governance & Acceptance Audit Plan'],
+  [/Government Rights in Data \(GRID\)/g, 'Background & Foreground IP Rights Schedule'],
+  [/Government Furnished Property \(GFP\)/g, 'Customer Furnished Property (CFP)'],
+  [/Government Furnished Equipment \(GFE\)/g, 'Customer Furnished Equipment (CFE)'],
+  [/Government Furnished Information \(GFI\)/g, 'Customer Furnished Information (CFI)'],
+  [/Data Item Description \(DID\)/g, 'Deliverable Format Specification'],
+  [/\bCDRL\s*\/\s*SDRL\b/g, 'SDRL'],
+  [/\bCDRLs?\b/g, (m) => (m.endsWith('s') ? 'SDRLs' : 'SDRL')],
+  [/\bCLINs?\b/g, (m) => (m.endsWith('s') ? 'Stage-Gate Milestones' : 'Stage-Gate Milestone')],
+  [/\bCOR\b/g, 'TPM'],
+  [/\bQASP\b/g, 'Buyer Audit Plan'],
+  [/\bGFP\/GFE\/GFI\b/g, 'CFP/CFE/CFI'],
+  [/\bGFP\b/g, 'CFP'],
+  [/\bGFE\b/g, 'CFE'],
+  [/\bGFI\b/g, 'CFI'],
+  [/\bGRID\b/g, 'IP Rights Schedule'],
+];
+
+function toCommercial(text) {
+  let out = text;
+  for (const [pattern, replacement] of COMMERCIAL_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
 function parseInlineRuns(text) {
   const runs = [];
   const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
@@ -57,7 +104,7 @@ function parseInlineRuns(text) {
 }
 
 function parseTableBlock(lines) {
-  const rows = lines
+  return lines
     .filter((l) => !/^\|\s*[-:]+/.test(l))
     .map((l) =>
       l
@@ -66,10 +113,9 @@ function parseTableBlock(lines) {
         .split('|')
         .map((c) => c.trim().replace(/\\\|/g, '|'))
     );
-  return rows;
 }
 
-function buildDocxFromMarkdown(title, meta, body) {
+function buildDocxFromMarkdown(title, meta, body, sectorLabel) {
   const children = [
     new Paragraph({
       text: title,
@@ -79,7 +125,7 @@ function buildDocxFromMarkdown(title, meta, body) {
     new Paragraph({
       children: [
         new TextRun({
-          text: `Format: ${meta.format || ''}  |  Archetype: ${meta.archetypeCode || ''}  |  Contract Types: ${meta.contractTypes || ''}  |  Source: WorkStatement.com`,
+          text: `Format: ${meta.format || ''}  |  Edition: ${sectorLabel}  |  Contract Types: ${meta.contractTypes || ''}  |  Source: WorkStatement.com`,
           italics: true,
           color: '64748B',
           size: 18,
@@ -100,7 +146,6 @@ function buildDocxFromMarkdown(title, meta, body) {
       continue;
     }
 
-    // Markdown table
     if (line.startsWith('|')) {
       const tableLines = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
@@ -116,7 +161,6 @@ function buildDocxFromMarkdown(title, meta, body) {
           return copy;
         });
 
-        // Add to CSV export
         csvRows.push(...normalized, []);
 
         const docxTable = new Table({
@@ -161,7 +205,6 @@ function buildDocxFromMarkdown(title, meta, body) {
       continue;
     }
 
-    // Headings
     const hMatch = line.match(/^(#{1,5})\s+(.*)$/);
     if (hMatch) {
       const levelMap = {
@@ -182,7 +225,6 @@ function buildDocxFromMarkdown(title, meta, body) {
       continue;
     }
 
-    // Bullet item
     if (line.startsWith('- ') || line.startsWith('* ')) {
       children.push(
         new Paragraph({
@@ -195,7 +237,6 @@ function buildDocxFromMarkdown(title, meta, body) {
       continue;
     }
 
-    // Regular paragraph
     children.push(
       new Paragraph({
         children: parseInlineRuns(line),
@@ -240,26 +281,31 @@ async function main() {
     const id = file.replace(/\.md$/, '');
     const raw = fs.readFileSync(path.join(TEMPLATES_DIR, file), 'utf-8');
     const { meta, body } = parseFrontmatter(raw);
+    const cleanBody = stripWebsiteMeta(body);
     const title = meta.title || id;
 
-    // 1. Clean Markdown download
-    const mdOut = `# ${title}\n\n> Format: ${meta.format || ''} | Archetype: ${meta.archetypeCode || ''} | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${body}\n`;
-    fs.writeFileSync(path.join(OUT_DIR, `${id}.md`), mdOut, 'utf-8');
+    // 1. Gov FAR Edition (.md, .docx, -tables.csv)
+    const govMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: Government (FAR / DoD) | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${cleanBody}\n`;
+    fs.writeFileSync(path.join(OUT_DIR, `${id}.md`), govMd, 'utf-8');
 
-    // 2. Formatted Word (.docx) download
-    const { doc, csvRows } = buildDocxFromMarkdown(title, meta, body);
-    const buf = await Packer.toBuffer(doc);
-    fs.writeFileSync(path.join(OUT_DIR, `${id}.docx`), buf);
-
-    // 3. CSV tables export (WBS / CDRL / PRS)
-    if (csvRows.length > 0) {
-      fs.writeFileSync(path.join(OUT_DIR, `${id}-tables.csv`), toCsv(csvRows), 'utf-8');
+    const govRes = buildDocxFromMarkdown(title, meta, cleanBody, 'Government (FAR / DoD)');
+    fs.writeFileSync(path.join(OUT_DIR, `${id}.docx`), await Packer.toBuffer(govRes.doc));
+    if (govRes.csvRows.length > 0) {
+      fs.writeFileSync(path.join(OUT_DIR, `${id}-tables.csv`), toCsv(govRes.csvRows), 'utf-8');
     }
+
+    // 2. Commercial B2B Edition (-commercial.md, -commercial.docx)
+    const commBody = toCommercial(cleanBody);
+    const commMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: Commercial (B2B / MSA) | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${commBody}\n`;
+    fs.writeFileSync(path.join(OUT_DIR, `${id}-commercial.md`), commMd, 'utf-8');
+
+    const commRes = buildDocxFromMarkdown(title, meta, commBody, 'Commercial (B2B / MSA)');
+    fs.writeFileSync(path.join(OUT_DIR, `${id}-commercial.docx`), await Packer.toBuffer(commRes.doc));
 
     count++;
   }
 
-  console.log(`Generated downloadable .md, .docx, and .csv packs for ${count} templates in public/downloads/`);
+  console.log(`Generated clean Gov FAR + Commercial B2B downloadable packs for ${count} templates in public/downloads/`);
 }
 
 main().catch((err) => {

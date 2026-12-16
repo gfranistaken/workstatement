@@ -20,7 +20,7 @@ order: 8
 
 - **Practitioner Callout for workstatement.com — Bridging Engineering WBS with Construction CSI MasterFormat:**
 
-- Facility and laboratory projects fail when PMs omit **Independent Commissioning (Cx)**, **Utility Outage Coordination**, or **As-Built BIM/Redline** turn-over prior to releasing final retention payments. This template bridges phased Design Reviews (35%→65%→95%→Issued for Construction [IFC]) with CSI MasterFormat trade execution and formal Commissioning.
+- Facility and laboratory projects fail when PMs omit **Independent Commissioning (Cx)**, **Utility Outage Coordination**, or **As-Built BIM/Redline** turn-over prior to releasing final retention payments. This template bridges phased Design Reviews (35%→65%→95%→Issued for Construction [IFC]) with CSI MasterFormat trade execution and formal Commissioning.
 
 ## Full-Text Design-Build Facility Modernization Statement of Work (SOW)
 

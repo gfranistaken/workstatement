@@ -22,7 +22,7 @@ order: 10
 
 - Poorly written IT Help Desk contracts price support **per ticket closed** or measure raw ticket volume. That rewards the vendor for applying temporary band-aids that generate repeat tickets rather than fixing underlying root causes!
 
-- **How this Template Solves It:** This ITIL v4-aligned **Managed Services PWS** pairs **First-Contact Resolution (**FCR≥75%**)** and strict **Severity-1 to Severity-4 Response/Resolution SLAs** with mandatory **Problem Management**—requiring permanent root-cause elimination that *reduces* recurring ticket volume per user over time, backed by a **Monthly At-Risk Service Credit Pool**.
+- **How this Template Solves It:** This ITIL v4-aligned **Managed Services PWS** pairs **First-Contact Resolution (**FCR ≥75%**)** and strict **Severity-1 to Severity-4 Response/Resolution SLAs** with mandatory **Problem Management**—requiring permanent root-cause elimination that *reduces* recurring ticket volume per user over time, backed by a **Monthly At-Risk Service Credit Pool**.
 
 ## Full-Text IT Managed Services & Service Desk Performance Work Statement (PWS)
 
@@ -54,13 +54,13 @@ order: 10
 
 - **Performance Standards:**
 
-- **Call/Chat Responsiveness:** Maintain Average Speed of Answer (ASA) ≤60 seconds and Call Abandonment Rate ≤5%.
+- **Call/Chat Responsiveness:** Maintain Average Speed of Answer (ASA) ≤60 seconds and Call Abandonment Rate ≤5%.
 
 - **First-Contact Resolution (**FCR**):** Resolve ≥75% of eligible Tier 1 incidents during initial contact without escalation, and maintain Ticket Reopen Rate ≤3%.
 
-- **Onboarding / Offboarding Timeliness:** Provision 100% of standard new-hire accounts/laptops prior to Day-1 start (when requested ≥3 business days ahead), and revoke 100% of terminated user access within ≤15 minutes of urgent HR/Security notice (≤4 hours routine).
+- **Onboarding / Offboarding Timeliness:** Provision 100% of standard new-hire accounts/laptops prior to Day-1 start (when requested ≥3 business days ahead), and revoke 100% of terminated user access within ≤15 minutes of urgent HR/Security notice (≤4 hours routine).
 
-- **Customer Satisfaction (**CSAT**):** Maintain rolling monthly transactional CSAT≥4.5/5.0 (≥90% positive).
+- **Customer Satisfaction (**CSAT**):** Maintain rolling monthly transactional CSAT ≥4.5/5.0 (≥90% positive).
 
 #### 3.3 Cloud / Network Operations (NOC), Availability & Patch Management (WBS 1.3)
 
@@ -70,9 +70,9 @@ order: 10
 
 - **Core Infrastructure Uptime:** Maintain ≥99.9% monthly unplanned availability across mission-critical production networks, identity services, and cloud workloads (excluding approved maintenance windows).
 
-- **Patch & Vulnerability SLA:** Remediate 100% of actively exploited Zero-Day / CISA KEV vulnerabilities within ≤48 hours, Critical vulnerabilities (CVSS ≥9.0) within ≤7 calendar days, and High vulnerabilities (CVSS 7.0–8.9) within ≤14 calendar days.
+- **Patch & Vulnerability SLA:** Remediate 100% of actively exploited Zero-Day / CISA KEV vulnerabilities within ≤48 hours, Critical vulnerabilities (CVSS ≥9.0) within ≤7 calendar days, and High vulnerabilities (CVSS 7.0–8.9) within ≤14 calendar days.
 
-- **Backup & Disaster Recovery Verification:** Achieve ≥99% automated daily backup success and execute semi-annual live restoration/failover drills meeting RPO≤[4] hours and RTO≤[8] hours (DLV-IT-03).
+- **Backup & Disaster Recovery Verification:** Achieve ≥99% automated daily backup success and execute semi-annual live restoration/failover drills meeting RPO ≤[4] hours and RTO ≤[8] hours (DLV-IT-03).
 
 #### 3.4 24×7×365 Security Operations (SOC) & Incident Response (WBS 1.4)
 
@@ -80,7 +80,7 @@ order: 10
 
 - **Performance Standards:**
 
-- **Mean Time to Detect (**MTTD**) & Contain (**MTTC**):** Triage Critical SIEM/EDR alerts within ≤15 minutes of generation, isolate compromised endpoints within ≤30 minutes of confirmed malicious activity, and notify the Buyer CISO / ISSM within ≤1 hour (DLV-IT-04).
+- **Mean Time to Detect (**MTTD**) & Contain (**MTTC**):** Triage Critical SIEM/EDR alerts within ≤15 minutes of generation, isolate compromised endpoints within ≤30 minutes of confirmed malicious activity, and notify the Buyer CISO / ISSM within ≤1 hour (DLV-IT-04).
 
 #### 3.5 Problem Management, Knowledge Base & Continuous Automation (WBS 1.5)
 
@@ -88,7 +88,7 @@ order: 10
 
 - **Performance Standards:**
 
-- Open a formal Problem Record with Root Cause Analysis (RCA) within ≤5 business days for every Priority-1/Priority-2 outage and for any incident category generating ≥10 repeat tickets per month (DLV-IT-05).
+- Open a formal Problem Record with Root Cause Analysis (RCA) within ≤5 business days for every Priority-1/Priority-2 outage and for any incident category generating ≥10 repeat tickets per month (DLV-IT-05).
 
 - Maintain 100% of operational runbooks and self-service KB articles inside the Buyer's ITSM portal, updating KBs monthly to drive year-over-year reduction in preventable Tier-1 ticket volume per user.
 
@@ -98,10 +98,10 @@ order: 10
 
 | Priority Level | Operational Impact Definition | Initial Response SLA | Restoration / Resolution SLA |
 | --- | --- | --- | --- |
-| P1 — Critical | Enterprise/site-wide outage, critical production system down, or active security breach | ≤15 minutes(24×7) | ≤2 hours(95% target) |
-| P2 — High | Major department/VIP impact or degraded core service with no practical workaround | ≤30 minutes(24×7) | ≤4 hours(95% target) |
-| P3 — Medium | Single-user productivity blocked or non-critical system issue with workaround | ≤2 business hours | ≤1 business day(92% target) |
-| P4 — Low / Request | Standard service request, how-to inquiry, or minor cosmetic issue | ≤4 business hours | ≤3 business days(95% target) |
+| P1 — Critical | Enterprise/site-wide outage, critical production system down, or active security breach | ≤15 minutes(24×7) | ≤2 hours(95% target) |
+| P2 — High | Major department/VIP impact or degraded core service with no practical workaround | ≤30 minutes(24×7) | ≤4 hours(95% target) |
+| P3 — Medium | Single-user productivity blocked or non-critical system issue with workaround | ≤2 business hours | ≤1 business day(92% target) |
+| P4 — Low / Request | Standard service request, how-to inquiry, or minor cosmetic issue | ≤4 business hours | ≤3 business days(95% target) |
 
 #### 4.2 Aligned IT Managed Services WBS & Deliverables
 
@@ -127,8 +127,8 @@ order: 10
 
 | KPI | Target AQL | Measurement Source | Monthly Fee-at-Risk Weight |
 | --- | --- | --- | --- |
-| Core Production Availability | ≥99.9%uptime | Automated Synthetic/NOC Monitoring | 4%credit per 0.1% below target |
-| P1 / P2 Restoration Timeliness | ≥95%within SLA (≤2h P1, ≤4h P2) | Buyer ITSM Timestamp Audit | 3%credit if<95% |
-| Critical/KEV Patch & Offboarding SLA | 100%KEV ≤48h, Crit ≤7d, Urgent Offboard≤15m | Vulnerability Scanner & IAM Logs | 3%credit for any unexcused breach |
-| First-Contact Resolution (FCR) & Reopen Rate | FCR≥75%AND Reopen≤3% | Buyer ITSM Analytics | 2.5%credit if missed |
-| Telephony ASA & End-UserCSAT | ASA≤60sANDCSAT≥4.5/5.0 | ACD / ITSM Survey Logs | 2.5%credit if missed |
+| Core Production Availability | ≥99.9% uptime | Automated Synthetic/NOC Monitoring | 4%credit per 0.1% below target |
+| P1 / P2 Restoration Timeliness | ≥95% within SLA (≤2h P1, ≤4h P2) | Buyer ITSM Timestamp Audit | 3%credit if<95% |
+| Critical/KEV Patch & Offboarding SLA | 100%KEV ≤48h, Crit ≤7d, Urgent Offboard ≤15m | Vulnerability Scanner & IAM Logs | 3%credit for any unexcused breach |
+| First-Contact Resolution (FCR) & Reopen Rate | FCR ≥75% AND Reopen ≤3% | Buyer ITSM Analytics | 2.5%credit if missed |
+| Telephony ASA & End-UserCSAT | ASA ≤60sANDCSAT ≥4.5/5.0 | ACD / ITSM Survey Logs | 2.5%credit if missed |

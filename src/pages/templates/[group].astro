@@ -34,12 +34,11 @@ const defaultHeadings = renderedItems[0].headings;
   title={displayTitle}
   description={primary.data.description}
   eyebrow={`Template · ${primary.data.category}`}
-  headings={items.length === 1 ? defaultHeadings : []}
-  wide={items.length > 1}
+  headings={defaultHeadings}
   prev={{ title: 'Template Library', href: '/templates' }}
-  next={{ title: 'Customize in Builder', href: '/builder' }}
+  next={{ title: 'Customize in Builder', href: `/builder?arch=${group}` }}
 >
-  <!-- Format Tab Switcher (when archetype has multiple formats like SOO / SOW / PWS) -->
+  <!-- Format Tab Switcher (URL-synced via ?format=soo|sow|pws) -->
   {renderedItems.length > 1 && (
     <div class="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 dark:border-slate-800" role="tablist">
       <span class="mr-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Select Format:</span>
@@ -48,6 +47,7 @@ const defaultHeadings = renderedItems[0].headings;
           type="button"
           role="tab"
           data-tab-target={item.id}
+          data-format-key={item.data.format.toLowerCase()}
           aria-selected={idx === 0 ? 'true' : 'false'}
           class:list={[
             'format-tab rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer',
@@ -69,7 +69,7 @@ const defaultHeadings = renderedItems[0].headings;
       data-tab-panel={item.id}
       class:list={[idx === 0 ? 'block' : 'hidden']}
     >
-      <!-- Practitioner Download & Metadata Toolbar -->
+      <!-- Practitioner Download & Metadata Toolbar (Synced to Gov FAR / Commercial Sector Toggle) -->
       <div class="mb-8 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -78,18 +78,26 @@ const defaultHeadings = renderedItems[0].headings;
               <strong class="font-mono text-slate-900 dark:text-white">{item.data.format}</strong>
             </div>
             <div>
-              <span class="text-slate-400">Best Pricing:</span>{' '}
-              <strong class="text-slate-800 dark:text-slate-200">{item.data.contractTypes}</strong>
+              <span class="text-slate-400">Edition:</span>{' '}
+              <strong
+                class="font-mono text-emerald-700 dark:text-emerald-400"
+                data-gov-text="Gov FAR / DoD"
+                data-comm-text="Commercial B2B"
+              >
+                Gov FAR / DoD
+              </strong>
             </div>
             <div>
-              <span class="text-slate-400">Typical Length:</span>{' '}
-              <strong class="text-slate-800 dark:text-slate-200">{item.data.typicalLength}</strong>
+              <span class="text-slate-400">Best Pricing:</span>{' '}
+              <strong class="text-slate-800 dark:text-slate-200">{item.data.contractTypes}</strong>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <a
               href={`/downloads/${item.id}.docx`}
+              data-gov-href={`/downloads/${item.id}.docx`}
+              data-comm-href={`/downloads/${item.id}-commercial.docx`}
               download
               class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
             >
@@ -101,6 +109,8 @@ const defaultHeadings = renderedItems[0].headings;
 
             <a
               href={`/downloads/${item.id}.md`}
+              data-gov-href={`/downloads/${item.id}.md`}
+              data-comm-href={`/downloads/${item.id}-commercial.md`}
               download
               class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
             >
@@ -120,6 +130,8 @@ const defaultHeadings = renderedItems[0].headings;
             <button
               type="button"
               data-copy-url={`/downloads/${item.id}.md`}
+              data-gov-copy={`/downloads/${item.id}.md`}
+              data-comm-copy={`/downloads/${item.id}-commercial.md`}
               class="copy-md-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               <span>Copy Text</span>
@@ -128,45 +140,58 @@ const defaultHeadings = renderedItems[0].headings;
         </div>
       </div>
 
-      <!-- Full Template Prose -->
-      <article class="ws-prose">
+      <!-- Full Template Prose (Live Gov FAR ↔ Commercial Translation Enabled) -->
+      <article class="ws-prose ws-sector-translate">
         <Content />
       </article>
     </div>
   ))}
 
   <script is:inline>
-    // Format tab switching
+    // Format tab switching with URL ?format= sync
     const tabs = Array.from(document.querySelectorAll('.format-tab'));
     const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-tab-target');
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.setAttribute('aria-selected', String(active));
-          t.classList.toggle('border-emerald-500/60', active);
-          t.classList.toggle('bg-emerald-50', active);
-          t.classList.toggle('text-emerald-700', active);
-          t.classList.toggle('dark:bg-emerald-950/60', active);
-          t.classList.toggle('dark:text-emerald-300', active);
-          t.classList.toggle('border-slate-200', !active);
-          t.classList.toggle('bg-white', !active);
-          t.classList.toggle('text-slate-600', !active);
-          t.classList.toggle('dark:border-slate-800', !active);
-          t.classList.toggle('dark:bg-slate-900', !active);
-          t.classList.toggle('dark:text-slate-400', !active);
-        });
-        panels.forEach((p) => {
-          const show = p.getAttribute('data-tab-panel') === target;
-          p.classList.toggle('hidden', !show);
-          p.classList.toggle('block', show);
-        });
+    function activateTab(tab, updateUrl = true) {
+      const target = tab.getAttribute('data-tab-target');
+      const fmtKey = tab.getAttribute('data-format-key');
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('border-emerald-500/60', active);
+        t.classList.toggle('bg-emerald-50', active);
+        t.classList.toggle('text-emerald-700', active);
+        t.classList.toggle('dark:bg-emerald-950/60', active);
+        t.classList.toggle('dark:text-emerald-300', active);
+        t.classList.toggle('border-slate-200', !active);
+        t.classList.toggle('bg-white', !active);
+        t.classList.toggle('text-slate-600', !active);
+        t.classList.toggle('dark:border-slate-800', !active);
+        t.classList.toggle('dark:bg-slate-900', !active);
+        t.classList.toggle('dark:text-slate-400', !active);
       });
-    });
+      panels.forEach((p) => {
+        const show = p.getAttribute('data-tab-panel') === target;
+        p.classList.toggle('hidden', !show);
+        p.classList.toggle('block', show);
+      });
+      if (updateUrl && fmtKey) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('format', fmtKey);
+        window.history.replaceState({}, '', url);
+      }
+    }
 
-    // Copy template Markdown to clipboard
+    tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab, true)));
+
+    // Pre-select tab from ?format= query param
+    const urlFmt = new URLSearchParams(window.location.search).get('format');
+    if (urlFmt) {
+      const matchTab = tabs.find((t) => t.getAttribute('data-format-key') === urlFmt.toLowerCase());
+      if (matchTab) activateTab(matchTab, false);
+    }
+
+    // Copy template Markdown to clipboard (respects Gov/Commercial sector)
     document.querySelectorAll('.copy-md-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const url = btn.getAttribute('data-copy-url');

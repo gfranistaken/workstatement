@@ -43,7 +43,7 @@ Every level of decomposition must capture **exact** 100% **of the work** defined
 
 - **Mathematical Formulation:** For any parent WBS element P decomposed into n mutually exclusive child elements C1,C2,…,Cn:
 
-Scope(P)=i=1nScope(Ci)andCi∩Cj=∅ for i≠j
+`Scope(Parent) = Σ Scope(Child_i)` — and for any two siblings `i ≠ j`, `Child_i ∩ Child_j = ∅` (zero overlap, zero gaps).
 
 ### Law 2: Mutually Exclusive Boundaries (The WBS Dictionary)
 

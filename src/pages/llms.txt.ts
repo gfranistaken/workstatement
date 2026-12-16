@@ -1,0 +1,33 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+
+export const GET: APIRoute = async () => {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+  const templates = (await getCollection('templates')).sort((a, b) => a.data.order - b.data.order);
+
+  const lines = [
+    '# WorkStatement.com',
+    '',
+    '> The definitive practitioner handbook, template library, and interactive workbench for writing Statements of Objectives (SOO), Statements of Work (SOW), Performance Work Statements (PWS), Work Breakdown Structures (WBS), and linked Data/IP Requirements (CDRL/SDRL, PRS/QASP, GRID) across Government (FAR/DoD) and Commercial B2B programs.',
+    '',
+    '## Core Practitioner Guides',
+    ...guides.map((g) => `- [${g.data.title}](https://workstatement.com/guides/${g.id}): ${g.data.description}`),
+    '',
+    '## Interactive Tools & Reference',
+    '- [60-Second Format Selector](https://workstatement.com/guides/format-selector): Interactive wizard recommending SOO vs. PWS vs. SOW by maturity, control, and contract pricing.',
+    '- [Government ↔ Commercial Rosetta Stone](https://workstatement.com/rosetta): Searchable crosswalk mapping FAR/DoD terms (CDRL, COR, PRS, QASP, CLIN, GRID) to Commercial B2B equivalents (SDRL, TPM, SLA, Stage-Gate, Background/Foreground IP).',
+    '- [Project Domain Map](https://workstatement.com/taxonomy): 5-category, 16-archetype catalog of work statement structures.',
+    '- [Work Statement Builder & Red-Team Linter](https://workstatement.com/builder): 100% client-side Golden-Thread outline generator and draft auditor.',
+    '',
+    '## Sanitized Downloadable Templates (Gov FAR & Commercial B2B Editions)',
+    ...templates.map(
+      (t) =>
+        `- [${t.data.title}](https://workstatement.com/templates/${t.data.groupSlug}?format=${t.data.format.toLowerCase()}) ([Gov .md](https://workstatement.com/downloads/${t.id}.md) | [Commercial .md](https://workstatement.com/downloads/${t.id}-commercial.md)): ${t.data.description}`
+    ),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

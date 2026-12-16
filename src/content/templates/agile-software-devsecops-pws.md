@@ -125,7 +125,7 @@ No user story, feature, or release increment shall be accepted by the Buyer Prod
 
 | Objective | Metric | Acceptable Quality Level (AQL) | Surveillance | Remedy / Incentive |
 | --- | --- | --- | --- | --- |
-| Working Software Delivery | Stories meeting full Section 3.5 DoD | ≥85%sprint commitment reliability (rolling 3-sprint avg) | PO Sprint Review & Backlog Audit | Unaccepted stories carry over at no extra milestone fee; Cure Notice if <75% for 2 consecutive PIs |
-| Code Quality & Defect Escape | Automated test coverage & Change Failure Rate | ≥80%unit test coverage; ≤10% Change Failure Rate | Automated CI/CD SonarQube / Pipeline Telemetry | Contractor remediates escaped Sev-1/Sev-2 production defects within SLA at no extra charge |
+| Working Software Delivery | Stories meeting full Section 3.5 DoD | ≥85% sprint commitment reliability (rolling 3-sprint avg) | PO Sprint Review & Backlog Audit | Unaccepted stories carry over at no extra milestone fee; Cure Notice if <75% for 2 consecutive PIs |
+| Code Quality & Defect Escape | Automated test coverage & Change Failure Rate | ≥80% unit test coverage; ≤10% Change Failure Rate | Automated CI/CD SonarQube / Pipeline Telemetry | Contractor remediates escaped Sev-1/Sev-2 production defects within SLA at no extra charge |
 | DevSecOps Security Posture | Unremediated Critical/High CVEs in production | Zero (0) Critical/High CVEs deployed to Prod | Automated CI/CD Security Gates | Immediate build block / rollback until patched |
 | Pod Continuity | Vacancy backfill turnaround | ≤10business days for vacant Pod capacity | Monthly Staffing & Velocity Review | Pro-rata invoice deduction for unfilled Pod seats exceeding 10 business days |
