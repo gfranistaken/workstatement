@@ -724,12 +724,17 @@ export const TEMPLATE_RECOMMENDED_CDRLS: Record<string, { label: string; cdrls: 
     ],
   },
   'ai-ml-engineering': {
-    label: 'Data & AI/ML Engineering (PWS)',
+    label: 'Data, AI/ML & Autonomy Engineering (PWS)',
     cdrls: [
-      { cdrlNo: 'A001', did: 'DI-NDTI-80566A', tier: 'Strongly Consider', rationale: 'Tailored to Golden Evaluation Dataset & grounding test protocol.' },
-      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Model Card, F1/hallucination benchmarks & adversarial red-team report.' },
-      { cdrlNo: 'A003', did: 'DI-MGMT-82002B', tier: 'Strongly Consider', rationale: 'Data sovereignty, tenant isolation & zero-external-training verification.' },
-      { cdrlNo: 'A004', did: 'DI-MGMT-81453C', tier: 'Strongly Consider', rationale: 'Living MLOps drift telemetry & training lineage repository access.' },
+      { cdrlNo: 'A001', did: 'DI-NDTI-80566A', tier: 'Strongly Consider', rationale: 'ODD Spec, Data Cards, TVT VV&A firewall & STAT/DOE evaluation plan.' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Model Card, ECE calibration, ODD/HMT benchmarks & raw JSON telemetry.' },
+      { cdrlNo: 'A003', did: 'DI-MSSM-81752', tier: 'Consider', rationale: 'M&S / Digital Twin & synthetic data VV&A correlation (MVL & UQ).' },
+      { cdrlNo: 'A004', did: 'DI-SAFT-80101D', tier: 'Consider', rationale: 'STPA / MIL-STD-882E SSHAR for Runtime Assurance & DoDD 3000.09 safety.' },
+      { cdrlNo: 'A005', did: 'DI-SCRE-82505', tier: 'Strongly Consider', rationale: 'CycloneDX SBOM + ML-BOM/AIBOM, safetensors & license/FOCI gate.' },
+      { cdrlNo: 'A006', did: 'DI-IPSC-82250A', tier: 'Strongly Consider', rationale: 'MITRE ATLAS Threat Model as Code & Attack Surface Analysis.' },
+      { cdrlNo: 'A007', did: 'DI-MGMT-82002B', tier: 'Strongly Consider', rationale: 'Enclave data sovereignty, zero-external-training & Cyber DT&E access.' },
+      { cdrlNo: 'A008', did: 'DI-IPSC-81429A', tier: 'Consider', rationale: 'MLOps re-qualification runbooks & quarterly Clean-Room Build proof.' },
+      { cdrlNo: 'A009', did: 'DI-MGMT-81453C', tier: 'Strongly Consider', rationale: 'DAL indexing TVT splits, sweeps, red-team & cognitive telemetry logs.' },
     ],
   },
   'cybersecurity-rmf-ato': {
