@@ -37,6 +37,14 @@ export const GET: APIRoute = async () => {
       keywords: `${t.data.title} ${t.data.description} ${t.data.category} ${t.data.contractTypes} ${extractSnippet(t.body || '')}`.toLowerCase(),
     })),
     {
+      title: 'MIL-STD-881F General Program WBS & Logical DID Overlay',
+      href: '/wbs-881f',
+      category: 'MIL-STD-881F × MIL-HDBK-245E',
+      badge: 'TOOL',
+      snippet: 'Interactive Level 2 Product & Common Elements WBS (1.1–1.11) aligned 1:1 to SOW/PWS §3.x with non-prescriptive Consider DIDs linked to DIDFinder.com.',
+      keywords: 'mil-std-881f 881f general program wbs common elements prime mission product pmp appendix a b f g h k consider cdrl did didfinder 245e'.toLowerCase(),
+    },
+    {
       title: 'DoW / DoD Adaptive Acquisition Framework (AAF) Pathways',
       href: '/pathways',
       category: 'DoDI 5000.02 Pathways',

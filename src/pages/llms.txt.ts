@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     '',
     '## DoW / DoD Pathways, DIDs & Interactive Tools',
     '- [Adaptive Acquisition Framework (AAF) Pathways](https://workstatement.com/pathways): MCA (DoDI 5000.85), MTA (DoDI 5000.80), SWP (DoDI 5000.87), Urgent (DoDI 5000.81), Services (DoDI 5000.74), DBS (DoDI 5000.75), and OTA (10 U.S.C. 4022) mapped to SOO/PWS/SOW, WBS, and DIDs.',
+    '- [MIL-STD-881F General Program WBS & Logical DID Overlay](https://workstatement.com/wbs-881f): Interactive Level 2 Product & Common Elements WBS (1.1–1.11) aligned to SOW/PWS sections with non-prescriptive "Consider..." DIDs linked to DIDFinder.com.',
     '- [DID & DD Form 1423 Tailoring Library (DIDFinder.com)](https://workstatement.com/dids): Top DoD ASSIST DIDs with Block 16 tailoring scripts, DFARS 252.227 data rights, and direct DIDFinder.com lookup.',
     '- [60-Second Format Selector](https://workstatement.com/guides/format-selector): Interactive wizard recommending SOO vs. PWS vs. SOW by maturity, control, and contract pricing.',
     '- [Government ↔ Commercial Rosetta Stone](https://workstatement.com/rosetta): Searchable crosswalk mapping FAR/DoD terms (CDRL, COR, PRS, QASP, CLIN, GRID) to Commercial B2B equivalents (SDRL, TPM, SLA, Stage-Gate, Background/Foreground IP).',

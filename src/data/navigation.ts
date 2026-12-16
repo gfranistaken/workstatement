@@ -29,6 +29,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     items: [
       { title: 'Overview', href: '/' },
       { title: 'AAF Pathways (MCA · MTA · SWP)', href: '/pathways', badge: 'AAF' },
+      { title: 'MIL-STD-881F WBS × DID Overlay', href: '/wbs-881f', badge: 'TOOL' },
       { title: 'DID & CDRL Library (DIDFinder)', href: '/dids', badge: 'DID' },
       { title: '60-Second Format Selector', href: '/guides/format-selector', badge: 'TOOL' },
       { title: 'Project Domain Map (16/16)', href: '/taxonomy' },

@@ -1,0 +1,226 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { COMMODITY_PMP_EXAMPLES, WBS_881F_GENERAL } from '../data/wbs881f';
+---
+
+<DocsLayout
+  title="MIL-STD-881F General Program WBS & Logical DID Overlay"
+  description="How a general DoW/DoD Work Statement (SOO, PWS, or SOW) aligns 1:1 with MIL-STD-881F Level 2 Product & Common Elements—with non-prescriptive 'Consider...' CDRL & ASSIST DID guidance linked directly to DIDFinder.com."
+  eyebrow="MIL-STD-881F × MIL-HDBK-245E · Tailoring Architecture"
+  wide={true}
+  prev={{ title: 'DID & CDRL Library (DIDFinder)', href: '/dids' }}
+  next={{ title: 'WBS & The Golden Thread', href: '/guides/wbs-golden-thread' }}
+>
+  <!-- Philosophy Callout -->
+  <div class="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-50/50 p-4 text-xs leading-relaxed text-emerald-950 dark:border-emerald-500/20 dark:bg-emerald-950/25 dark:text-emerald-200">
+    <strong>Tailoring First, Never Prescriptive Bloat:</strong> Both <code>MIL-STD-881F</code> and <code>MIL-HDBK-245E</code> are built for tailoring. Toggle only the Level 2 WBS elements your program actually needs below, pick your commodity appendix, and review the <strong>"Consider..."</strong> DIDs for each WBS node—keeping your CDRL count lean and every deliverable tied 1:1 to a work package.
+  </div>
+
+  <!-- Controls Bar -->
+  <div class="mb-6 grid grid-cols-1 md:grid-cols-12 gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="md:col-span-5">
+      <label for="w881-commodity" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        1. Commodity Appendix (Decomposes WBS 1.1 PMP)
+      </label>
+      <select
+        id="w881-commodity"
+        class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      >
+        {Object.entries(COMMODITY_PMP_EXAMPLES).map(([key, val]) => (
+          <option value={key}>{val.label} — {val.appendix}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="md:col-span-5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        2. Toggle Optional 881F Common Elements
+      </div>
+      <div class="mt-2 flex flex-wrap gap-3 text-xs">
+        {WBS_881F_GENERAL.filter((e) => !e.isCore).map((el) => (
+          <label class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 cursor-pointer">
+            <input type="checkbox" class="w881-opt accent-emerald-600" value={el.code} />
+            <span class="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{el.code}</span>
+            <span>{el.title.split(' ')[0]}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div class="md:col-span-2 flex items-end justify-end">
+      <button
+        type="button"
+        id="w881-export"
+        class="w-full rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
+      >
+        Export Outline (.md)
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive 881F WBS Tree + Logical DID "Consider" Overlay -->
+  <div class="space-y-4" id="w881-container">
+    {WBS_881F_GENERAL.map((el) => (
+      <section
+        data-wbs-code={el.code}
+        data-is-core={String(el.isCore)}
+        class:list={[
+          'w881-card rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40',
+          !el.defaultEnabled && 'hidden',
+        ]}
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white dark:bg-emerald-600">
+                WBS {el.code}
+              </span>
+              <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                {el.sowSection}
+              </span>
+              {!el.isCore && (
+                <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  Optional Modular Element
+                </span>
+              )}
+            </div>
+            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{el.title}</h2>
+          </div>
+        </div>
+
+        {/* Dynamic Level-3 Commodity Breakdown for WBS 1.1 */}
+        {el.code === '1.1' && (
+          <div class="mt-3 rounded-xl border border-emerald-500/25 bg-emerald-50/35 p-3.5 dark:bg-emerald-950/20">
+            <div id="w881-pmp-header" class="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+              Appendix B (Electronic Systems) — Sample Level-3 Product Decomposition:
+            </div>
+            <ul id="w881-pmp-list" class="mt-1.5 space-y-1 font-mono text-xs text-slate-700 dark:text-slate-300">
+              {COMMODITY_PMP_EXAMPLES.electronic.children.map((ch) => (
+                <li>├─ {ch}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- 881F Scope Boundary + SOW/PWS Writing Guidance -->
+        <div class="mt-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-lg bg-slate-50/80 p-3 dark:bg-slate-950/40">
+            <div class="font-semibold text-slate-800 dark:text-slate-200">881F Scope Included</div>
+            <p class="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">{el.included}</p>
+          </div>
+          <div class="rounded-lg bg-slate-50/80 p-3 dark:bg-slate-950/40">
+            <div class="font-semibold text-slate-800 dark:text-slate-200">Boundary Excluded</div>
+            <p class="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">{el.excluded}</p>
+          </div>
+          <div class="rounded-lg bg-slate-50/80 p-3 dark:bg-slate-950/40">
+            <div class="font-semibold text-emerald-700 dark:text-emerald-400">SOW / PWS Authoring Guidance</div>
+            <p class="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">{el.writingGuidance}</p>
+          </div>
+        </div>
+
+        <!-- Logical CDRLs & DIDs to Consider -->
+        <div class="mt-4">
+          <div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Logical CDRLs &amp; ASSIST DIDs to Consider for WBS {el.code}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {el.considerDids.map((d) => (
+              <div class="rounded-xl border border-slate-200/80 p-3 text-xs dark:border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono font-bold text-slate-900 dark:text-white">{d.did}</span>
+                    <span
+                      class:list={[
+                        'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold',
+                        d.tier === 'Core'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                          : d.tier === 'Consider'
+                          ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+                      ]}
+                    >
+                      {d.tier === 'Core' ? 'Strongly Consider' : d.tier === 'Consider' ? 'Consider' : 'Skip on Lean MTA/OTA'}
+                    </span>
+                  </div>
+                  <a
+                    href={d.didfinderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                  >
+                    DIDFinder ↗
+                  </a>
+                </div>
+                <div class="mt-1 font-semibold text-slate-800 dark:text-slate-200">{d.title}</div>
+                <p class="mt-1 text-slate-600 dark:text-slate-400">{d.whenToConsider}</p>
+                <p class="mt-1.5 rounded bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-700 dark:bg-slate-950/60 dark:text-slate-300">
+                  <strong>Block 16 Tip:</strong> {d.block16Tip}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script define:vars={{ COMMODITY_PMP_EXAMPLES, WBS_881F_GENERAL }}>
+    (() => {
+      const sel = document.getElementById('w881-commodity');
+      const pmpHdr = document.getElementById('w881-pmp-header');
+      const pmpList = document.getElementById('w881-pmp-list');
+      const optChecks = Array.from(document.querySelectorAll('.w881-opt'));
+      const cards = Array.from(document.querySelectorAll('.w881-card'));
+
+      sel?.addEventListener('change', () => {
+        const c = COMMODITY_PMP_EXAMPLES[sel.value];
+        if (!c || !pmpHdr || !pmpList) return;
+        pmpHdr.textContent = `${c.appendix} — Sample Level-3 Product Decomposition:`;
+        pmpList.innerHTML = c.children.map((ch) => `<li>├─ ${ch}</li>`).join('');
+      });
+
+      optChecks.forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const code = chk.value;
+          const card = cards.find((el) => el.getAttribute('data-wbs-code') === code);
+          card?.classList.toggle('hidden', !chk.checked);
+        });
+      });
+
+      document.getElementById('w881-export')?.addEventListener('click', () => {
+        const comm = COMMODITY_PMP_EXAMPLES[sel.value];
+        const enabledCodes = new Set([
+          ...WBS_881F_GENERAL.filter((e) => e.isCore).map((e) => e.code),
+          ...optChecks.filter((c) => c.checked).map((c) => c.value),
+        ]);
+        const active = WBS_881F_GENERAL.filter((e) => enabledCodes.has(e.code));
+
+        const lines = [
+          `# Tailored MIL-STD-881F General Program WBS & Logical DID Overlay`,
+          ``,
+          `- **Commodity Baseline:** ${comm.label} (${comm.appendix})`,
+          `- **Source:** WorkStatement.com (aligned to MIL-STD-881F & MIL-HDBK-245E)`,
+          ``,
+          `## Synchronized WBS & SOW/PWS Alignment`,
+          `| WBS | Element Title | SOW/PWS Alignment | DIDs to Consider (DIDFinder.com) |`,
+          `| --- | --- | --- | --- |`,
+          ...active.map(
+            (e) =>
+              `| ${e.code} | ${e.title} | ${e.sowSection} | ${e.considerDids.map((d) => `${d.did} (${d.title})`).join('; ')} |`
+          ),
+          ``,
+          `## WBS 1.1 Level-3 Product Decomposition (${comm.appendix})`,
+          ...comm.children.map((ch) => `- ${ch}`),
+        ];
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mil-std-881f-wbs-outline-${sel.value}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</DocsLayout>
