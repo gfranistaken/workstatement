@@ -233,6 +233,27 @@ export const ENGINEERING_REFERENCES: EngineeringReference[] = [
     ],
   },
   {
+    id: 'mil-std-31000c',
+    code: 'MIL-STD-31000C',
+    title: 'Technical Data Packages (TDP)',
+    date: 'Feb 2025 (Active)',
+    authority: 'Directive / Manual',
+    category: 'Manufacturing',
+    summary:
+      'Authoritative DoD standard defining Conceptual (Level 1), Developmental (Level 2), and Product (Level 3) Technical Data Packages, 3D Model-Based Definition (MBD / STEP AP242), TDP Option Selection Worksheets, and competitive re-procurement completeness.',
+    whatToPutInSow: [
+      'Specify exact TDP Level (Level 2 Developmental at PDR/PTA; Level 3 Product locked at LRIP PCA) and attach a completed TDP Option Selection Worksheet.',
+      'Mandate native editable 3D CAD + ISO 10303 STEP AP242, schematics, indented BOM, and firmware build scripts — explicitly rejecting PDF-only submittals.',
+      'Pair Level-3 Product TDP delivery with upfront DFARS 252.227-7017 GRID data-rights assertions and separate Special Tooling/Test Equipment (ST/STE) buyout terms.',
+    ],
+    considerDids: ['DI-SESS-81000F', 'DI-SESS-81002F', 'DI-SESS-81022E', 'DI-SESS-81253E'],
+    appliedTemplates: [
+      { label: 'Hardware Redesign (SOW)', href: '/templates/hardware-redesign?format=sow' },
+      { label: 'System Integration & LRIP (SOW)', href: '/templates/system-integration-lrip' },
+      { label: 'Build-to-Print Manufacturing (SOW)', href: '/templates/build-to-print-manufacturing' },
+    ],
+  },
+  {
     id: 'dod-producibility-2024',
     code: 'Producibility (2024)',
     title: 'DoD Producibility and Manufacturability Guide',

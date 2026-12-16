@@ -71,7 +71,7 @@ export const WBS_881F_GENERAL: Wbs881Element[] = [
         title: 'Technical Data Package (TDP)',
         tier: 'Consider',
         whenToConsider: 'Consider when you plan to competitively re-procure production or perform organic depot sustainment; skip for pure COTS/SaaS.',
-        block16Tip: 'Specify MIL-STD-31000B Level 2 (Dev) or Level 3 (Product) in native STEP AP242 + native CAD; reject PDF-only.',
+        block16Tip: 'Specify MIL-STD-31000C Level 2 (Dev) or Level 3 (Product) in native STEP AP242 + native CAD; reject PDF-only.',
         didfinderUrl: 'https://didfinder.com/did/di-sess-81000f',
       },
       {

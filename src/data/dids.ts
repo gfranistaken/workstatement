@@ -317,10 +317,10 @@ export const DID_REGISTRY: DidEntry[] = [
     bloatRisk: 'High',
     pathways: ['MCA', 'MTA', 'Urgent'],
     dataRights: 'Unlimited Rights (Build-to-Print / Open Interfaces)',
-    block16Tailoring: 'Deliver MIL-STD-31000B Level 2 (Developmental) or Level 3 (Product) TDP in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals rejected.',
+    block16Tailoring: 'Deliver MIL-STD-31000C Level 2 (Developmental) or Level 3 (Product) TDP in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals rejected.',
     modernReplacement: 'Model-Based Definition (MBD) native STEP AP242 + PLM BOM export.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81000f',
-    sampleClause: 'The Contractor shall deliver a MIL-STD-31000B Technical Data Package (TDP) (CDRL, DI-SESS-81000F) in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals are unacceptable.',
+    sampleClause: 'The Contractor shall deliver a MIL-STD-31000C Technical Data Package (TDP) (CDRL, DI-SESS-81000F) in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals are unacceptable.',
   },
   {
     did: 'DI-SESS-81248B',

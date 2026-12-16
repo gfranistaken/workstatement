@@ -65,7 +65,7 @@ The following documents form a part of this SOW **solely to the extent specifica
 | DoW Manual 5000.103 | IEEE 1012 / ISO/IEC 29119 | Developmental Test & Evaluation (DT&E), M&S V&V & Cyber DT&E |
 | MIL-STD-881F | PMI Practice Standard for WBS | Product-Oriented Work Breakdown Structures (WBS) |
 | EIA-649C / MIL-HDBK-61B (Ref) | ANSI/EIA-649C / ISO 10007 | Configuration Management & Baseline Control |
-| MIL-STD-31000B | ASME Y14.100 / ISO 10303 (STEP) | Technical Data Packages (TDP) & 3D Model-Based Definition |
+| MIL-STD-31000C | ASME Y14.100 / ISO 10303 (STEP AP242) | Technical Data Packages (TDP) & 3D Model-Based Definition |
 | MIL-STD-882E | ISO 14971 / IEC 61508 / SAE ARP4761 | System Safety & Hazard Analysis (Cat I / Cat II focus) |
 | MIL-STD-461G / MIL-STD-464D | IEC 61000 / CISPR / RTCA DO-160 | Electromagnetic Compatibility & Interference (EMC/EMI) |
 | MIL-STD-810H | IEC 60068 / SAE J1455 | Environmental Engineering & Laboratory Tests |
