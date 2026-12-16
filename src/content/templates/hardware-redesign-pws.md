@@ -52,15 +52,15 @@ This Performance Work Statement (PWS) establishes the required technical outcome
 
 The Contractor is responsible for determining the optimal engineering methods, modeling techniques, internal iteration cycles, and prototype quantities necessary to achieve all specified performance thresholds within the phased contract structure.
 
-#### 1.3 Phased Milestone Structure (CLIN Options)
+#### 1.3 Phased Milestone Structure (Approval Gates or Optional CLINs)
 
-Performance is structured across three outcome-gated phases. Exercise of Option Phases is contingent upon objective achievement of the Performance Requirements Summary (PRS) standards in Section 4.0:
+Performance is structured across three outcome-gated phases. Progression into each subsequent phase requires written Buyer gate-exit approval based on objective achievement of the Performance Requirements Summary (PRS) standards in Section 4.0 *(phases may run as technical approval gates under a single contract or be structured as separate Option CLINs when funding or down-select off-ramps are required)*:
 
-- **Phase 1 (Base CLIN):** Validated Preliminary Architecture & Allocated Baseline (WBS 1.1.1.1)
+- **Phase 1 (PDR Gate):** Validated Preliminary Architecture & Allocated Baseline (WBS 1.1.1.1)
 
-- **Phase 2 (Option CLIN 1):** Empirically Verified Prototype & Retired Technical Risk (WBS 1.1.1.2)
+- **Phase 2 (PTA Gate / Optional CLIN):** Empirically Verified Prototype & Retired Technical Risk (WBS 1.1.1.2)
 
-- **Phase 3 (Option CLIN 2):** Qualified Subsystem & Production-Ready Product TDP (WBS 1.1.1.3)
+- **Phase 3 (Qual / FCA-PCA Gate / Optional CLIN):** Qualified Subsystem & Production-Ready Product TDP (WBS 1.1.1.3)
 
 ### 2.0 Mandatory Compliance & Interface Baselines
 

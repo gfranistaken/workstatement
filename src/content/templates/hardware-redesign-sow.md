@@ -36,13 +36,13 @@ order: 2
 
 This Statement of Work (SOW) defines the technical, systems engineering, Modular Open Systems Approach (MOSA), digital engineering, developmental test and evaluation (DT&E), producibility, safety, data, and program management requirements for executing a rapid, iterative development effort. The Contractor shall furnish all facilities, equipment, tooling, materials, labor, and engineering services necessary to progress from preliminary design through prototype fabrication, developmental testing, qualification, and final delivery of a production-ready Product-Level Technical Data Package (TDP) supporting Low-Rate Initial Production (LRIP) readiness.
 
-#### 1.3 Planned Phased Program Structure (CLIN / Stage-Gate Options)
+#### 1.3 Phased Program Structure (Approval Gates or Optional CLINs)
 
-Execution of this contract is structured into sequential phases aligned with Contract Line Item Number (CLIN) options. Each phase is governed by explicit entrance and exit criteria. Exercise of subsequent phase options is at the sole discretion of the Buyer ([Sponsoring Organization]) based on technical maturity, test performance, risk retirement, and funding availability:
+Execution of this contract is structured into three sequential phases governed by explicit technical entrance and exit criteria. Progression from one phase to the next requires written Buyer approval / proceed authorization following successful gate closure *(Tailoring Note: Phases may be executed under a single funded contract using simple technical approval gates, or structured as separate Option CLINs if incremental funding or competitive down-select off-ramps are desired)*:
 
-- **Phase 1 (Base CLIN):** Preliminary Design, MOSA Baseline & Preliminary Developmental TDP (WBS 1.1.1.1)
-- **Phase 2 (Option CLIN 1):** Prototype Fabrication, Iterative DT&E & Down-Select (WBS 1.1.1.2)
-- **Phase 3 (Option CLIN 2):** Detailed Product Design, Qualification, Producibility & Final Product TDP (WBS 1.1.1.3)
+- **Phase 1 (Gate 1 — PDR):** Preliminary Design, MOSA Baseline & Preliminary Developmental TDP (WBS 1.1.1.1)
+- **Phase 2 (Gate 2 — PTA):** Prototype Fabrication, Iterative DT&E & Design Validation (WBS 1.1.1.2)
+- **Phase 3 (Gate 3 — CDR / Qualification / FCA-PCA):** Detailed Product Design, Qualification, Producibility & Final Product TDP (WBS 1.1.1.3)
 
 ### 2.0 Applicable Documents
 
@@ -116,7 +116,7 @@ The Contractor shall develop a preliminary design for the replacement subsystem 
 
 ##### 3.1.2 Phase 2 — Prototype Fabrication, Iterative DT&E & Down-Select (WBS 1.1.1.2)
 
-Upon exercise of Phase 2, the Contractor shall fabricate engineering and field-representative prototypes and conduct iterative developmental testing to retire technical, safety, and producibility risks.
+Upon written Buyer Phase 1 exit approval (or Phase 2 Option exercise, if structured as Option CLINs), the Contractor shall fabricate engineering and field-representative prototypes and conduct iterative developmental testing to retire technical, safety, and producibility risks.
 
 - **Prototype Build & Developmental Testing:** Build [Quantity, e.g., 6–10] developmental prototype units conforming to the approved Phase 1 TDP. Execute iterative developmental tests in operationally representative environments (thermal extremes, shock/vibration, electrical load profiles) in collaboration with the Integrated Test Team (ITT).
 - **Design Iteration & M&S Correlation:** Update developmental drawings, native 3D CAD models, BOMs, and material processes based on empirical test findings. Correlate physics-based thermal/structural models against physical prototype test telemetry (DLV-13B).
@@ -133,7 +133,7 @@ Upon exercise of Phase 2, the Contractor shall fabricate engineering and field-r
 
 ##### 3.1.3 Phase 3 — Detailed Product Design, Qualification & Final Product TDP (WBS 1.1.1.3)
 
-Upon exercise of Phase 3, the Contractor shall finalize detailed hardware/firmware build-to documentation, fabricate qualification-representative units, complete formal qualification testing, and deliver a validated Product-Level TDP ready for LRIP.
+Upon written Buyer Phase 2 exit approval (or Phase 3 Option exercise, if structured as Option CLINs), the Contractor shall finalize detailed hardware/firmware build-to documentation, fabricate qualification-representative units, complete formal qualification testing, and deliver a validated Product-Level TDP ready for LRIP.
 
 - **Critical Design Review (CDR):** Complete detailed product-level drawings, GD&T tolerances, firmware/logic specifications (if applicable), and manufacturing process specs. Conduct a formal CDR (TRPP delivered 10 business days prior, DLV-04A) to establish the build-to baseline and authorize fabrication of qualification test units.
 - **Test Readiness Review (TRR) & Qualification Testing:** Fabricate [Quantity, e.g., 12–15] production-representative qualification units using intended manufacturing processes. Conduct a formal TRR to verify test article configuration, NIST-traceable instrumentation calibration, approved Safety Assessment Report (DLV-15), and approved Qualification Test Procedures (DLV-12) prior to executing full environmental, EMI/EMC, cyber (if digital/firmware-enabled), safety, and functional qualification testing.
@@ -288,9 +288,9 @@ Upon exercise of Phase 3, the Contractor shall finalize detailed hardware/firmwa
 | 1.0 | 1 | Power Subsystem Replacement Program | All | Program Root |
 | 1.1 | 2 | Subsystem Development & Qualification (TMRR / EMD) | 3.0 | Active Contract Scope |
 | 1.1.1 | 3 | Hardware Subsystem Design & Prototyping | 3.1 | Active |
-| 1.1.1.1 | 4 | Phase 1: Preliminary Design, MOSA Baseline & Dev TDP | 3.1.1 | Base CLIN |
-| 1.1.1.2 | 4 | Phase 2: Prototype Fabrication, Iterative DT&E & Down-Select | 3.1.2 | Option CLIN 1 |
-| 1.1.1.3 | 4 | Phase 3: Detailed Product Design, Qualification & Final TDP | 3.1.3 | Option CLIN 2 |
+| 1.1.1.1 | 4 | Phase 1: Preliminary Design, MOSA Baseline & Dev TDP | 3.1.1 | Phase 1 (PDR Gate) |
+| 1.1.1.2 | 4 | Phase 2: Prototype Fabrication, Iterative DT&E & Validation | 3.1.2 | Phase 2 (PTA Gate / Opt. CLIN) |
+| 1.1.1.3 | 4 | Phase 3: Detailed Product Design, Qualification & Final TDP | 3.1.3 | Phase 3 (Qual Gate / Opt. CLIN) |
 | 1.1.2 | 3 | Systems Engineering, MOSA, Digital Engineering & CM | 3.2 | Active (Phases 1–3) |
 | 1.1.3 | 3 | System Test & Evaluation (DT&E, M&S V&V & Cyber DT&E) | 3.3 | Active (Phases 1–3) |
 | 1.1.4 | 3 | Program Management, TIMs & Schedule Controls | 3.4 | Active (Phases 1–3) |
