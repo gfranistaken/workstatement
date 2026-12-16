@@ -17,7 +17,7 @@ export interface TopTab {
 
 export const TOP_TABS: TopTab[] = [
   { label: 'Pathways', href: '/pathways', matchPrefix: ['/pathways'] },
-  { label: 'Guides', href: '/guides/soo-vs-sow-vs-pws', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta'] },
+  { label: 'Guides', href: '/guides', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta', '/wbs-881f'] },
   { label: 'Templates', href: '/templates', matchPrefix: ['/templates'] },
   { label: 'DIDs & CDRLs', href: '/dids', matchPrefix: ['/dids'] },
   { label: 'Studio & Linter', href: '/builder', matchPrefix: ['/builder'] },
@@ -39,6 +39,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
   {
     title: 'Practitioner Master Guides',
     items: [
+      { title: 'All Guides & Playbooks', href: '/guides' },
       { title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws', badge: 'GUIDE' },
       { title: 'WBS & The Golden Thread (881F)', href: '/guides/wbs-golden-thread', badge: 'GUIDE' },
       { title: 'Data Rights, CDRLs & GRID', href: '/guides/data-ip-rights', badge: 'GUIDE' },

@@ -1,0 +1,40 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Privacy Policy"
+  description="How WorkStatement.com handles your privacy—built on a zero-egress, 100% client-side browser architecture."
+  eyebrow="Privacy · Effective December 2026"
+>
+  <article class="ws-prose">
+    <blockquote>
+      <strong>Plain-English Summary:</strong> WorkStatement.com is a static website. We do not require accounts, we do not run third-party ad trackers, we do not sell data, and any <code>.docx</code> or text you analyze in our Builder, <code>WS-LINT</code> Auditor, or RFP Shredder stays <strong>100% inside your own browser</strong>.
+    </blockquote>
+
+    <h2>1. Zero-Egress Document Processing</h2>
+    <p>
+      When you upload or drag-and-drop a <code>.docx</code>, <code>.md</code>, or <code>.txt</code> file into the Scope Engineering Studio (<code>/builder</code>), parsing, linting, requirement shredding, and <code>.docx</code>/<code>.csv</code> export happen entirely in-memory within your local browser via client-side JavaScript. Your documents are <strong>never uploaded, transmitted, logged, or stored</strong> on any WorkStatement.com server or third-party AI API.
+    </p>
+
+    <h2>2. Local Browser Storage</h2>
+    <p>
+      We use browser <code>localStorage</code> solely to remember your light/dark display theme preference (<code>ws-theme</code>). This data never leaves your device.
+    </p>
+
+    <h2>3. Infrastructure &amp; Hosting Logs</h2>
+    <p>
+      WorkStatement.com is hosted as a static site on <strong>Cloudflare</strong>. Like any standard web host/CDN, Cloudflare may process transient network request metadata (such as IP address, browser user-agent, requested URL, and timestamp) to deliver pages, mitigate DDoS attacks, and maintain edge reliability in accordance with Cloudflare's privacy practices.
+    </p>
+
+    <h2>4. External Links</h2>
+    <p>
+      Clicking outbound links (such as <code>DIDFinder.com</code> or government reference portals) takes you to third-party sites governed by their own privacy policies.
+    </p>
+
+    <h2>5. Updates</h2>
+    <p>
+      If we ever introduce optional server-side or opt-in account features in the future, we will update this Privacy Policy clearly beforehand.
+    </p>
+  </article>
+</DocsLayout>

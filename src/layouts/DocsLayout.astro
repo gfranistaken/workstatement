@@ -86,9 +86,20 @@ const currentPath = Astro.url.pathname;
         </nav>
       )}
 
-      <footer class="mt-14 border-t border-slate-200/70 pt-6 text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-500 flex flex-wrap items-center justify-between gap-2">
-        <span>WorkStatement.com — Practitioner Reference &amp; Template Library</span>
-        <span>Built for Program Managers, Systems Engineers &amp; Contracting Officers</span>
+      <footer class="mt-14 border-t border-slate-200/70 pt-6 text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-400 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-medium text-slate-600 dark:text-slate-300">
+            WorkStatement.com — Independent Practitioner Reference &amp; Template Library
+          </span>
+          <nav aria-label="Legal links" class="flex flex-wrap items-center gap-4">
+            <a href="/disclaimer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Disclaimer</a>
+            <a href="/terms" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Terms of Use</a>
+            <a href="/privacy" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Privacy Policy</a>
+          </nav>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          Unofficial resource: WorkStatement.com is not affiliated with, endorsed by, or an official publication of the U.S. Department of War, U.S. Department of Defense (DoD), or any government agency. Always verify contractual language with a warranted Contracting Officer and legal counsel.
+        </p>
       </footer>
     </main>
 
