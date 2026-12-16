@@ -69,8 +69,9 @@ export const SIDEBAR_NAV: NavGroup[] = [
   {
     title: 'Interactive Tools',
     items: [
-      { title: 'Work Statement Builder', href: '/builder', badge: 'TOOL' },
-      { title: 'Red-Team Draft Linter', href: '/builder#linter', badge: 'TOOL' },
+      { title: 'Golden-Thread Builder', href: '/builder', badge: 'TOOL' },
+      { title: 'Red-Team Auditor (.docx)', href: '/builder#linter', badge: 'TOOL' },
+      { title: 'Bidder RFP Shredder', href: '/builder#shredder', badge: 'TOOL' },
     ],
   },
 ];
