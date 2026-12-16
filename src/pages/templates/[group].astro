@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import { DID_REGISTRY } from '../../data/dids';
+import { DID_REGISTRY, TEMPLATE_NUANCED_CDRLS, DEFAULT_NUANCED_CDRLS } from '../../data/dids';
 
 export async function getStaticPaths() {
   const allTemplates = await getCollection('templates');
@@ -30,7 +30,7 @@ const primary = items[0];
 const displayTitle = primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, '');
 const defaultHeadings = renderedItems[0].headings;
 
-// Compact DID lookup for end-of-section stacked overlays & table auto-linking
+// Compact DID lookup for inline hover tooltips & DIDFinder auto-linking
 const didLookup = DID_REGISTRY.map((d) => ({
   did: d.did,
   title: d.title,
@@ -38,6 +38,14 @@ const didLookup = DID_REGISTRY.map((d) => ({
   tip: d.block16Tailoring,
   clause: d.sampleClause,
 }));
+
+const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
+const nuancedCdrls = (TEMPLATE_NUANCED_CDRLS[group] || DEFAULT_NUANCED_CDRLS)
+  .map((item) => ({
+    when: item.when,
+    entry: didByCode.get(item.did),
+  }))
+  .filter((x): x is { when: string; entry: NonNullable<typeof x.entry> } => Boolean(x.entry));
 ---
 
 <DocsLayout
@@ -92,8 +100,8 @@ const didLookup = DID_REGISTRY.map((d) => ({
               <strong class="text-slate-800 dark:text-slate-200">{item.data.contractTypes}</strong>
             </div>
             <div>
-              <span class="text-slate-400">DIDs:</span>{' '}
-              <strong class="text-emerald-700 dark:text-emerald-400">Inline per section (DIDFinder.com ↗)</strong>
+              <span class="text-slate-400">CDRLs / DIDs:</span>{' '}
+              <strong class="text-emerald-700 dark:text-emerald-400">Integrated inline &amp; in .docx (DIDFinder ↗)</strong>
             </div>
           </div>
 
@@ -138,141 +146,105 @@ const didLookup = DID_REGISTRY.map((d) => ({
         </div>
       </div>
 
-      <!-- Full Template Prose (with inline per-section DIDFinder.com chips) -->
+      <!-- Full Template Prose (workable out-of-the-box; DID codes auto-link to DIDFinder.com) -->
       <article class="ws-prose ws-template-prose">
         <Content />
       </article>
     </div>
   ))}
 
+  <!-- Supplemental "Also Consider When..." Nuanced CDRLs (Not injected into downloaded .docx) -->
+  {nuancedCdrls.length > 0 && (
+    <details class="not-prose mt-10 rounded-xl border border-slate-200/90 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-900/40 group">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 select-none">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="rounded bg-emerald-600/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+              Also Consider When…
+            </span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+              Optional &amp; Nuanced CDRLs ({nuancedCdrls.length})
+            </h2>
+          </div>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Core CDRLs are already integrated into the template above and included in the Word (.docx) download. Expand to add conditional CDRLs for specialized scope.
+          </p>
+        </div>
+        <span class="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600 group-open:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          Show ({nuancedCdrls.length}) ↓
+        </span>
+        <span class="hidden shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600 group-open:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          Hide ↑
+        </span>
+      </summary>
+
+      <div class="mt-4 space-y-2.5 border-t border-slate-200/80 pt-4 dark:border-slate-800">
+        {nuancedCdrls.map(({ when, entry }) => (
+          <div class="rounded-lg border border-slate-200/80 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/80">
+            <div class="mb-2 flex items-start gap-2 text-[11.5px] text-slate-700 dark:text-slate-300">
+              <span class="mt-0.5 shrink-0 font-mono text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">When:</span>
+              <span class="font-medium">{when}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-emerald-600">
+                  {entry.did}
+                </span>
+                <strong class="text-slate-900 dark:text-white">{entry.title}</strong>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy-clause={entry.sampleClause}
+                  class="copy-did-clause rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10.5px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+                >
+                  Copy Clause
+                </button>
+                <a
+                  href={entry.didfinderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                >
+                  DIDFinder ↗
+                </a>
+              </div>
+            </div>
+            <p class="mt-2 rounded bg-slate-50 px-2.5 py-2 font-mono text-[11px] leading-relaxed text-slate-800 dark:bg-[#0b0f14] dark:text-slate-200">
+              {entry.sampleClause}
+            </p>
+            <p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-600 dark:text-slate-300">DD 1423 Block 16:</strong> {entry.block16Tailoring}
+            </p>
+          </div>
+        ))}
+        <div class="pt-1 text-right">
+          <a href="/dids" class="font-mono text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+            Browse all {didLookup.length} verified DIDs &amp; Block 16 scripts →
+          </a>
+        </div>
+      </div>
+    </details>
+  )}
+
   <script define:vars={{ didLookup }}>
     (() => {
       const didMap = new Map(didLookup.map((d) => [d.did, d]));
 
-      // Contextual mapping from section heading keywords -> logical DIDs to consider inline
-      const sectionRules = [
-        { re: /technical review|rfa|design review|pdr|cdr|trr|prr/i, dids: ['DI-SESS-82168', 'DI-ADMN-81249C', 'DI-ADMN-81250C'] },
-        { re: /mosa|modular open|open systems|key interface/i, dids: ['DI-MGMT-82099A', 'DI-SESS-81248B'] },
-        { re: /digital engineering|authoritative source|asot|mbse|digital thread|digital model/i, dids: ['DI-SESS-82538', 'DI-SESS-82364', 'DI-MGMT-81453C'] },
-        { re: /preliminary design|product design|architecture|tdp|design-build|a-e design|phased.*design/i, dids: ['DI-SESS-81000F', 'DI-SESS-81248B', 'DI-SESS-82168'] },
-        { re: /modeling|simulation|m&s/i, dids: ['DI-MSSM-81752', 'DI-NDTI-80809B'] },
-        { re: /prototype|integration|qualification|test|t&e|dt&e|iv&v|verification|commissioning|evaluation/i, dids: ['DI-NDTI-80566A', 'DI-NDTI-80603A', 'DI-NDTI-80809B'] },
-        { re: /mission thread|rtvm|system-of-systems|icwg/i, dids: ['DI-MGMT-82133A', 'DI-SESS-81248B', 'DI-MGMT-82099A'] },
-        { re: /counterfeit|gidep|scrm|supply chain illumination|st\/ste|special tooling/i, dids: ['DI-MISC-81832', 'DI-MGMT-82256A', 'DI-MGMT-82273'] },
-        { re: /spc|key characteristic|gage r&r|line of balance|mqasr|full-rate production/i, dids: ['DI-QCIC-82323A', 'DI-MGMT-80034', 'DI-QCIC-81722'] },
-        { re: /producibility|manufacturability|first article|fai|fat|manufacturing readiness|lot acceptance/i, dids: ['DI-SESS-81974', 'DI-MGMT-81889B', 'DI-MGMT-80797A', 'DI-NDTI-82326'] },
-        { re: /configuration|ecp|rfv|fca|pca|baseline.*lock|variance/i, dids: ['DI-SESS-80639E', 'DI-SESS-80640E', 'DI-SESS-81253E', 'DI-SESS-81022E'] },
-        { re: /systems engineering|technical.*objectives|requirements engineering/i, dids: ['DI-SESS-81785B', 'DI-MGMT-82099A', 'DI-SESS-82538'] },
-        { re: /system safety|hazard|environmental/i, dids: ['DI-SAFT-80101D', 'DI-SAFT-80102D'] },
-        { re: /odd|tvt|golden evaluation|data vv&a|contamination firewall/i, dids: ['DI-NDTI-80566A', 'DI-MGMT-81453C'] },
-        { re: /runtime assurance|rta|stpa|3000\.09|autonomy/i, dids: ['DI-SAFT-80101D', 'DI-SAFT-80102D', 'DI-IPSC-81436A'] },
-        { re: /adversarial ml|mitre atlas|aibom/i, dids: ['DI-IPSC-82250A', 'DI-SCRE-82505', 'DI-MGMT-82002B'] },
-        { re: /mlops|drift telemetry|clean-room/i, dids: ['DI-IPSC-81429A', 'DI-IPSC-81442A', 'DI-MGMT-81453C'] },
-        { re: /cyber|rmf|ato|cato|security|vulnerability|penetration|soc|sbom|c-scrm/i, dids: ['DI-MGMT-82001A', 'DI-SCRE-82505', 'DI-IPSC-82250A', 'DI-MGMT-82002B'] },
-        { re: /devsecops|automated test|test pyramid|continuous dt&e/i, dids: ['DI-IPSC-81438A', 'DI-IPSC-81440A', 'DI-SCRE-82505'] },
-        { re: /transition|clean-room|knowledge continuity|pipeline portability/i, dids: ['DI-IPSC-81429A', 'DI-MGMT-81453C'] },
-        { re: /agile|software|backlog|mvp|mvcr|platform configuration|api|definition of done/i, dids: ['DI-IPSC-81427B', 'DI-IPSC-81436A', 'DI-IPSC-81442A', 'DI-IPSC-81431A'] },
-        { re: /tim|meeting|agenda|minutes|governance cadence/i, dids: ['DI-ADMN-81249C', 'DI-ADMN-81250C', 'DI-ADMN-81373', 'DI-ADMN-81308A'] },
-        { re: /program management|schedule|ims|risk|governance|flow metrics|analytics/i, dids: ['DI-MGMT-81334D', 'DI-MGMT-81861D', 'DI-ADMN-81249C', 'DI-ADMN-81250C'] },
-        { re: /data.*rights|ip|deliverables|data management|repository|cdrl/i, dids: ['DI-MGMT-81453C'] },
-        { re: /dmsms|obsolescence|spares|provisioning|supply chain|inventory/i, dids: ['DI-MGMT-82273', 'DI-PSSS-82301'] },
-        { re: /fracas|failure|reliability|problem management/i, dids: ['DI-SESS-80255B'] },
-        { re: /training|curriculum|courseware|cohort/i, dids: ['DI-SESS-81521B', 'DI-ADMN-81373'] },
-        { re: /mro|overhaul|induction|ber|service desk|noc|receiving|fulfillment/i, dids: ['DI-MGMT-81991', 'DI-QCIC-81722'] },
-      ];
+      // Wire Copy Clause buttons in the "Also Consider When..." panel
+      document.querySelectorAll('.copy-did-clause').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy-clause') || '';
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = orig), 1500);
+        });
+      });
 
-      // 1. Inject stacked "Consider CDRLs / DIDs + Sample Language" card at the END of each matching section
-      function escAttr(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-      }
-      function escHtml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      }
-
+      // Auto-link every DI-XXXX-XXXXX code inside template prose and CDRL tables directly to DIDFinder.com
+      const didCodeRe = /\b(DI-[A-Z]{4}-\d{5}[A-Z]?)\b/g;
       document.querySelectorAll('.ws-template-prose').forEach((article) => {
-        const headings = Array.from(article.querySelectorAll('h3, h4, h5'));
-        headings.forEach((h) => {
-          const txt = (h.textContent || '').trim();
-          if (/^(1\.0|2\.0|4\.0|5\.0|appendix|statement of|performance work)/i.test(txt)) return;
-
-          const matched = new Set();
-          for (const rule of sectionRules) {
-            if (rule.re.test(txt)) {
-              rule.dids.forEach((id) => matched.add(id));
-            }
-          }
-          if (matched.size === 0) return;
-
-          const items = Array.from(matched)
-            .slice(0, 4)
-            .map((id) => didMap.get(id))
-            .filter(Boolean);
-          if (items.length === 0) return;
-
-          // Find the last sibling element belonging to this section (stop before next heading of same or higher level)
-          const hLevel = Number(h.tagName.slice(1));
-          let anchor = h;
-          let cursor = h.nextElementSibling;
-          while (cursor) {
-            if (/^H[1-6]$/.test(cursor.tagName)) {
-              const nextLvl = Number(cursor.tagName.slice(1));
-              if (nextLvl <= hLevel) break;
-              // If this heading has sub-headings (e.g., 3.1 -> 3.1.1), skip injecting on parent so child sections get their own tailored blocks
-              if (nextLvl > hLevel) {
-                anchor = null;
-                break;
-              }
-            }
-            anchor = cursor;
-            cursor = cursor.nextElementSibling;
-          }
-          if (!anchor) return;
-
-          const box = document.createElement('div');
-          box.className = 'not-prose my-4 rounded-xl border border-emerald-500/25 bg-emerald-50/30 p-3.5 dark:border-emerald-800/50 dark:bg-emerald-950/15 space-y-2.5';
-          box.innerHTML =
-            `<div class="flex items-center justify-between gap-2 text-[11px]">` +
-            `<span class="font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Consider for This Section · CDRL / DID Language</span>` +
-            `<a href="/dids" class="font-mono text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400">All ${didLookup.length} DIDs →</a>` +
-            `</div>` +
-            `<div class="space-y-2">` +
-            items
-              .map(
-                (d) =>
-                  `<div class="rounded-lg border border-slate-200/80 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900/70">` +
-                  `<div class="flex flex-wrap items-center justify-between gap-2">` +
-                  `<div class="flex flex-wrap items-center gap-1.5">` +
-                  `<span class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-emerald-600">${escHtml(d.did)}</span>` +
-                  `<strong class="text-slate-900 dark:text-white">${escHtml(d.title)}</strong>` +
-                  `</div>` +
-                  `<div class="flex items-center gap-2">` +
-                  `<button type="button" data-copy-clause="${escAttr(d.clause)}" class="copy-did-clause rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10.5px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">Copy Clause</button>` +
-                  `<a href="${escAttr(d.url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400">DIDFinder ↗</a>` +
-                  `</div>` +
-                  `</div>` +
-                  `<p class="mt-2 rounded bg-slate-50 px-2.5 py-2 font-mono text-[11px] leading-relaxed text-slate-800 dark:bg-[#0b0f14] dark:text-slate-200">${escHtml(d.clause)}</p>` +
-                  `<p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400"><strong class="text-slate-600 dark:text-slate-300">DD 1423 Block 16:</strong> ${escHtml(d.tip)}</p>` +
-                  `</div>`
-              )
-              .join('') +
-            `</div>`;
-
-          anchor.insertAdjacentElement('afterend', box);
-        });
-
-        // Wire Copy Clause buttons
-        article.querySelectorAll('.copy-did-clause').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const text = btn.getAttribute('data-copy-clause') || '';
-            await navigator.clipboard.writeText(text);
-            const orig = btn.textContent;
-            btn.textContent = 'Copied ✓';
-            setTimeout(() => (btn.textContent = orig), 1500);
-          });
-        });
-
-        // 2. Auto-link any DI-XXXX-XXXXX code inside tables or prose directly to didfinder.com/did/<slug>
-        const didCodeRe = /\b(DI-[A-Z]{4}-\d{5}[A-Z]?)\b/g;
         const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
         const textNodes = [];
         let node;
@@ -284,8 +256,12 @@ const didLookup = DID_REGISTRY.map((d) => ({
         textNodes.forEach((tn) => {
           const span = document.createElement('span');
           span.innerHTML = (tn.nodeValue || '').replace(didCodeRe, (code) => {
+            const meta = didMap.get(code);
             const slug = code.toLowerCase();
-            return `<a href="https://didfinder.com/did/${slug}" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-emerald-700 underline decoration-emerald-500/40 hover:decoration-emerald-600 dark:text-emerald-400">${code} ↗</a>`;
+            const titleAttr = meta
+              ? `${code} — ${meta.title} | Block 16: ${meta.tip}`.replace(/"/g, '&quot;')
+              : `View ${code} on DIDFinder.com`;
+            return `<a href="https://didfinder.com/did/${slug}" target="_blank" rel="noopener noreferrer" title="${titleAttr}" class="font-mono font-semibold text-emerald-700 underline decoration-emerald-500/40 hover:decoration-emerald-600 dark:text-emerald-400">${code} ↗</a>`;
           });
           tn.replaceWith(span);
         });

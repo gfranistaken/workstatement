@@ -775,6 +775,56 @@ export const DID_REGISTRY: DidEntry[] = [
 /**
  * Definitive, non-prescriptive "Consider..." CDRL recommendations mapped to all 16 templates.
  */
+export interface NuancedCdrlTrigger {
+  when: string;
+  did: string;
+}
+
+/**
+ * Optional / nuanced "Also Consider When..." CDRLs surfaced cleanly below each template
+ * for conditional requirements not included in the base workable download.
+ */
+export const TEMPLATE_NUANCED_CDRLS: Record<string, NuancedCdrlTrigger[]> = {
+  'hardware-redesign': [
+    { when: 'Contract is Cost-Reimbursable (CPIF/CPFF) > $20M requiring full EVMS alongside the native IMS', did: 'DI-MGMT-81861D' },
+    { when: 'Executing full MBSE / SysML Digital Thread where the model replaces static Word specs', did: 'DI-SESS-82364' },
+    { when: 'Physics-based thermal, structural, or EMI M&S is credited for formal verification in lieu of physical test', did: 'DI-MSSM-81752' },
+    { when: 'Multi-day joint interface working groups or technical conferences exceed standard Meeting Minutes', did: 'DI-ADMN-81308A' },
+    { when: 'Exercising Section 3.6.4 Initial Spares & Provisioning Option for LRIP fielding', did: 'DI-PSSS-82301' },
+    { when: 'Exercising Section 3.6.1 Operator & Maintenance Training Option', did: 'DI-SESS-81521B' },
+  ],
+  'system-integration-lrip': [
+    { when: 'Contract exceeds CSDR / FlexFile reporting thresholds or requires full EVMS tracking', did: 'DI-MGMT-81861D' },
+    { when: 'Integrating a digital twin / SIL-HIL simulation credited for Mission Thread verification', did: 'DI-MSSM-81752' },
+    { when: 'LRIP option includes initial spares provisioning or depot-level repair parts', did: 'DI-PSSS-82301' },
+    { when: 'Fielding requires operator & maintainer training cohorts prior to IOT&E', did: 'DI-SESS-81521B' },
+  ],
+  'build-to-print-manufacturing': [
+    { when: 'Production run spans >18 months with commercial electronics prone to end-of-life obsolescence', did: 'DI-MGMT-82273' },
+    { when: 'Contract includes initial spares/repair-parts provisioning alongside end-item lots', did: 'DI-PSSS-82301' },
+    { when: 'Hardware contains loaded firmware/FPGA images requiring SBOM & cyber supply-chain traceability', did: 'DI-SCRE-82505' },
+  ],
+  'agile-software-devsecops': [
+    { when: 'Program meets DoDI 5000.88 / SWP thresholds requiring automated SRDR software sizing telemetry', did: 'DI-MGMT-82035A' },
+    { when: 'Replacing legacy systems with complex external APIs requiring formal MOSA OSMP governance', did: 'DI-MGMT-82099A' },
+    { when: 'High-consequence or IL-5/IL-6 enclave requiring formal Threat Modeling as Code & Attack Surface diffs', did: 'DI-IPSC-82250A' },
+    { when: 'Deploying to operational users who require structured JTA-backed training cohorts', did: 'DI-SESS-81521B' },
+  ],
+  'ai-ml-engineering': [
+    { when: 'Toggling ACTIVE the DoDD 3000.09 Autonomy in Weapon Systems or safety-critical Runtime Assurance module', did: 'DI-SAFT-80101D' },
+    { when: 'Using Digital Twins, HIL/SIL, or synthetic data generators for edge-case verification credit', did: 'DI-MSSM-81752' },
+    { when: 'Deploying into an accredited DoD IL-4/5/6 enclave requiring continuous OSCAL/eMASS RMF evidence', did: 'DI-MGMT-82001A' },
+    { when: 'Multi-vendor AI ecosystem requiring formal MOSA Open Systems Management Plan boundaries', did: 'DI-MGMT-82099A' },
+  ],
+};
+
+export const DEFAULT_NUANCED_CDRLS: NuancedCdrlTrigger[] = [
+  { when: 'Replacing 10+ static monthly paper status reports with on-demand digital repository access', did: 'DI-MGMT-81453C' },
+  { when: 'Formal TIMs, PMRs, or Technical Reviews require auditable agendas and binding action-item minutes', did: 'DI-ADMN-81250C' },
+  { when: 'Contract involves custom software, firmware, or cloud components requiring EO 14028 SBOMs', did: 'DI-SCRE-82505' },
+  { when: 'Contract handles CUI / defense technical data requiring DFARS 252.204-7012 cyber controls', did: 'DI-MGMT-82002B' },
+];
+
 export const TEMPLATE_RECOMMENDED_CDRLS: Record<string, { label: string; cdrls: TemplateCdrlRecommendation[] }> = {
   'rd-concept-exploration': {
     label: 'R&D & Concept Exploration (SOO)',
