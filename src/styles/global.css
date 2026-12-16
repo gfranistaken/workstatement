@@ -6,6 +6,19 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Earthy Sage / Pine palette (replaces bright neon emerald globally) */
+  --color-emerald-50: #f4f7f5;
+  --color-emerald-100: #e4ece7;
+  --color-emerald-200: #cad9d0;
+  --color-emerald-300: #a3beaf;
+  --color-emerald-400: #84a98c;
+  --color-emerald-500: #5e8271;
+  --color-emerald-600: #4a6b5d;
+  --color-emerald-700: #3d594d;
+  --color-emerald-800: #334940;
+  --color-emerald-900: #2a3c35;
+  --color-emerald-950: #17221e;
 }
 
 @layer base {
@@ -25,13 +38,13 @@
   @apply prose prose-slate dark:prose-invert max-w-none;
   --tw-prose-body: #334155;
   --tw-prose-headings: #0f172a;
-  --tw-prose-links: #059669;
+  --tw-prose-links: #4a6b5d;
   --tw-prose-bold: #0f172a;
   --tw-prose-counters: #64748b;
   --tw-prose-bullets: #94a3b8;
   --tw-prose-hr: #e2e8f0;
   --tw-prose-quotes: #334155;
-  --tw-prose-quote-borders: #10b981;
+  --tw-prose-quote-borders: #5e8271;
   --tw-prose-code: #0f172a;
   --tw-prose-th-borders: #e2e8f0;
   --tw-prose-td-borders: #f1f5f9;
@@ -40,13 +53,13 @@
 .dark .ws-prose {
   --tw-prose-body: #cbd5e1;
   --tw-prose-headings: #f8fafc;
-  --tw-prose-links: #34d399;
+  --tw-prose-links: #84a98c;
   --tw-prose-bold: #f8fafc;
   --tw-prose-counters: #94a3b8;
   --tw-prose-bullets: #475569;
   --tw-prose-hr: #1e293b;
   --tw-prose-quotes: #cbd5e1;
-  --tw-prose-quote-borders: #10b981;
+  --tw-prose-quote-borders: #5e8271;
   --tw-prose-code: #f8fafc;
   --tw-prose-th-borders: #1e293b;
   --tw-prose-td-borders: #1e293b;
