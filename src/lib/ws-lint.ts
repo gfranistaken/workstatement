@@ -375,10 +375,12 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
   }
 
   // 7. WS-007: Generalizable Internal Scope Contradiction Check
+  // Strip canonical [RESERVED — ...] section headers/boilerplate so intentional reserved slots don't false-trigger on unrelated terms (e.g., "training data" vs "3.8.3 Training [RESERVED]")
+  const nonReservedText = text.replace(/^.*\[RESERVED[^\]]*\].*$/gim, '');
   const contradictions: string[] = [];
   for (const topic of SCOPE_TOPICS) {
-    const tasked = new RegExp(`(shall|required to|conduct|host|deliver|provide)[^.\\n]{0,80}\\b${topic}\\b`, 'i').test(text);
-    const negated = new RegExp(`\\b${topic}\\b[^.\\n]{0,40}(is not required|not required|not applicable|excluded|n/a)|no\\s+${topic}\\s+(is|are)\\s+required`, 'i').test(text);
+    const tasked = new RegExp(`(shall|required to|conduct|host|deliver|provide)[^.\\n]{0,80}\\b${topic}\\b`, 'i').test(nonReservedText);
+    const negated = new RegExp(`\\b${topic}\\b[^.\\n]{0,40}(is not required|not required|not applicable|excluded|n/a)|no\\s+${topic}\\s+(is|are)\\s+required`, 'i').test(nonReservedText);
     if (tasked && negated) {
       contradictions.push(topic);
     }

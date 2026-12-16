@@ -1,102 +1,129 @@
 ---
 title: "Turnkey Design-Build Facility & Cleanroom Modernization — Statement of Work (SOW)"
-shortTitle: "5.2 Design-Build Facility Mod"
-description: "Turnkey EPC / MILCON Design-Build SOW covering 35%/65%/95% design reviews, CSI MasterFormat execution, environmental/safety compliance, commissioning, and as-built BIM handover."
+shortTitle: "5.2 Design-Build Facility Mod (SOW)"
+description: "Canonical 3.1–3.10 MILCON / EPC Design-Build SOW covering 35%/65%/95%/IFC reviews, CSI MasterFormat construction, USACE Three-Phase CQM, UFC 4-010-06 FRCS Cyber ATO, TAB/Commissioning, and As-Built BIM/COBie."
 archetypeCode: "5.2"
 category: "Facilities, Infrastructure & Construction"
 format: "SOW"
 groupSlug: "design-build-facility"
 contractTypes: "FFP Design-Build, GMP (Guaranteed Maximum Price)"
-typicalLength: "8–14 pages"
+typicalLength: "10–14 pages"
 hasWbs: true
 hasDeliverables: true
 hasPrs: false
 order: 8
 ---
 
-- **Government Context:** Federal / MILCON Facility Renovation, UFC (Unified Facilities Criteria) Design-Build, Test Cell / Lab Upgrade
+<!-- ws-meta-start -->
+> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Closes top MILCON Design-Build failure modes by adding **`UFC 4-010-06` FRCS Cybersecurity / RMF ATO** (`§3.7`), **USACE Three-Phase CQM** (`§3.3`), **10-business-day Submittal Review Clock** (`§3.5`), **`FAR 52.227-17` Special Works BIM Ownership** (`§3.6`), and formal **O&M Staff Training & 10-Month Seasonal Cx Walkthrough** (`§3.8`).
+<!-- ws-meta-end -->
 
-- **Commercial Context:** Turnkey EPC (Engineering, Procurement, Construction), ISO Cleanroom / Battery Test Lab / Manufacturing Plant Fit-Out
+## STATEMENT OF WORK (SOW)
 
-- **Practitioner Callout for workstatement.com — Bridging Engineering WBS with Construction CSI MasterFormat:**
+### Turnkey Design-Build Facility & Cleanroom Modernization
 
-- Facility and laboratory projects fail when PMs omit **Independent Commissioning (Cx)**, **Utility Outage Coordination**, or **As-Built BIM/Redline** turn-over prior to releasing final retention payments. This template bridges phased Design Reviews (35%→65%→95%→Issued for Construction [IFC]) with CSI MasterFormat trade execution and formal Commissioning.
+- **Solicitation / Contract Number:** [Contract-XXXX-XXXX]
+- **Date:** [Date]
+- **Prepared By:** [Sponsoring Organization / Buyer Program Office]
 
-## Full-Text Design-Build Facility Modernization Statement of Work (SOW)
+### 1.0 Background, Scope & Acquisition Structure
 
-### 1.0 Project Description and Scope
+#### 1.1 Background & Mission Context *(Non-Binding)*
 
-[Sponsoring Organization] requires turnkey **Design-Build (D-B)** architectural, structural, mechanical, electrical, plumbing, fire-protection (MEP/FP), and construction services to modernize [Building / Wing / Facility Area, Approx. X,XXX Sq. Ft.] into a certified [e.g., Environmental & Power Hardware Integration Laboratory / ISO Class 7 Cleanroom]. The Design-Builder serves as the single point of responsibility for design of record, permitting, demolition, procurement, construction, testing/balancing, commissioning, and final turnover.
+[Sponsoring Organization] requires turnkey **Design-Build (D-B)** architectural, structural, MEP/FP, and construction services to modernize **[Building / Wing, Approx. X,XXX Sq. Ft.]** into a certified **[Environmental & Hardware Integration Lab / ISO Class 7 Cleanroom]**.
 
-### 2.0 Codes, Standards & Site Constraints
+#### 1.2 Scope & Single-Point Responsibility
 
-- **Building, Life Safety & Electrical Codes:** International Building Code (IBC), NFPA 70 (National Electrical Code), NFPA 101 (Life Safety Code), [Unified Facilities Criteria (UFC) / Local Municipal Amendments], OSHA 29 CFR 1926 (Construction Safety).
+The Design-Builder serves as the single point of responsibility for design of record, permitting, demolition, procurement, trade construction, FRCS cybersecurity, testing/adjusting/balancing (TAB), commissioning (Cx), staff training, and final turnover.
 
-- **Environmental & Cleanroom / Lab Standards:** [ASHRAE 90.1 / ASHRAE Guideline 0 (Commissioning)], [ISO 14644-1 Cleanroom Classification, if applicable].
+#### 1.3 Phased Gate Structure (Design IFC Gate → Construction → Substantial Completion)
 
-- **Occupied Facility Constraint:** Adjacent wings remain occupied and operational during construction. All crane lifts, core drilling, high-noise activities, and utility tie-ins/outages require written Facility Manager approval at least [14] calendar days in advance.
+Zero permanent construction or irreversible demolition shall proceed prior to written Buyer release of **100% Issued-for-Construction (IFC)** stamped documents (unless an early-work/long-lead package is explicitly authorized).
 
-### 3.0 Technical & Execution Requirements
+### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-#### 3.1 Phase 1 — Architectural & Engineering Design Services (Title I) (WBS 1.1)
+Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
 
-The Design-Builder's licensed Architect/Engineer of Record (A/EOR) shall perform field verification (3D laser scan / utility locate) and submit staged design packages (DLV-DB-01) for Buyer review. **Zero (**0**) permanent construction or irreversible demolition** shall proceed prior to written Buyer release of Issued-for-Construction (IFC) documents (unless an early-work/long-lead equipment package is explicitly authorized):
+- **2.1 Governing Facility Criteria (Sec. J):** Facility Performance Criteria & Legacy As-Builts (`GFI`).
+- **2.2 Mandatory Tailored Standards:** `IBC`, `NFPA 70/101`, `ASHRAE 90.1` & `Guideline 0` (Commissioning), `ISO 14644-1` (Cleanroom, as applicable), `UFC 4-010-01` (Antiterrorism), **`UFC 4-010-06` & `DoDI 8510.01` (FRCS Cybersecurity / RMF ATO)**, `OSHA 29 CFR 1926` & `EM 385-1-1` (Construction Safety), `CSI MasterFormat` & `BIM LOD 300–500` / `COBie`, `FAR 52.227-17` (Special Works), and `MIL-STD-881F`.
+- **2.3 Non-Binding Reference:** *USACE Three-Phase Construction Quality Management (CQM) Guide*.
 
-- **35% Schematic / Basis of Design (BOD) Submittal:** Floor plans, single-line electrical diagrams, HVAC/exhaust load calculations, structural floor-loading checks, hazardous exhaust/safety zoning, and Class 3 Construction Cost/Schedule baseline.
+### 3.0 Task Requirements
 
-- **65% Design Development Submittal:** Coordinated 3D BIM model ([LOD 300]) with zero unresolved MEP/structural clash detections, equipment cut-sheets, finish schedules, and draft Commissioning Plan.
+#### 3.1 Core Mission / Technical Execution & Primary Delivery (WBS 1.1 & 1.3)
 
-- **95% Pre-Final & 100% Issued for Construction (IFC) Submittal:** Stamped, permit-ready drawings and CSI MasterFormat specifications signed and sealed by licensed Professional Engineers / Registered Architects, incorporating 100% of Buyer 65%/95% review comments.
+- **3.1.1 Phase 1 — Staged A-E Design (Title I, DLV-DB-01, `DI-SESS-82168`):** Perform 3D laser scan/utility locate and deliver **35% Schematic / BOD**, **65% Design Development** (`LOD 300` clash-free BIM + draft Cx Plan), and **95% Pre-Final / 100% Stamped IFC** drawings & `CSI MasterFormat` specs signed by licensed PEs/RAs.
+- **3.1.2 Phase 2 — Trade Construction (Title II):** Execute selective demolition and trade construction strictly per stamped IFC drawings across **CSI Div 02–09** (Arch/Struct/Cleanroom), **Div 21–22** (Fire/Plumbing/CDA/Chilled Water), **Div 23/25** (HVAC/HEPA/BAS maintaining `[Temp ±X°C, RH ±Y%]`), and **Div 26–28** (Switchgear, UPS/Generator, Isolated Ground, Structured Cabling, Access/Fire Alarm).
 
-#### 3.2 Pre-Construction Safety, Permitting & Submittal Control (WBS 1.2)
+#### 3.2 Systems Engineering, Architecture (MOSA), Digital Engineering (ASoT) & Configuration Management (WBS 1.2)
 
-- Obtain all required building, environmental, hot-work, and utility permits prior to site mobilization.
+- **BIM Coordination, `DrChecks` & Submittal Control:** Resolve 100% of MEP/structural BIM clashes prior to 65%/95% gates and close 100% of `DrChecks/ProjNet` comments. Maintain a **Master Equipment Submittal Register (DLV-DB-03)** prohibiting installation of unapproved materials/substitutions.
 
-- Deliver and gain acceptance of an Accident Prevention / Site-Specific Health & Safety Plan (SSHASP) (DLV-DB-02), Waste Management / Demolition Containment Plan (ICRA/dust barriers), and Master Material/Equipment Submittal Register (DLV-DB-03) prior to mobilizing trades on site.
+#### 3.3 Test, Verification, Validation & Producibility / Quality Assurance (WBS 1.4)
 
-#### 3.3 Phase 2 — Demolition, Construction & MEP Rough-In/Fit-Out (Title II) (WBS 1.3)
+- **USACE Three-Phase CQM, TAB & Functional Commissioning (`DI-NDTI-80809B`, DLV-DB-04):** Execute Three-Phase CQM (*Preparatory, Initial, Follow-Up*) for every definable feature of work. Perform independent **TAB**, electrical thermography/megger testing, `ISO 14644-1` cleanroom particle/pressure certification, and an integrated **72-hour BAS / Emergency Power pull-the-plug functional performance test**.
+- **Substantial Completion & Punchlist:** Conduct joint Pre-Final Inspection generating the Master Punchlist; close all minor punchlist items within 30 calendar days.
 
-Execute selective demolition and full trade construction strictly per stamped IFC drawings and approved equipment submittals across applicable CSI Divisions:
+#### 3.4 System Safety, Environmental, Occupational Health & Human Systems Integration (WBS 1.2)
 
-- **Architectural & Structural (CSI Div 02–09):** Selective abatement/demolition, reinforced equipment pads, ESD/epoxy flooring, cleanroom/lab partitions, acoustic ceilings, and rated doors/hardware.
+- **Construction Safety (`EM 385-1-1` / `OSHA 1926`) & Occupied-Facility Dust Control:** Deliver an accepted **Accident Prevention / Site-Specific Health & Safety Plan (SSHASP, DLV-DB-02, `DI-SAFT-80101D`)** and ICRA/Dust Containment Plan prior to site mobilization. Obtain all building, hot-work, and environmental permits; notify CO/COR ≤8 hours of any reportable site mishap.
 
-- **Fire Suppression & Plumbing (CSI Div 21–22):** Wet-pipe/clean-agent fire suppression modifications, compressed dry air (CDA), process chilled water, and eye-wash/safety showers.
+#### 3.5 Program Management, Governance, Meetings, Schedule & Cost Controls (WBS 1.2)
 
-- **HVAC & Environmental Controls (CSI Div 23):** Dedicated makeup air/exhaust systems, HEPA filtration, Building Automation System (BAS) integration maintaining [Temperature +/- X deg C and Relative Humidity +/- Y%].
+- **CPM Schedule, OAC Meetings & Bilateral Review Clock:** Deliver a monthly **Critical Path Construction Schedule (`DI-MGMT-81861D`, DLV-DB-03)** and host weekly Owner-Architect-Contractor (OAC) progress meetings (`DI-ADMN-81250C`). **Buyer Review Clock:** Buyer will return consolidated design/equipment submittal approvals within **10 business days** of receipt.
 
-- **Electrical, Backup Power & Low-Voltage Telecom (CSI Div 26–28):** Dedicated switchgear/panelboards, emergency generator/UPS tie-ins, isolated equipment grounding, LED lighting, structured cabling, and access control / fire alarm tie-ins.
+#### 3.6 Data Management, Repository Access (DAL) & Intellectual Property / Data Rights (GRID) (WBS 1.4)
 
-#### 3.4 Testing, Adjusting, Balancing (TAB), Commissioning & Turnover (WBS 1.4)
+- **Special Works As-Built BIM & `COBie` Ownership (`FAR 52.227-17`):** Prior to final retention release, deliver field-verified **Record As-Built Drawings, Native BIM (`LOD 400/500`), and `COBie` Asset Schedules (DLV-DB-05, `DI-SESS-81000F`)** with Unlimited Rights under `FAR 52.227-17`.
 
-- **Functional Commissioning (Cx):** Execute pre-functional checklists, independent Testing, Adjusting, and Balancing (TAB), electrical thermography/megger testing, cleanroom particle/pressure-differential certification, and integrated 72-hour Building Automation / Emergency Power pull-the-plug functional performance testing (DLV-DB-04).
+#### 3.7 Security, Cybersecurity, OPSEC, DD 254 & Supply Chain Risk Management (WBS 1.3 & 1.2)
 
-- **Substantial Completion ("Red-Zone") & Punchlist:** Conduct a joint Pre-Final Inspection to generate the Master Punchlist. Substantial Completion requires Life-Safety Occupancy certification, completed functional commissioning, and zero deficiencies preventing safe beneficial occupancy. All minor punchlist items shall be closed within [30] calendar days.
+- **FRCS Cybersecurity / RMF ATO (`UFC 4-010-06`, `DoDI 8510.01`, DLV-DB-07):** Harden and document all **Facility-Related Control Systems (FRCS)**—BAS/HVAC controllers, smart switchgear, fire alarm, and electronic access control—delivering an **OSCAL/eMASS RMF Authorization Package (`DI-MGMT-82001A`)** required for facility occupancy ATO.
+- **Site Badging & Antiterrorism (`UFC 4-010-01`):** Comply with installation badging, escort, Section J DD Form 254 (where SCIF/secure zones apply), and `UFC 4-010-01` stand-off/blast criteria.
 
-- **Final Closeout & As-Built Turnover:** Prior to release of final contract retention, deliver field-verified **Record As-Built Drawings & BIM Model ([LOD 400/500])** (DLV-DB-05), Comprehensive Operations & Maintenance (O&M) Manuals with spare filters/consumables (DLV-DB-06), facility staff training, and executed 1-year workmanship + manufacturer equipment warranties.
+#### 3.8 Integrated Product Support (IPS), Sustainment, Training & Transition (WBS 1.4)
 
-### 4.0 Design-Build WBS (with CSI Crosswalk) & Submittal Matrix
+- **3.8.1 Site Mobilization:** Obtain SSHASP approval and utility-outage calendar prior to mobilizing trades.
+- **3.8.2 O&M Manuals, Spares & Warranties (DLV-DB-06):** Deliver comprehensive **O&M Manuals**, preventive maintenance schedules, spare filters/consumables, lien waivers, and executed 1-year workmanship + OEM equipment warranties prior to retention release.
+- **3.8.3 Facility Staff Training:** Conduct at least **[16] hours** of hands-on, video-recorded O&M training for Buyer facility engineers on BAS, HVAC, UPS/generator, and cleanroom controls (DLV-DB-06).
+- **3.8.4 10-Month Seasonal Commissioning Walkthrough:** Execute a 10-month post-occupancy seasonal Cx warranty walkthrough resolving any opposite-season HVAC/BAS tuning defects prior to 1-year warranty expiration.
 
-#### 4.1 Aligned Design-Build WBS
+#### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations (Non-CWBS)
 
-| WBS Code | Element Name | CSI MasterFormat Mapping |
-| --- | --- | --- |
-| 1.0 | Facility / Laboratory Design-Build Modernization | Project Root |
-| 1.1 | Phase 1: A-E Design & Engineering (35% / 65% / 95% / IFC) | Div 00–01 (Design Services) |
-| 1.2 | General Conditions, Site Safety, Permitting & Submittals | Div 01 (General Requirements) |
-| 1.3 | Phase 2: Construction Execution | Trade Divisions |
-| 1.3.1 | Selective Demolition, Structural & Architectural Finishes | Div 02, 03, 05, 07, 08, 09 |
-| 1.3.2 | Fire Suppression, Process Piping & Plumbing | Div 21, 22 |
-| 1.3.3 | HVAC, Exhaust, Cleanroom Filtration & BAS Controls | Div 23, 25 |
-| 1.3.4 | Electrical Distribution, UPS/Standby Power, Telecom & Security | Div 26, 27, 28 |
-| 1.4 | TAB, Functional Commissioning (Cx), As-Builts & Closeout | Div 01 91 00 (Commissioning) |
+- **Occupied-Facility Access & GFE:** The Buyer will provide legacy facility drawings (`GFI`), right-of-entry, timely review of utility outage requests (submitted ≥14 calendar days in advance), any Buyer-furnished process equipment (`GFE` per Section J), and the 10-business-day submittal review clock in §3.5.
 
-#### 4.2 Design-Build Master Deliverable & Submittal Schedule
+#### 3.10 Place & Hours of Performance, Travel, Non-Personal Services, OCI & Key Personnel
 
-| ID | Deliverable / Submittal Title | Milestone Gate |
-| --- | --- | --- |
-| DLV-DB-01 | Staged Design Packages (Basis of Design, Drawings, Specs, Clash-Free BIM & Cost Estimate) | 35%, 65%, 95%, 100% IFC |
-| DLV-DB-02 | Site-Specific Health & Safety Plan (SSHASP) & Dust/Outage Control Plan | Pre-Mobilization |
-| DLV-DB-03 | Critical Path Construction Schedule (CPM) & Master Equipment Submittal Log | Monthly / Pre-Procurement |
-| DLV-DB-04 | Commissioning (Cx) Plan, TAB Report & Functional Test Certification Package | Pre-Substantial Completion |
-| DLV-DB-05 | Field-Verified Record "As-Built" Drawings (PDF/CAD) & Native BIM Model | Final Acceptance |
-| DLV-DB-06 | O&M Manuals, Preventative Maintenance Schedules, Warranties & Lien Waivers | Prior to Retention Release |
+- **Occupied-Facility Work Hours & Authority:** Adjacent wings remain occupied; coordinate crane lifts, core drilling, high-noise work, and utility tie-ins ≥14 calendar days ahead with the Facility Manager. Enforce site badging, Contractor ID, Non-Personal Services, CO-only scope/change-order authority, and ≥15-day notice for Superintendent / QC Manager / A-EOR changes.
+
+### 4.0 Performance Requirements Summary (PRS / SLA Matrix)
+
+**[RESERVED — Not Applicable to Prescriptive SOW; Acceptance Governed by Section E & Appendix B]**
+
+*This section number is intentionally reserved to preserve standard document numbering across SOW and PWS templates.*
+
+### 5.0 Acronyms, Abbreviations & Definitions
+
+`A/EOR` (Architect/Engineer of Record) · `BAS` (Building Automation System) · `BIM` (Building Information Modeling) · `BOD` (Basis of Design) · `COBie` (Construction Operations Building Information Exchange) · `CPM` (Critical Path Method) · `CQM` (Construction Quality Management) · `CSI` (Construction Specifications Institute) · `Cx` (Commissioning) · `FRCS` (Facility-Related Control Systems) · `ICRA` (Infection Control / Dust Risk Assessment) · `IFC` (Issued for Construction) · `LOD` (Level of Development) · `MEP/FP` (Mechanical, Electrical, Plumbing / Fire Protection) · `OAC` (Owner-Architect-Contractor) · `SSHASP` (Site-Specific Health & Safety Plan) · `TAB` (Testing, Adjusting & Balancing) · `UFC` (Unified Facilities Criteria).
+
+### Appendix A: Aligned Product-Oriented Work Breakdown Structure (`MIL-STD-881F` / CSI Crosswalk)
+
+| WBS Code | Level | Element Name | CSI MasterFormat Mapping | SOW Ref |
+| --- | --- | --- | --- | --- |
+| 1.0 | 1 | Facility / Laboratory Design-Build Modernization | Project Root | All |
+| 1.1 | 2 | Phase 1: A-E Design & Engineering (35% / 65% / 95% / IFC) | Div 00–01 (Design) | 3.1.1, 3.2 |
+| 1.2 | 2 | General Conditions, Safety (`SSHASP`), Permitting, CPM & Submittals | Div 01 (General Reqs) | 3.2, 3.4, 3.5 |
+| 1.3 | 2 | Phase 2: Trade Construction & FRCS Cybersecurity (`UFC 4-010-06`) | Div 02–28 | 3.1.2, 3.7 |
+| 1.4 | 2 | Three-Phase CQM, TAB, Commissioning (Cx), Training, As-Builts & Closeout | Div 01 91 00 | 3.3, 3.6, 3.8 |
+
+### Appendix B: Master Data Requirements List (CDRL / Submittal Schedule)
+
+| ID | Deliverable / Submittal Title | Verified Active DID | WBS | SOW Ref | Milestone Gate | Appr. |
+| --- | --- | --- | --- | --- | --- | --- |
+| DLV-DB-01 | Staged Design Packages (BOD, Stamped IFC, Clash-Free BIM & Cost) | DI-SESS-82168 | 1.1 | 3.1.1 | 35%, 65%, 95%, 100% IFC | A (10d) |
+| DLV-DB-02 | Site-Specific Health & Safety Plan (`SSHASP`) & Dust/Outage Plan | DI-SAFT-80101D | 1.2 | 3.4 | Pre-Mobilization | A (10d) |
+| DLV-DB-03 | Critical Path Construction Schedule (CPM) & Master Submittal Log | DI-MGMT-81861D | 1.2 | 3.2, 3.5 | Monthly / Pre-Procurement | A (10d) / I |
+| DLV-DB-04 | Commissioning (Cx) Plan, TAB Report & 72-Hr Functional Test Pack | DI-NDTI-80809B | 1.4 | 3.3 | Pre-Substantial Completion | A (10d) |
+| DLV-DB-05 | Field-Verified Record As-Built Drawings, Native BIM & `COBie` | DI-SESS-81000F | 1.4 | 3.6 | Final Acceptance | A (10d) |
+| DLV-DB-06 | O&M Manuals, Recorded Staff Training (16h), Spares & Warranties | DI-TMSS-80527D | 1.4 | 3.8 | Prior to Retention Release | A (10d) |
+| DLV-DB-07 | FRCS Cybersecurity (`UFC 4-010-06`) RMF / OSCAL Authorization Pack | DI-MGMT-82001A | 1.3 | 3.7 | Pre-Occupancy ATO | A (10d) |

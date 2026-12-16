@@ -621,11 +621,18 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         `- **IP / Data Governance:** ${r.ip}`,
         `- **Buyer Deliverable Review Clock:** 10 business days from receipt`,
         ``,
-        `## 1.0 Purpose & Scope`,
-        `This ${fmt} establishes the ${fmt === 'SOO' ? 'top-level program objectives and constraints' : fmt === 'PWS' ? 'required performance outcomes and measurable quality standards' : 'prescriptive technical tasks, engineering gates, and deliverables'} for ${org} to execute the **${sys}** program using phased ${r.clin} governance.`,
+        `## 1.0 Background, Scope & Acquisition Structure`,
+        `This ${fmt} establishes the ${fmt === 'SOO' ? 'top-level program objectives and constraints' : fmt === 'PWS' ? 'required performance outcomes and measurable quality standards' : 'prescriptive technical tasks, engineering gates, and deliverables'} for ${org} to execute the **${sys}** program using phased technical approval gates (or optional ${r.clin} governance).`,
         ``,
-        `## 2.0 ${fmt === 'SOO' ? 'Program Objectives' : fmt === 'PWS' ? 'Performance Requirements' : 'Task Requirements'}`,
-        ``,
+        ...(fmt !== 'SOO'
+          ? [
+              `## 2.0 Applicable Documents & Tailored Compliance Baselines`,
+              `Standards apply strictly to the extent invoked in Section 3.0 (${r.ip}; MIL-STD-881F; MIL-STD-31000C; NIST SP 800-171; FAR 52.215-8 order of precedence).`,
+              ``,
+              `## 3.0 ${fmt === 'PWS' ? 'Performance Requirements' : 'Task Requirements'}`,
+              ``,
+            ]
+          : [`## 2.0 Scope & Acquisition Structure`, `Modular acquisition structure targeting ${sys} over ${pop}.`, ``, `## 3.0 Program Objectives`, ``]),
       ];
 
       allMods.forEach((m) => {
@@ -642,29 +649,41 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       });
 
       if (fmt !== 'SOO') {
-        lines.push(`## 3.0 Synchronized Work Breakdown Structure (WBS)`);
+        lines.push(`### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations`);
+        lines.push(`Buyer will furnish baseline specifications (GFI), any Section J GFP per FAR 52.245-1, and consolidated written review comments on Approval-coded (A) deliverables within **10 business days** of receipt.`);
+        lines.push(``);
+        lines.push(`### 3.10 Place & Hours of Performance, Travel, Non-Personal Services, OCI & Key Personnel`);
+        lines.push(`Contractor personnel shall identify themselves as contractors (DFARS 211.106), pre-approve billable travel ≥5 business days prior (FAR 31.205-46 / JTR), and recognize that only the warranted ${r.co} may modify scope, price, or schedule.`);
+        lines.push(``);
+
+        if (fmt === 'PWS') {
+          lines.push(`## 4.0 ${r.prs}`);
+          lines.push(`| Ref | Required Outcome | Acceptable Quality Level (AQL) | Surveillance Method |`);
+          lines.push(`| --- | --- | --- | --- |`);
+          allMods.forEach((m, idx) =>
+            lines.push(`| PO-${idx + 1} | ${m.title} | ≥98% on-time (${m.dlv[2]}); 0 Critical defects | ${r.rep} Gate Audit / Telemetry |`)
+          );
+        } else {
+          lines.push(`## 4.0 Performance Requirements Summary (PRS / SLA Matrix)`);
+          lines.push(`**[RESERVED — Not Applicable to Prescriptive SOW; Acceptance Governed by Section E & Appendix B]**`);
+        }
+        lines.push(``);
+        lines.push(`## 5.0 Acronyms, Abbreviations & Definitions`);
+        lines.push(`\`CDRL\` (Contract Data Requirements List) · \`CLIN\` (Contract Line Item Number) · \`CWBS\` (Contract Work Breakdown Structure) · \`GFP/GFI\` (Gov.-Furnished Property/Info) · \`PRS\` (Performance Requirements Summary) · \`QASP\` (Quality Assurance Surveillance Plan — separate Section E/J companion).`);
+        lines.push(``);
+        lines.push(`## Appendix A: Synchronized Work Breakdown Structure (MIL-STD-881F)`);
         lines.push(`| WBS Code | Section | Work Package Title | Linked Deliverable |`);
         lines.push(`| --- | --- | --- | --- |`);
         allMods.forEach((m) => lines.push(`| ${m.code} | ${m.sec} | ${m.title} | ${m.dlv[0]} |`));
         lines.push(``);
 
-        lines.push(`## 4.0 ${r.dlvList}`);
+        lines.push(`## Appendix B: ${r.dlvList}`);
         lines.push(`| ID | Deliverable Title | WBS | Due / Cadence | Approval Authority |`);
         lines.push(`| --- | --- | --- | --- | --- |`);
         allMods.forEach((m) => lines.push(`| ${m.dlv[0]} | ${m.dlv[1]} | ${m.code} | ${m.dlv[2]} | ${m.dlv[3]} |`));
       } else {
-        lines.push(`## 3.0 Offeror Proposal Instructions`);
-        lines.push(`In response to this SOO, Offerors shall propose their tailored Statement of Work (SOW) or Performance Work Statement (PWS), Contract WBS (CWBS), Integrated Master Schedule (IMS), and ${r.dlvList} aligned to the objectives above.`);
-      }
-
-      if (fmt === 'PWS') {
-        lines.push(``);
-        lines.push(`## 5.0 ${r.prs}`);
-        lines.push(`| Ref | Required Outcome | Acceptable Quality Level (AQL) | Surveillance Method |`);
-        lines.push(`| --- | --- | --- | --- |`);
-        allMods.forEach((m, idx) =>
-          lines.push(`| PO-${idx + 1} | ${m.title} | ≥98% on-time (${m.dlv[2]}); 0 Critical defects | ${r.rep} Gate Audit / Telemetry |`)
-        );
+        lines.push(`## 4.0 Key Constraints & Offeror Proposal Instructions`);
+        lines.push(`In response to this SOO, Offerors shall propose their tailored Statement of Work (SOW) or Performance Work Statement (PWS) structured to the **WorkStatement.com Canonical 1.0–5.0 / 3.1–3.10 Skeleton**, including a MIL-STD-881F CWBS, IMS, and ${r.dlvList}.`);
       }
 
       lastMarkdown = lines.join('\n');

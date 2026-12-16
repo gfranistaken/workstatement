@@ -41,6 +41,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     title: 'Practitioner Master Guides',
     items: [
       { title: 'All Guides & Playbooks', href: '/guides' },
+      { title: 'Canonical Architecture (3.1–3.10)', href: '/guides/canonical-architecture', badge: 'GUIDE' },
       { title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws', badge: 'GUIDE' },
       { title: 'WBS & The Golden Thread (881F)', href: '/guides/wbs-golden-thread', badge: 'GUIDE' },
       { title: 'Data Rights, CDRLs & GRID', href: '/guides/data-ip-rights', badge: 'GUIDE' },

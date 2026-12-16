@@ -1,7 +1,7 @@
 ---
 title: "IT Managed Services, NOC/SOC & Help Desk Operations — Performance Work Statement (PWS)"
-shortTitle: "3.2 IT Managed Services & NOC/SOC"
-description: "Enterprise MSP / IT O&M PWS with 30/60/90-day transition-in, Tier 1–3 Service Desk, NOC/SOC incident response, Priority P1–P4 response matrix, and SLA Fee-at-Risk service credit schedule."
+shortTitle: "3.2 IT Managed Services & NOC/SOC (PWS)"
+description: "Canonical 3.1–3.10 ITIL v4 Enterprise MSP / IT O&M PWS with 30/60-day Phase-In/Phase-Out, Tier 1–3 Service Desk, NOC/SOC SLAs, Problem Management, and Fee-at-Risk credits."
 archetypeCode: "3.2"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -14,122 +14,121 @@ hasPrs: true
 order: 10
 ---
 
-- **Government Context:** Enterprise IT Operations & Maintenance (IT O&M), Consolidated Service Desk & Cybersecurity Operations Center (CSOC) PWS
+<!-- ws-meta-start -->
+> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Eliminates "ticket-churn" incentives via First-Contact Resolution (FCR ≥75%) + mandatory Problem Management, adds explicit Phase-Out continuity (`§3.8.4`) and a 10-business-day Buyer review clock (`§3.5`). Keep the Government's QASP as a separate Section E/J companion artifact.
+<!-- ws-meta-end -->
 
-- **Commercial Context:** Managed Service Provider (MSP) Master Agreement, Managed Security Service Provider (MSSP) SLA, Outsourced Global IT Service Desk
+## PERFORMANCE WORK STATEMENT (PWS)
 
-- **Practitioner Callout for workstatement.com — Eliminating the "Ticket-Churn" Perverse Incentive:**
+### Enterprise IT Managed Services, NOC/SOC & Service Desk Operations
 
-- Poorly written IT Help Desk contracts price support **per ticket closed** or measure raw ticket volume. That rewards the vendor for applying temporary band-aids that generate repeat tickets rather than fixing underlying root causes!
+- **Solicitation / Contract Number:** [Contract-XXXX-XXXX]
+- **Date:** [Date]
+- **Prepared By:** [Sponsoring Organization / Buyer Program Office]
 
-- **How this Template Solves It:** This ITIL v4-aligned **Managed Services PWS** pairs **First-Contact Resolution (**FCR ≥75%**)** and strict **Severity-1 to Severity-4 Response/Resolution SLAs** with mandatory **Problem Management**—requiring permanent root-cause elimination that *reduces* recurring ticket volume per user over time, backed by a **Monthly At-Risk Service Credit Pool**.
+### 1.0 Background, Scope & Acquisition Structure
 
-## Full-Text IT Managed Services & Service Desk Performance Work Statement (PWS)
+#### 1.1 Background & Mission Context *(Non-Binding)*
 
-### 1.0 Background and Scope
+[Sponsoring Organization] requires turnkey, ITIL v4-aligned Managed IT Services supporting approximately **[X,XXX]** end users, **[X,XXX]** endpoints, and **[XX]** cloud/on-premise enclaves across **[Geographic Locations / Time Zones]**.
 
-[Sponsoring Organization] requires turnkey, ITIL-aligned Managed IT Services supporting approximately [X,XXX] end users, [X,XXX] endpoints, and [XX] cloud/on-premise enclaves across [Geographic Locations / Time Zones]. Scope includes Phase-In/Phase-Out transition, 24×7×365 Tier 1–3 Enterprise Service Desk, End-User Compute (EUC) lifecycle management, Network & Cloud Infrastructure Operations (NOC), Patch & Vulnerability Management, and 24×7 Security Operations Center (SOC) monitoring and incident response.
+#### 1.2 Outcome Scope
 
-### 2.0 Applicable IT Service & Security Standards
+Scope encompasses Phase-In/Phase-Out transition, 24×7×365 Tier 1–3 Enterprise Service Desk, End-User Compute (EUC), Network & Cloud Operations (NOC), Patch & Vulnerability Management, 24×7 SOC monitoring, and Problem Management.
 
-- **Service Management:** ISO/IEC 20000-1 (IT Service Management), ITIL v4 Practices (Incident, Problem, Change, Asset, and Configuration Management).
+#### 1.3 Contract Structure
 
-- **Cybersecurity & Endpoint Baselines:** [NIST SP 800-53 / CIS Critical Security Controls v8 / DISA STIGs / CMMC Level 2 / ISO 27001].
+Base Year (including 30–60 day Phase-In) plus Option Years on an FFP Monthly Recurring basis with an optional Surge CLIN.
 
-- **ITSM Platform Ownership:** All tickets, Knowledge Base (KB) articles, Configuration Management Database (CMDB) records, and monitoring logs shall reside in the Buyer-owned ITSM instance ([ServiceNow / Jira Service Management / BMC Helix]).
+### 2.0 Applicable Documents & Tailored Compliance Baselines
+
+Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+
+- **2.1 Governing Enterprise Baselines (Sec. J):** Buyer ITSM Platform (`[ServiceNow / Jira SM]`), Enterprise Network Topology (`[NET-ID]`).
+- **2.2 Mandatory Tailored Standards:** `ISO/IEC 20000-1` & `ITIL v4`, `NIST SP 800-53 Rev 5` / `DISA STIGs` / `CMMC 2.0`, `CISA KEV`, `DoDD 8140` / DCWF, `Section 508 / WCAG 2.1 AA`, `FAR 52.237-3` (Continuity of Services), `FAR 52.245-1` (GFP), and `MIL-STD-881F`.
+- **2.3 Non-Binding Reference:** *DoD CIO Enterprise IT Services Management Playbook*.
 
 ### 3.0 Performance Requirements
 
-#### 3.1 Phase-In Transition & Operational Cutover (WBS 1.1)
+#### 3.1 Core Mission / Technical Execution & Primary Delivery (WBS 1.2, 1.3 & 1.4)
 
-- **Required Result:** Assume full operational responsibility from the incumbent/in-house team within [30–60] calendar days of contract award with **zero (**0**) unplanned service outages** (DLV-IT-01).
+- **3.1.1 Enterprise Service Desk (Tiers 1–3) & EUC:** Provide multi-channel support, automated endpoint provisioning (`Intune/Jamf/SCCM`), and IAM onboarding/offboarding: **ASA ≤60s**, **Abandonment ≤5%**, **FCR ≥75%**, **Ticket Reopen ≤3%**, **CSAT ≥4.5/5.0**, Day-1 onboarding 100%, and **urgent termination access revocation ≤15 minutes** (≤4h routine) (**DLV-IT-02, `DI-MGMT-81991`**).
+- **3.1.2 Cloud / Network Operations (NOC):** Maintain **≥99.9% monthly unplanned availability** across core networks/identity/cloud workloads and **≥99% automated daily backup success**.
+- **3.1.3 24×7×365 SOC & Incident Response:** Triage Critical SIEM/EDR alerts **≤15 min (MTTD)**, isolate compromised endpoints **≤30 min (MTTC)**, notify Buyer CISO/ISSM **≤1 hour**, and deliver Incident Post-Mortems (**DLV-IT-04, `DI-MGMT-82002B`**).
+- **Incident Priority SLAs:** **P1 Critical:** ≤15m response / ≤2h restore (95%); **P2 High:** ≤30m / ≤4h (95%); **P3 Medium:** ≤2 bus. hrs / ≤1 bus. day (92%); **P4 Low:** ≤4 bus. hrs / ≤3 bus. days (95%).
 
-- **Performance Standards:**
+#### 3.2 Systems Engineering, Architecture (MOSA), Digital Engineering (ASoT) & Configuration Management (WBS 1.5)
 
-- Complete job shadowing, telephony/ITSM queue integration, credential provisioning, CMDB baseline audit, and runbook validation at least 5 business days prior to Cutover Readiness Review.
+- **ITIL Problem Management, CMDB & CAB (`DI-SESS-80858D`):** Open a formal **Problem Record & RCA (DLV-IT-05)** within ≤5 bus. days for every P1/P2 outage or incident category generating ≥10 repeat tickets/month. Maintain **≥98% CMDB accuracy** (DLV-IT-03) and route all production changes through the Buyer Change Advisory Board (CAB).
 
-#### 3.2 Enterprise Service Desk (Tiers 1–3) & End-User Compute (WBS 1.2)
+#### 3.3 Test, Verification, Validation & Producibility / Quality Assurance (WBS 1.3)
 
-- **Required Result:** Provide responsive, multi-channel (phone, portal, chat, walk-up) technical support, automated endpoint provisioning ([Intune / Jamf / SCCM]), and user onboarding/offboarding (DLV-IT-02).
+- **Backup & Disaster Recovery Failover Drills:** Execute semi-annual live restoration/failover drills verifying **RPO ≤[4] hours** and **RTO ≤[8] hours** documented in **DLV-IT-03 (`DI-NDTI-80809B`)**.
 
-- **Performance Standards:**
+#### 3.4 System Safety, Environmental, Occupational Health & Human Systems Integration (WBS 1.2)
 
-- **Call/Chat Responsiveness:** Maintain Average Speed of Answer (ASA) ≤60 seconds and Call Abandonment Rate ≤5%.
+- **Accessibility & PII Protection:** Maintain **Section 508 / WCAG 2.1 Level AA** compliance across self-service IT portals and protect employee PII/Privacy Act data. *(Physical hardware safety is `[RESERVED — Not Applicable to IT Managed Services]`.)*
 
-- **First-Contact Resolution (**FCR**):** Resolve ≥75% of eligible Tier 1 incidents during initial contact without escalation, and maintain Ticket Reopen Rate ≤3%.
+#### 3.5 Program Management, Governance, Meetings, Schedule & Cost Controls (WBS 1.2 & 1.5)
 
-- **Onboarding / Offboarding Timeliness:** Provision 100% of standard new-hire accounts/laptops prior to Day-1 start (when requested ≥3 business days ahead), and revoke 100% of terminated user access within ≤15 minutes of urgent HR/Security notice (≤4 hours routine).
+- **Monthly SLA Reviews & Bilateral Clock:** Deliver monthly **SLA, FCR, CSAT & Service-Credit Reports (DLV-IT-02, `DI-MGMT-81991`)** by the 5th business day and conduct monthly governance reviews (`DI-ADMN-81250C`). **Buyer Review Clock:** Buyer will issue written approval or defect comments on Approval-coded (`A`) deliverables within **10 business days** of receipt.
 
-- **Customer Satisfaction (**CSAT**):** Maintain rolling monthly transactional CSAT ≥4.5/5.0 (≥90% positive).
+#### 3.6 Data Management, Repository Access (DAL) & Intellectual Property / Data Rights (GRID) (WBS 1.5)
 
-#### 3.3 Cloud / Network Operations (NOC), Availability & Patch Management (WBS 1.3)
+- **Buyer ITSM Platform Ownership & DAL:** 100% of tickets, CMDB records, Knowledge Base articles, automation scripts, and monitoring logs shall reside in the Buyer-owned ITSM instance with Unlimited Rights, indexed via living **DAL (`DI-MGMT-81453C`, DLV-IT-06)**.
 
-- **Required Result:** Maintain high availability, backup recoverability, CMDB accuracy, and continuous vulnerability patching across core network, server, and cloud infrastructure (DLV-IT-03).
+#### 3.7 Security, Cybersecurity, OPSEC, DD 254 & Supply Chain Risk Management (WBS 1.3 & 1.4)
 
-- **Performance Standards:**
+- **Patch SLAs, Clearances & Offboarding:** Remediate **100% of CISA KEV / Zero-Day ≤48 hours**, **Critical (CVSS ≥9.0) ≤7 calendar days**, and **High (7.0–8.9) ≤14 calendar days** (DLV-IT-03, `DI-MGMT-82002B`). Comply with Section J DD Form 254 clearances, `DoDD 8140`/DCWF certifications, CAC/PIV badging, and immediate offboarding upon Contractor staff departure.
 
-- **Core Infrastructure Uptime:** Maintain ≥99.9% monthly unplanned availability across mission-critical production networks, identity services, and cloud workloads (excluding approved maintenance windows).
+#### 3.8 Integrated Product Support (IPS), Sustainment, Training & Transition (WBS 1.1 & 1.5)
 
-- **Patch & Vulnerability SLA:** Remediate 100% of actively exploited Zero-Day / CISA KEV vulnerabilities within ≤48 hours, Critical vulnerabilities (CVSS ≥9.0) within ≤7 calendar days, and High vulnerabilities (CVSS 7.0–8.9) within ≤14 calendar days.
+- **3.8.1 Phase-In Transition (30–60 Days):** Execute shadowing, telephony/ITSM integration, CMDB audit, and Cutover Readiness Review with **zero (0) unplanned outages** (**DLV-IT-01**).
+- **3.8.2 Sustainment / Hardware Spares — [RESERVED — Not Applicable; EUC Stock Covered Under §3.9 GFP].**
+- **3.8.3 Living Knowledge Base:** Update self-service KB articles monthly to drive measurable reduction in repeat Tier-1 tickets.
+- **3.8.4 Phase-Out Continuity (`FAR 52.237-3`, DLV-IT-01):** Deliver a **Phase-Out Continuity Package** ≥60 days prior to contract end and execute shadowed handover of all open tickets, CMDB/KBs, automation scripts, and CAC/GFE returns with zero service disruption.
 
-- **Backup & Disaster Recovery Verification:** Achieve ≥99% automated daily backup success and execute semi-annual live restoration/failover drills meeting RPO ≤[4] hours and RTO ≤[8] hours (DLV-IT-03).
+#### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations (Non-CWBS)
 
-#### 3.4 24×7×365 Security Operations (SOC) & Incident Response (WBS 1.4)
+- **Buyer Commitments & GFP (`FAR 52.245-1`):** Maintain custody and inventory tracking of any Section J GFP EUC laptop stock. The Buyer will furnish the enterprise ITSM/IdP instances, SIEM/EDR licenses, site badging, and the 10-business-day review clock in §3.5.
 
-- **Required Result:** Continuously ingest SIEM/EDR telemetry, triage alerts, contain cyber threats, and report incidents in accordance with regulatory timelines (DLV-IT-04).
+#### 3.10 Place & Hours of Performance, Travel, Non-Personal Services, OCI & Key Personnel
 
-- **Performance Standards:**
+- **24×7 Shift Coverage & Key Personnel:** Maintain 24×7×365 NOC/SOC/Service Desk staffing, Contractor ID (`DFARS 211.106`), Non-Personal Services, CO-only scope-modification authority, and ≤10-business-day backfill for Key Service Delivery Manager / SOC Lead roles.
 
-- **Mean Time to Detect (**MTTD**) & Contain (**MTTC**):** Triage Critical SIEM/EDR alerts within ≤15 minutes of generation, isolate compromised endpoints within ≤30 minutes of confirmed malicious activity, and notify the Buyer CISO / ISSM within ≤1 hour (DLV-IT-04).
+### 4.0 Performance Requirements Summary (PRS / SLA Matrix)
 
-#### 3.5 Problem Management, Knowledge Base & Continuous Automation (WBS 1.5)
+*(Monthly At-Risk Service Credit Pool governed per Section B/G; Government surveillance procedures reside in the companion standalone QASP in Section E / Section J).*
 
-- **Required Result:** Eliminate repeat incidents through structured root-cause Problem Management, self-service automation, and living Knowledge Base curation (DLV-IT-05, DLV-IT-06).
+| Ref | Performance Objective | Acceptable Quality Level (AQL) | Surveillance Method | Remedy / Fee-at-Risk |
+| --- | --- | --- | --- | --- |
+| **PO-1 (3.1.1)** | Service Desk FCR, ASA & CSAT | FCR ≥75%; ASA ≤60s; Reopen ≤3%; CSAT ≥4.5/5.0 | Monthly ITSM Audit (DLV-IT-02) | 2% monthly credit per missed KPI |
+| **PO-2 (3.1.2)** | Core Infrastructure Availability | ≥99.9% monthly uptime; ≥99% daily backup | NOC Monitoring Logs | 3% credit (<99.9%); 5% (<99.5%) |
+| **PO-3 (3.1.3, 3.7)** | SOC Response & KEV Patching | MTTD ≤15m; MTTC ≤30m; KEV ≤48h; Crit ≤7d | SIEM & Scanner Audit | 5% monthly credit per P1/KEV miss |
+| **PO-4 (3.2)** | Problem Mgmt & CMDB Accuracy | RCA ≤5 bus. days; CMDB ≥98% accuracy | Monthly CAB / CMDB Audit | 2% credit + mandatory RCCA |
+| **PO-5 (3.8)** | Phase-In / Phase-Out Continuity | Zero (0) unplanned outages at cutover/exit | Cutover & Exit Readiness Audit | Hold transition milestone payment |
 
-- **Performance Standards:**
+### 5.0 Acronyms, Abbreviations & Definitions
 
-- Open a formal Problem Record with Root Cause Analysis (RCA) within ≤5 business days for every Priority-1/Priority-2 outage and for any incident category generating ≥10 repeat tickets per month (DLV-IT-05).
+`ASA` (Average Speed of Answer) · `CAB` (Change Advisory Board) · `CMDB` (Configuration Management Database) · `CSAT` (Customer Satisfaction) · `DCWF` (DoD Cyber Workforce Framework) · `EDR` (Endpoint Detection & Response) · `EUC` (End-User Compute) · `FCR` (First-Contact Resolution) · `ITIL` (IT Infrastructure Library) · `ITSM` (IT Service Management) · `KB` (Knowledge Base) · `KEV` (Known Exploited Vulnerability) · `MTTD/MTTC` (Mean Time to Detect / Contain) · `NOC/SOC` (Network / Security Operations Center) · `RCA` (Root Cause Analysis) · `RPO/RTO` (Recovery Point / Time Objective).
 
-- Maintain 100% of operational runbooks and self-service KB articles inside the Buyer's ITSM portal, updating KBs monthly to drive year-over-year reduction in preventable Tier-1 ticket volume per user.
-
-### 4.0 Priority Definitions, Deliverables & SLA Service-Credit Matrix
-
-#### 4.1 Incident Priority Classification Matrix
-
-| Priority Level | Operational Impact Definition | Initial Response SLA | Restoration / Resolution SLA |
-| --- | --- | --- | --- |
-| P1 — Critical | Enterprise/site-wide outage, critical production system down, or active security breach | ≤15 minutes(24×7) | ≤2 hours(95% target) |
-| P2 — High | Major department/VIP impact or degraded core service with no practical workaround | ≤30 minutes(24×7) | ≤4 hours(95% target) |
-| P3 — Medium | Single-user productivity blocked or non-critical system issue with workaround | ≤2 business hours | ≤1 business day(92% target) |
-| P4 — Low / Request | Standard service request, how-to inquiry, or minor cosmetic issue | ≤4 business hours | ≤3 business days(95% target) |
-
-#### 4.2 Aligned IT Managed Services WBS & Deliverables
+### Appendix A: Aligned Product-Oriented Work Breakdown Structure (`MIL-STD-881F`)
 
 | WBS Code | Level | WBS Element Title | PWS Ref | Linked Deliverables |
 | --- | --- | --- | --- | --- |
-| 1.1 | 2 | Phase-In Transition & Operational Cutover | 3.1 | DLV-IT-01 |
-| 1.2 | 2 | Enterprise Service Desk (Tiers 1–3) & EUC | 3.2 | DLV-IT-02 |
-| 1.3 | 2 | Cloud / Network Operations (NOC) & Patching | 3.3 | DLV-IT-03 |
-| 1.4 | 2 | 24×7 Security Operations (SOC) & Incident Response | 3.4 | DLV-IT-04 |
-| 1.5 | 2 | Problem Management, KB & Phase-Out Continuity | 3.5 | DLV-IT-05, DLV-IT-06 |
+| 1.1 | 2 | Phase-In Transition & Phase-Out Continuity | 3.8.1, 3.8.4 | DLV-IT-01 |
+| 1.2 | 2 | Enterprise Service Desk (Tiers 1–3), EUC & Governance | 3.1.1, 3.4, 3.5 | DLV-IT-02 |
+| 1.3 | 2 | Cloud / Network Operations (NOC), Patching & DR Drills | 3.1.2, 3.3, 3.7 | DLV-IT-03 |
+| 1.4 | 2 | 24×7 Security Operations (SOC) & Incident Response | 3.1.3, 3.7 | DLV-IT-04 |
+| 1.5 | 2 | Problem Management, CMDB, KB & Living Repository (DAL) | 3.2, 3.6, 3.8.3 | DLV-IT-05, DLV-IT-06 |
 
-| ID | Deliverable Title | WBS | Cadence / Due | Approval |
-| --- | --- | --- | --- | --- |
-| DLV-IT-01 | Phase-In Cutover Plan & Phase-Out Continuity Package | 1.1 | Award +10d / Close -60d | A (10d) |
-| DLV-IT-02 | Monthly SLA Performance, FCR, CSAT & Service-Credit Report | 1.2 | Monthly (5th Bus. Day) | I |
-| DLV-IT-03 | Patch Compliance, CMDB Accuracy (≥98%) & DR Failover Report | 1.3 | Monthly / Semi-Annual | A (10d) |
-| DLV-IT-04 | Security Incident Notification & Forensic Post-Mortem | 1.4 | ≤1 Hr Initial / ≤72 Hr Final | A (5d) |
-| DLV-IT-05 | Major Incident Post-Incident Review (PIR) & RCA Log | 1.5 | ≤5 Bus. Days Post-P1/P2 | A (5d) |
-| DLV-IT-06 | Living ITSM Knowledge Base (KB) & SOP Library | 1.5 | Continuous in Buyer ITSM | I |
+### Appendix B: Master Data Requirements List (CDRL / SDRL Matrix)
 
-#### 4.3 SLA Fee-at-Risk & Service Credit Schedule
-
-- **At-Risk Pool:** 15% of the monthly Firm-Fixed-Price (FFP) invoice is designated as the **At-Risk SLA Pool**. Each missed KPI below deducts its assigned weight from the monthly invoice (without limiting Buyer remedies for chronic default):
-
-| KPI | Target AQL | Measurement Source | Monthly Fee-at-Risk Weight |
-| --- | --- | --- | --- |
-| Core Production Availability | ≥99.9% uptime | Automated Synthetic/NOC Monitoring | 4%credit per 0.1% below target |
-| P1 / P2 Restoration Timeliness | ≥95% within SLA (≤2h P1, ≤4h P2) | Buyer ITSM Timestamp Audit | 3%credit if<95% |
-| Critical/KEV Patch & Offboarding SLA | 100%KEV ≤48h, Crit ≤7d, Urgent Offboard ≤15m | Vulnerability Scanner & IAM Logs | 3%credit for any unexcused breach |
-| First-Contact Resolution (FCR) & Reopen Rate | FCR ≥75% AND Reopen ≤3% | Buyer ITSM Analytics | 2.5%credit if missed |
-| Telephony ASA & End-UserCSAT | ASA ≤60sANDCSAT ≥4.5/5.0 | ACD / ITSM Survey Logs | 2.5%credit if missed |
+| ID | Deliverable Title | Verified Active DID | WBS | Cadence / Due | Appr. |
+| --- | --- | --- | --- | --- | --- |
+| DLV-IT-01 | Phase-In Cutover Plan & Phase-Out Continuity Package | DI-IPSC-81429A | 1.1 | Award +10d / Close -60d | A (10d) |
+| DLV-IT-02 | Monthly SLA Performance, FCR, CSAT & Service-Credit Report | DI-MGMT-81991 | 1.2 | Monthly (5th Bus. Day) | I |
+| DLV-IT-03 | Patch Compliance, CMDB Accuracy (≥98%) & DR Failover Report | DI-MGMT-82002B / DI-NDTI-80809B | 1.3 | Monthly / Semi-Annual | A (10d) |
+| DLV-IT-04 | SOC Incident Response & Root-Cause Post-Mortem Report | DI-MGMT-82002B | 1.4 | Within 24h–72h of P1/P2 | A (5d) |
+| DLV-IT-05 | Problem Management RCA & Repeat-Ticket Elimination Log | DI-SESS-80858D | 1.5 | ≤5 Bus. Days / Monthly | I |
+| DLV-IT-06 | Living Knowledge Base, Runbooks & Data Accession List (DAL) | DI-MGMT-81453C | 1.5 | Monthly | I |

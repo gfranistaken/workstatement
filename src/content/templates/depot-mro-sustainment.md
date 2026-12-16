@@ -1,111 +1,129 @@
 ---
 title: "Depot Maintenance, Repair & Overhaul (MRO) — Performance Work Statement (PWS)"
-shortTitle: "3.1 Depot MRO & Sustainment"
-description: "Performance-Based Logistics (PBL) & Depot MRO PWS covering asset induction, BER / Over-and-Above governance, DMSMS spares buffering, FRACAS, and Turnaround Time (TAT) SLAs."
+shortTitle: "3.1 Depot MRO & Sustainment (PWS)"
+description: "Canonical 3.1–3.10 PBL & Depot MRO PWS covering asset induction, BER / Over-and-Above governance, DMSMS spares buffering, FRACAS, FAR 52.245-1 GFP custody, and TAT SLAs."
 archetypeCode: "3.1"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
 groupSlug: "depot-mro-sustainment"
 contractTypes: "FFP Per-Unit + T&M O&A CLIN, PBL"
-typicalLength: "8–12 pages"
+typicalLength: "9–13 pages"
 hasWbs: true
 hasDeliverables: true
 hasPrs: true
 order: 6
 ---
 
-- **Government Context:** Operations & Sustainment (O&S), Performance-Based Logistics (PBL), Depot Repair IDIQ
+<!-- ws-meta-start -->
+> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Builds clean Over-and-Above (O&A) (`DFARS 252.217-7028`) and BER controls alongside `FAR 52.245-1` reparable custody, `AS5553E`/`AS6174A` counterfeit prevention, `MIL-STD-2073-1E` PHS&T, and `DI-SESS-80255B` FRACAS. Keep the Government's QASP as a separate Section E/J companion artifact.
+<!-- ws-meta-end -->
 
-- **Commercial Context:** Fleet Maintenance Agreement, Field Service & Depot Repair SLA, Industrial / Medical Equipment Sustainment
+## PERFORMANCE WORK STATEMENT (PWS)
 
-- **Practitioner Callout for workstatement.com — Mastering "Over-and-Above" Repair Risk:**
+### Depot Maintenance, Repair, Overhaul (MRO) & Sustainment
 
-- In MRO and repair contracts, hardware often arrives at the depot with hidden damage beyond standard overhaul scope. Without a structured **Over-and-Above (O&A)** clause (**DFARS 252.217-7028** or Commercial Tear-Down Quote Authorization), contracts grind to a halt over pricing disputes. Section 3.2 below builds clean tear-down, BER (Beyond Economical Repair), and O&A controls right into the PWS.
+- **Solicitation / Contract Number:** [Contract-XXXX-XXXX]
+- **Date:** [Date]
+- **Prepared By:** [Sponsoring Organization / Buyer Program Office]
 
-## Full-Text Depot MRO & Sustainment Performance Work Statement (PWS)
+### 1.0 Background, Scope & Acquisition Structure
 
-### 1.0 Background and Scope
+#### 1.1 Background & Mission Context *(Non-Binding)*
 
-[Sponsoring Organization] requires comprehensive depot-level Maintenance, Repair, Overhaul (MRO), failure analysis, obsolescence monitoring, and supply support for [Fleet / Equipment Family Name, Part Numbers]. The Contractor shall furnish certified technicians, depot facilities, calibrated test benches, replacement components, and quality systems to induct, inspect, repair, test, certify, and return serviceable assets meeting Operational Availability (Ao) and Turnaround Time (TAT) requirements.
+[Sponsoring Organization] requires depot-level Maintenance, Repair, Overhaul (MRO), failure analysis, obsolescence monitoring, and supply support for **[Fleet / Equipment Family Name, Part Numbers]** to sustain Operational Availability (`Ao`) and Turnaround Time (`TAT`).
 
-### 2.0 Applicable Maintenance & Quality Standards
+#### 1.2 Outcome Scope & Over-and-Above Boundary
 
-- **Maintenance & Technical Manuals:** [OEM Maintenance Manual / Technical Order Series XX-XX-XXX]
+The Contractor shall furnish certified technicians, depot facilities, calibrated test benches, authorized replacement parts, and quality systems to induct, inspect, repair, test, certify, and return serviceable ("A-Condition") assets. Abnormal damage outside standard overhaul scope is strictly controlled via pre-authorized **Over-and-Above (O&A)** (`DFARS 252.217-7028`) and **Beyond Economical Repair (BER)** dispositions.
 
-- **Quality & Aviation/Defense/Industrial Standards:** [AS9110C (Aerospace MRO) / ISO 9001:2015 / ISO 13485], [ANSI/NCSL Z540.3 / ISO/IEC 17025 Calibration], [SAE AS5553 Counterfeit Parts Prevention].
+#### 1.3 Contract Structure
+
+Base Year plus Option Years structured as FFP per-unit standard overhaul CLINs paired with a pre-authorized O&A CLIN.
+
+### 2.0 Applicable Documents & Tailored Compliance Baselines
+
+Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+
+- **2.1 Governing Technical Manuals (Sec. J):** `[OEM Maintenance Manual / Technical Order Series XX-XX-XXX]`.
+- **2.2 Mandatory Tailored Standards:** `AS9110C` (Aerospace MRO QMS), `ISO/IEC 17025` / `ANSI Z540.3` (Calibration), `SAE AS5553E` & `AS6174A` (`DFARS 252.246-7007/-7008` Counterfeit), `NIST SP 800-171` / `DFARS 252.204-7012` (CUI Technical Orders), `MIL-STD-2073-1E` / `ASTM D3951` (PHS&T), `MIL-STD-130N` (IUID), `OSHA 29 CFR 1910` / `49 CFR` (Hazmat), `FAR 52.245-1` (GFP), and `MIL-STD-881F`.
+- **2.3 Non-Binding Reference:** *DoD Product Support Manager (PSM) Guidebook*.
 
 ### 3.0 Performance Requirements
 
-#### 3.1 Asset Induction, Teardown, Standard Overhaul & Return-to-Service (WBS 1.1)
+#### 3.1 Core Mission / Technical Execution & Primary Delivery (WBS 1.1 & 1.2)
 
-- **Required Result:** Receive unserviceable ("Reparable / F-Condition") assets, perform teardown and fault isolation, execute standard repair/overhaul, complete final functional acceptance testing, and ship certified serviceable ("A-Condition") assets within contractual Turnaround Time (TAT).
+- **3.1.1 Induction, Standard Overhaul & Return-to-Service:** Log inbound F-Condition reparables into the **Asset Tracking Portal (DLV-MRO-01, `DI-MGMT-81991`)** within ≤2 business days. Complete standard overhaul and ship certified A-Condition assets within **≤30 calendar days** (Routine) and **≤10 calendar days** (Mission-Critical / AOG), excluding Buyer O&A hold days.
+- **3.1.2 BER & Over-and-Above (O&A) Governance (`DFARS 252.217-7028`):** When teardown reveals estimated repair cost >**65%** of replacement value, halt work and submit a **Teardown & BER Disposition Request (DLV-MRO-02)** within 5 business days. For abnormal damage outside standard scope, submit an FFP O&A quote with photographic evidence—**zero (0) O&A labor or material costs** shall be incurred prior to written Contracting Officer authorization.
 
-- **Performance Standards:**
+#### 3.2 Systems Engineering, Architecture (MOSA), Digital Engineering (ASoT) & Configuration Management (WBS 1.4)
 
-- **Induction Receipt:** Log receipt, inspect packaging damage, and update the Asset Tracking Portal (DLV-MRO-01) within ≤2 business days of physical delivery.
+- **Sustaining Engineering, T.O. Redlines & QMS:** Maintain `AS9110C` certification and strict configuration control over Technical Order revisions; submit recommended T.O. redlines or Class I variance requests (`DI-SESS-80640E`) for Buyer approval prior to altering baseline repair specs.
 
-- **Turnaround Time (**TAT**):** Complete standard repair/overhaul and return assets to serviceable shipping status within ≤30 **calendar days** for routine priority and ≤10 **calendar days** for Mission-Critical / AOG (Aircraft-on-Ground / Line-Down) priority, excluding Buyer-caused hold time awaiting Over-and-Above authorization.
+#### 3.3 Test, Verification, Validation & Producibility / Quality Assurance (WBS 1.1 & 1.4)
 
-- **Zero-Defect Return Quality (Warranty / Escape Rate):** Achieve ≥98% zero-defect acceptance upon return, with <2% of repaired assets experiencing early in-service failure within [90 days / X operating hours] of re-installation. Every returned serviceable unit shall be accompanied by a signed Certificate of Conformance / Return-to-Service Release Tag (**DLV-MRO-05**). Buyer will provide disposition or approval on Approval-coded (`A`) submittals within ten (10) business days of receipt.
+- **Acceptance Testing, Calibration & Closed-Loop FRACAS:** Execute final functional acceptance testing on `ISO/IEC 17025`-calibrated test benches, achieving **≥98% zero-defect return acceptance** and **<2% 90-day early repeat failure rate** (accompanied by signed **Certificate of Conformance / DD 250 / FAA 8130-3, DLV-MRO-05**). Log 100% of inducted faults in a closed-loop **FRACAS (`DI-SESS-80255B`, DLV-MRO-04)**, triggering formal Engineering RCCA whenever an identical failure mode recurs ≥3 times in 90 days.
 
-#### 3.2 Beyond Economical Repair (BER) & Over-and-Above (O&A) Governance (WBS 1.2)
+#### 3.4 System Safety, Environmental, Occupational Health & Human Systems Integration (WBS 1.4)
 
-- **Required Result:** Prevent wasteful repair of severely damaged units and control out-of-scope repair costs transparently (DLV-MRO-02).
+- **Depot Safety & Hazmat Compliance:** Comply with `OSHA 29 CFR 1910`, EPA/RCRA chemical/battery disposal, and `49 CFR` hazmat transport regulations; notify CO/COR within 8 hours of any reportable mishap affecting Government personnel or GFP.
 
-- **Performance Standards:**
+#### 3.5 Program Management, Governance, Meetings, Schedule & Cost Controls (WBS 1.4)
 
-- **BER Threshold:** When teardown inspection reveals estimated total repair cost exceeds **65% of the current replacement unit value**, halt repair and submit a Teardown & BER Disposition Recommendation (DLV-MRO-02) within 5 business days for Buyer Contracting Officer / Procurement Lead disposition (scrap, cannibalize for serviceable parts, or authorize repair).
+- **WIP Tracking, Reviews & Bilateral Clock:** Deliver weekly **WIP & Serialized Asset Status (DLV-MRO-01, `DI-MGMT-81991`)** and conduct monthly TAT/FRACAS reviews (`DI-ADMN-81250C`). **Buyer Review Clock:** Buyer will issue written disposition or approval on O&A/BER quotes (DLV-MRO-02) and Approval-coded (`A`) deliverables within **10 business days** of receipt (hold days beyond clock excluded from TAT).
 
-- **Over-and-Above (O&A) Work:** For abnormal damage induced by mishap, foreign object damage, or unauthorized field modification falling outside standard overhaul scope, submit a firm-fixed-price O&A Estimate with photographic evidence (DLV-MRO-02). **Zero (**0**) O&A labor or material costs** shall be incurred prior to written Contracting Officer / Procurement Lead authorization.
+#### 3.6 Data Management, Repository Access (DAL) & Intellectual Property / Data Rights (GRID) (WBS 1.4)
 
-#### 3.3 Supply Chain, Spares Buffer & Obsolescence / DMSMS Management (WBS 1.3)
+- **FRACAS, Repair Data & DAL:** All serialized repair histories, FRACAS root-cause data, and CoC records are delivered with Unlimited Rights (`DFARS 252.227-7013`), indexed via quarterly **DAL (`DI-MGMT-81453C`)**.
 
-- **Required Result:** Maintain uninterrupted repair part availability, prevent counterfeit parts entry, and proactively identify Diminishing Manufacturing Sources and Material Shortages (DMSMS) (DLV-MRO-03).
+#### 3.7 Security, Cybersecurity, OPSEC, DD 254 & Supply Chain Risk Management (WBS 1.3)
 
-- **Performance Standards:**
+- **Counterfeit Prevention, GIDEP & CUI Protection:** Maintain authorized-distributor CoC traceability for 100% of installed parts per **`SAE AS5553E`** (electronics), **`SAE AS6174A`** (mechanical), `DFARS 252.246-7007/-7008`, and 30-day GIDEP screening. Safeguard CUI Technical Orders per `NIST SP 800-171` / `DFARS 252.204-7012` (72h reporting) and maintain physical depot access security.
 
-- Maintain authorized-distributor traceability certificates of conformance (CoC) for 100% of replacement parts installed.
+#### 3.8 Integrated Product Support (IPS), Sustainment, Training & Transition (WBS 1.3)
 
-- Monitor component end-of-life (EOL) notices and submit quarterly DMSMS & Obsolescence Health Reports (DLV-MRO-03), flagging last-time-buy or alternate-part qualification options ≥6 months prior to stock depletion.
+- **3.8.1 Phase-In (30 Days):** Stand up depot tooling, calibrated test benches, and bonded spares buffer within 30 calendar days.
+- **3.8.2 Spares Buffer, DMSMS, PHS&T & IUID:** Deliver quarterly **DMSMS & Spares Health Reports (DLV-MRO-03, `DI-MGMT-82273`)** flagging EOL components ≥6 months prior to depletion. Preserve/ship assets in reusable SPI containers per `MIL-STD-2073-1E` / `ASTM D3951` and verify `MIL-STD-130N` IUID markings.
+- **3.8.3 Training — [RESERVED — Excluded from Base Contract].**
+- **3.8.4 Phase-Out (60 Days):** Complete WIP repair closeout, reconcile 100% of Government-owned reparables/spares, and transfer complete FRACAS/serialized histories 30 days prior to contract end.
 
-#### 3.4 Failure Reporting, Analysis & Corrective Action System (FRACAS) (WBS 1.4)
+#### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations (Non-CWBS)
 
-- **Required Result:** Track failure modes across inducted units to drive reliability improvements and increase fleet Mean Time Between Failures (MTBF) (DLV-MRO-04).
+- **GFP Reparables & Test Benches (`FAR 52.245-1`):** Maintain strict `FAR 52.245-1` custody, IUID registry updates, and loss/damage reporting for all inducted F-Condition reparables and Section J GFE test benches. The Buyer will furnish current Technical Orders (`GFI`), timely O&A/BER funding dispositions, and the 10-business-day review clock in §3.5.
 
-- **Performance Standards:**
+#### 3.10 Place & Hours of Performance, Travel, Non-Personal Services, OCI & Key Personnel
 
-- Record fault codes, replaced components, and root causes in a closed-loop FRACAS database for 100% of inducted units.
+- **Depot Site & Authority:** Execute at Contractor's `AS9110C`-certified depot with unrestricted Buyer/DCMA QAR access. Enforce Contractor ID, Non-Personal Services, CO-only scope/O&A authorization, and ≥10-day notice for Depot Program Manager changes.
 
-- Trigger formal Engineering Root Cause & Corrective Action (RCCA) investigation whenever an identical failure mode occurs ≥3 times within a rolling 90-day window (DLV-MRO-04).
+### 4.0 Performance Requirements Summary (PRS / SLA Matrix)
 
-### 4.0 Sustainment WBS, Deliverables & PRS Matrix
+*(Government surveillance procedures reside in the companion standalone QASP in Section E / Section J).*
 
-#### 4.1 Aligned Sustainment WBS
-
-1.0 [Fleet/Asset] Depot MRO & Sustainment Program
-
-1.1 Standard Depot Induction, Repair, Overhaul & Acceptance Testing (FFP Per-Unit CLIN)
-
-1.2 Over-and-Above (O&A) Non-Standard Repairs & BER Dispositions (Pre-Authorized CLIN)
-
-1.3 Repair Parts Supply Chain, Bonded Inventory & DMSMS Management
-
-1.4 FRACAS Reliability Engineering, Quality Assurance & Program Management
-
-#### 4.2 Sustainment Deliverables (CDRL / SDRL Matrix)
-
-| ID | Deliverable Title | Frequency |
-| --- | --- | --- |
-| DLV-MRO-01 | Depot Induction, Work-in-Process (WIP) & Serialized Asset Status Report | Weekly / Live Portal |
-| DLV-MRO-02 | Teardown Inspection, Over-and-Above (O&A) Quote & BER Disposition Request | Event-Driven (≤5 Bus. Days) |
-| DLV-MRO-03 | Spares Inventory & DMSMS / Obsolescence Health Report | Quarterly |
-| DLV-MRO-04 | FRACAS Reliability Trend & Root-Cause Failure Analysis Report | Quarterly + AR |
-| DLV-MRO-05 | Certificate of Conformance / Return-to-Service Release Tag (e.g., DD 250 / FAA 8130-3) | Per Shipped Unit |
-
-#### 4.3 Sustainment Performance Requirements Summary (PRS / SLA Matrix)
-
-| Objective | Metric | Acceptable Quality Level (AQL) | Surveillance | Remedy / Incentive |
+| Objective | Metric | Acceptable Quality Level (AQL) | Surveillance Method | Remedy / Incentive |
 | --- | --- | --- | --- | --- |
-| Routine & Urgent TAT | Calendar days from induction to serviceable shipment (less Buyer hold days) | ≥95% on-time (≤30d Routine; ≤10d Critical/AOG) | Weekly Audit of DLV-MRO-01 & Shipping Logs | 2%per-unit invoice credit per week late (capped at 10%); Incentive fee for ≥99% on-time |
-| Repair Quality / Reliability | Zero-defect receipt & 90-day warranty survival rate | ≥98% defect-free return; <2% 90-day repeat failure | Quality Audits & Field Return Tracking | Free-of-charge expedited warranty re-work + two-way freight at Contractor expense |
-| O&A & BER Compliance | Timely teardown quotes & zero unauthorized O&A billing | 100%quotes within ≤5 bus. days; Zero (0) unapproved O&A charges | 100%Contracting Officer / TPM Invoice Review | Disallowance of any unapproved O&A charges |
+| **PO-1 (3.1.1):** Routine & Urgent TAT | Calendar days induction-to-ship (less Buyer hold days) | ≥95% on-time (≤30d Routine; ≤10d Critical/AOG) | Weekly Audit of DLV-MRO-01 & Shipping | 2% per-unit credit/week late (cap 10%); incentive ≥99% |
+| **PO-2 (3.3):** Repair Quality & Reliability | Zero-defect receipt & 90-day survival rate | ≥98% defect-free return; <2% 90-day repeat failure | Quality Audits & FRACAS Tracking | Free expedited warranty rework + two-way freight |
+| **PO-3 (3.1.2):** O&A & BER Compliance | Timely teardown quotes & 0 unauthorized O&A | 100% quotes ≤5 bus. days; 0 unapproved O&A charges | 100% CO/COR Invoice Review | Disallowance of unapproved O&A charges |
+| **PO-4 (3.7, 3.9):** Counterfeit & GFP Custody | Authorized parts & 100% GFP reconciliation | 0 counterfeit parts; 100% GFP accountability | Audit of CoCs & Property Ledger | Quarantine/replacement & GFP liability per `52.245-1` |
+
+### 5.0 Acronyms, Abbreviations & Definitions
+
+`Ao` (Operational Availability) · `AOG` (Aircraft-on-Ground) · `BER` (Beyond Economical Repair) · `CoC` (Certificate of Conformance) · `DMSMS` (Diminishing Mfg Sources & Material Shortages) · `FRACAS` (Failure Reporting, Analysis & Corrective Action System) · `GFP/GFE/GFI` (Gov.-Furnished Property/Equipment/Info) · `IUID` (Item Unique Identification) · `MRO` (Maintenance, Repair & Overhaul) · `O&A` (Over-and-Above) · `PBL` (Performance-Based Logistics) · `PHS&T` (Packaging, Handling, Storage & Transportation) · `RCCA` (Root Cause & Corrective Action) · `TAT` (Turnaround Time) · `T.O.` (Technical Order).
+
+### Appendix A: Aligned Product-Oriented Work Breakdown Structure (`MIL-STD-881F`)
+
+| WBS Code | Level | WBS Element Title | PWS Ref | Linked Deliverables |
+| --- | --- | --- | --- | --- |
+| 1.1 | 2 | Standard Depot Induction, Overhaul & Acceptance Testing | 3.1.1, 3.3 | DLV-MRO-01, DLV-MRO-05 |
+| 1.2 | 2 | Over-and-Above (O&A) Non-Standard Repairs & BER Dispositions | 3.1.2 | DLV-MRO-02 |
+| 1.3 | 2 | Repair Parts Supply Chain, Counterfeit, PHS&T & DMSMS | 3.7, 3.8 | DLV-MRO-03 |
+| 1.4 | 2 | Sustaining Eng, FRACAS, Safety, Data & Program Management | 3.2–3.6, 3.10 | DLV-MRO-04 |
+
+### Appendix B: Master Data Requirements List (CDRL / SDRL Matrix)
+
+| ID | Deliverable Title | Verified Active DID | WBS | Frequency | Appr. |
+| --- | --- | --- | --- | --- | --- |
+| DLV-MRO-01 | Depot Induction, WIP & Serialized Asset Status Report | DI-MGMT-81991 | 1.1 | Weekly / Live Portal | I |
+| DLV-MRO-02 | Teardown Inspection, O&A Quote & BER Disposition Request | DI-MISC-80508B | 1.2 | Event (≤5 Bus. Days) | A (10d) |
+| DLV-MRO-03 | Spares Inventory & DMSMS / Obsolescence Health Report | DI-MGMT-82273 | 1.3 | Quarterly | I |
+| DLV-MRO-04 | FRACAS Reliability Trend & RCCA Failure Analysis Report | DI-SESS-80255B | 1.4 | Quarterly + AR | A (10d) |
+| DLV-MRO-05 | Certificate of Conformance / Return-to-Service Tag (DD 250 / 8130-3) | DI-NDTI-80809B | 1.1 | Per Shipped Unit | I (DCMA) |
