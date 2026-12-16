@@ -595,10 +595,10 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       bRosettaTag.textContent = r.tag;
 
       const enabledOpt = bMods.filter((m) => m.checked).map((m) => optionalModules[m.value]);
-      // Clean monotonic WBS codes (1.1..1.N for core, 1.N+1.. for optional) and matching 2.1..2.K section numbers
+      // Clean monotonic WBS codes (1.1..1.N for core, 1.N+1.. for optional) mapped to Canonical 3.1.x & 3.8.x
       const allMods = [
-        ...arch.modules.map((m, idx) => ({ ...m, code: `1.${idx + 1}`, sec: `2.${idx + 1}` })),
-        ...enabledOpt.map((m, idx) => ({ ...m, code: `1.${arch.modules.length + idx + 1}`, sec: `2.${arch.modules.length + idx + 1}` })),
+        ...arch.modules.map((m, idx) => ({ ...m, code: `1.${idx + 1}`, sec: `3.1.${idx + 1}` })),
+        ...enabledOpt.map((m, idx) => ({ ...m, code: `1.${arch.modules.length + idx + 1}`, sec: `3.8.${idx + 1}` })),
       ];
 
       bStatWbs.textContent = `${allMods.length} WBS Nodes`;
@@ -627,16 +627,23 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         ...(fmt !== 'SOO'
           ? [
               `## 2.0 Applicable Documents & Tailored Compliance Baselines`,
-              `Standards apply strictly to the extent invoked in Section 3.0 (${r.ip}; MIL-STD-881F; MIL-STD-31000C; NIST SP 800-171; FAR 52.215-8 order of precedence).`,
+              bSec.value === 'gov'
+                ? `Standards apply strictly to the extent invoked in Section 3.0 (${r.ip}; MIL-STD-881F; MIL-STD-31000C; NIST SP 800-171; FAR 52.215-8 order of precedence).`
+                : `Standards apply strictly to the extent invoked in Section 3.0 (${r.ip}; ISO 9001; ISO/IEC 27001 / SOC 2 Type II; Master Services Agreement order of precedence).`,
               ``,
               `## 3.0 ${fmt === 'PWS' ? 'Performance Requirements' : 'Task Requirements'}`,
+              ``,
+              `### 3.1 Core Mission / Technical Execution & Primary Delivery`,
               ``,
             ]
           : [`## 2.0 Scope & Acquisition Structure`, `Modular acquisition structure targeting ${sys} over ${pop}.`, ``, `## 3.0 Program Objectives`, ``]),
       ];
 
-      allMods.forEach((m) => {
-        lines.push(`### ${m.sec} ${m.title} (WBS ${m.code})`);
+      const coreMods = allMods.filter((m) => m.sec.startsWith('3.1.'));
+      const optMods = allMods.filter((m) => m.sec.startsWith('3.8.'));
+
+      coreMods.forEach((m) => {
+        lines.push(`${fmt === 'SOO' ? '###' : '####'} ${m.sec} ${m.title} (WBS ${m.code})`);
         if (fmt === 'SOO') {
           lines.push(`**Objective:** Achieve ${m.title.toLowerCase()} for ${sys}. Offerors shall propose their tailored execution methodology, WBS decomposition, and verification milestones.`);
         } else if (fmt === 'PWS') {
@@ -649,11 +656,47 @@ import DocsLayout from '../layouts/DocsLayout.astro';
       });
 
       if (fmt !== 'SOO') {
-        lines.push(`### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations`);
-        lines.push(`Buyer will furnish baseline specifications (GFI), any Section J GFP per FAR 52.245-1, and consolidated written review comments on Approval-coded (A) deliverables within **10 business days** of receipt.`);
+        const isGov = bSec.value === 'gov';
+        lines.push(`### 3.2 Systems Engineering, Architecture & Configuration Management`);
+        lines.push(isGov ? `Maintain baseline configuration control, open Form-Fit-Function interfaces (MIL-STD-31000C), and formal Change Control Board (CCB) governance.` : `Maintain baseline configuration control, open API/interface specs, and formal Change Control governance.`);
         lines.push(``);
-        lines.push(`### 3.10 Place & Hours of Performance, Travel, Non-Personal Services, OCI & Key Personnel`);
-        lines.push(`Contractor personnel shall identify themselves as contractors (DFARS 211.106), pre-approve billable travel ≥5 business days prior (FAR 31.205-46 / JTR), and recognize that only the warranted ${r.co} may modify scope, price, or schedule.`);
+        lines.push(`### 3.3 Test, Verification, Validation & Quality Assurance`);
+        lines.push(`Execute objective verification and quality control under an active Quality Management System (ISO 9001 / AS9100D) with ≥10 business days advance Buyer witness notice.`);
+        lines.push(``);
+        lines.push(`### 3.4 System Safety, Environmental, Occupational Health & HSI`);
+        lines.push(`Comply with applicable operational safety, accessibility (WCAG 2.1 AA), and environmental/regulatory standards.`);
+        lines.push(``);
+        lines.push(`### 3.5 Program Management, Governance, Meetings & Schedule Controls`);
+        lines.push(`Maintain a ${isGov ? 'MIL-STD-881F' : 'PMI'}-aligned WBS, native critical-path schedule, and monthly status reviews. Buyer will provide consolidated written approval or defect comments on all Approval-coded (A) deliverables within **10 business days** of receipt.`);
+        lines.push(``);
+        lines.push(`### 3.6 Data Management & Intellectual Property / Data Rights`);
+        lines.push(`Deliver all foreground technical data and deliverables in native editable formats governed by ${r.ip} (Foreground IP owned by Buyer; Background IP segregated upfront).`);
+        lines.push(``);
+        lines.push(`### 3.7 Security, Cybersecurity, OPSEC & Supply Chain Risk Management`);
+        lines.push(isGov ? `Safeguard CUI per NIST SP 800-171 and DFARS 252.204-7012 (72-hour incident reporting) and enforce authorized supply-chain controls.` : `Safeguard Buyer Confidential data per ISO/IEC 27001 / SOC 2 Type II with 24-hour security incident notification.`);
+        lines.push(``);
+        lines.push(`### 3.8 Integrated Product Support, Sustainment, Training & Transition`);
+        if (optMods.length > 0) {
+          optMods.forEach((m) => {
+            lines.push(`#### ${m.sec} ${m.title} (WBS ${m.code})`);
+            if (fmt === 'PWS') {
+              lines.push(`**Required Result:** Deliver verified ${m.title.toLowerCase()} in accordance with ${m.dlv[0]}.`);
+              lines.push(`**Performance Standard:** ≥98% on-time delivery (${m.dlv[2]}); zero (0) unresolved Critical defects.`);
+            } else {
+              lines.push(`The Contractor shall execute ${m.title.toLowerCase()} and deliver **${m.dlv[1]} (${m.dlv[0]})** by ${m.dlv[2]}.`);
+            }
+            lines.push(``);
+          });
+        } else {
+          lines.push(`**[RESERVED — Excluded from Base Contract]**`);
+          lines.push(`*Optional training, spares, and support modules are excluded unless added via bilateral modification.*`);
+          lines.push(``);
+        }
+        lines.push(`### 3.9 ${isGov ? 'Government-Furnished Property, Information & Buyer Obligations' : 'Customer-Furnished Property, Information & Buyer Obligations'}`);
+        lines.push(isGov ? `Buyer will furnish baseline specifications (GFI), any Section J GFP per FAR 52.245-1, and honor the 10-business-day review clock in Section 3.5.` : `Buyer will furnish baseline specifications (CFI), any scheduled Customer-Furnished Property, and honor the 10-business-day review clock in Section 3.5.`);
+        lines.push(``);
+        lines.push(`### 3.10 Place & Hours of Performance, Travel, Non-Personal Services & Key Personnel`);
+        lines.push(isGov ? `Contractor personnel shall identify themselves as contractors (DFARS 211.106), pre-approve billable travel ≥5 business days prior (FAR 31.205-46 / JTR), and recognize that only the warranted ${r.co} may modify scope, price, or schedule.` : `Contractor personnel shall obtain written Buyer approval ≥5 business days prior to billable travel per Buyer Travel Policy, and recognize that only the authorized ${r.co} may modify scope, price, or schedule.`);
         lines.push(``);
 
         if (fmt === 'PWS') {
@@ -661,7 +704,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
           lines.push(`| Ref | Required Outcome | Acceptable Quality Level (AQL) | Surveillance Method |`);
           lines.push(`| --- | --- | --- | --- |`);
           allMods.forEach((m, idx) =>
-            lines.push(`| PO-${idx + 1} | ${m.title} | ≥98% on-time (${m.dlv[2]}); 0 Critical defects | ${r.rep} Gate Audit / Telemetry |`)
+            lines.push(`| PO-${idx + 1} | ${m.title} | ≥98% on-time (${m.dlv[2]}); 0 Critical defects | Per Standalone QASP (${r.rep}) |`)
           );
         } else {
           lines.push(`## 4.0 Performance Requirements Summary (PRS / SLA Matrix)`);
@@ -669,9 +712,9 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         }
         lines.push(``);
         lines.push(`## 5.0 Acronyms, Abbreviations & Definitions`);
-        lines.push(`\`CDRL\` (Contract Data Requirements List) · \`CLIN\` (Contract Line Item Number) · \`CWBS\` (Contract Work Breakdown Structure) · \`GFP/GFI\` (Gov.-Furnished Property/Info) · \`PRS\` (Performance Requirements Summary) · \`QASP\` (Quality Assurance Surveillance Plan — separate Section E/J companion).`);
+        lines.push(isGov ? `\`CDRL\` (Contract Data Requirements List) · \`CLIN\` (Contract Line Item Number) · \`CWBS\` (Contract Work Breakdown Structure) · \`GFP/GFI\` (Gov.-Furnished Property/Info) · \`PRS\` (Performance Requirements Summary) · \`QASP\` (Quality Assurance Surveillance Plan — separate Section E/J companion).` : `\`CFI/CFP\` (Customer-Furnished Info/Property) · \`MSA\` (Master Services Agreement) · \`SDRL\` (Supplier Data Requirements List) · \`SLA\` (Service Level Agreement) · \`WBS\` (Work Breakdown Structure).`);
         lines.push(``);
-        lines.push(`## Appendix A: Synchronized Work Breakdown Structure (MIL-STD-881F)`);
+        lines.push(`## Appendix A: Synchronized Work Breakdown Structure (${isGov ? 'MIL-STD-881F' : 'PMI WBS'})`);
         lines.push(`| WBS Code | Section | Work Package Title | Linked Deliverable |`);
         lines.push(`| --- | --- | --- | --- |`);
         allMods.forEach((m) => lines.push(`| ${m.code} | ${m.sec} | ${m.title} | ${m.dlv[0]} |`));
@@ -683,7 +726,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         allMods.forEach((m) => lines.push(`| ${m.dlv[0]} | ${m.dlv[1]} | ${m.code} | ${m.dlv[2]} | ${m.dlv[3]} |`));
       } else {
         lines.push(`## 4.0 Key Constraints & Offeror Proposal Instructions`);
-        lines.push(`In response to this SOO, Offerors shall propose their tailored Statement of Work (SOW) or Performance Work Statement (PWS) structured to the **WorkStatement.com Canonical 1.0–5.0 / 3.1–3.10 Skeleton**, including a MIL-STD-881F CWBS, IMS, and ${r.dlvList}.`);
+        lines.push(`In response to this SOO, Offerors shall propose their tailored Statement of Work (SOW) or Performance Work Statement (PWS) structured to the **Canonical 1.0–5.0 / 3.1–3.10 Skeleton**, including a Contract WBS, Integrated Master Schedule, and ${r.dlvList}.`);
       }
 
       lastMarkdown = lines.join('\n');
@@ -723,7 +766,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         'WBS Code,Section,Work Package Title,Deliverable ID,Deliverable Title,Cadence,Approval',
         ...allMods.map((m) =>
           [m.code, m.sec, m.title, m.dlv[0], m.dlv[1], m.dlv[2], m.dlv[3]]
-            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .map(safeCsvCell)
             .join(',')
         ),
       ].join('\n');
@@ -755,7 +798,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 
     document.getElementById('b-copy-memo')!.addEventListener('click', async (e) => {
       const r = rosettaMap[bSec.value];
-      const memo = `ACQUISITION RATIONALE MEMO — ${bSys.value}\n• Organization: ${bOrg.value}\n• Recommended Format: ${bFmt.value} (${bSec.value === 'gov' ? 'Government FAR/DoD' : 'Commercial B2B'})\n• Golden Thread Integrity: 100% 1:1 alignment across Section 2 Scope, WBS (${bStatWbs.textContent}), and ${r.dlvList} (${bStatDlv.textContent}) with 0 orphan/ghost deliverables.\n• Governance: Bilateral 10-business-day Buyer review clock + upfront ${r.ip} boundary.\n• Generated via WorkStatement.com Scope Engineering Studio`;
+      const memo = `ACQUISITION RATIONALE MEMO — ${bSys.value}\n• Organization: ${bOrg.value}\n• Recommended Format: ${bFmt.value} (${bSec.value === 'gov' ? 'Government FAR/DoD' : 'Commercial B2B'})\n• Golden Thread Integrity: 100% 1:1 alignment across Section 3 Canonical Scope, Appendix A WBS (${bStatWbs.textContent}), and Appendix B ${r.dlvList} (${bStatDlv.textContent}) with 0 orphan/ghost deliverables.\n• Governance: Bilateral 10-business-day Buyer review clock + upfront ${r.ip} boundary.\n• Generated via WorkStatement.com Scope Engineering Studio`;
       await navigator.clipboard.writeText(memo);
       const btn = e.currentTarget as HTMLButtonElement;
       const orig = btn.textContent;

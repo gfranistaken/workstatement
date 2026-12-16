@@ -127,6 +127,7 @@ The following baselines apply strictly to the extent invoked in Section 3.0. Ord
 | 1.2 | 2 | System-Level Integration (Model, RTA Monitor/Fallback & Enclave Integration) | 3.2, 3.4 |
 | 1.3 | 2 | Systems Engineering (ODD/CONEMP, STPA Safety, HSI/HMT & Cyber SE) | 3.2, 3.4, 3.7 |
 | 1.4 | 2 | Program Management (Governance, Risk & Agile/MLOps Controls) | 3.5, 3.10 |
+| 1.5 | 2 | Change Management *(Optional — CONEMP & Operator Workflow Transition)* | 3.4 |
 | 1.6 | 2 | Data Management (`App K.6.2` — TVT Stewardship, Data Cards, Poisoning & Lineage) | 3.1, 3.6 |
 | 1.7 | 2 | System Test & Evaluation (AI/HMT/STAT DT&E, M&S/HIL VV&A, Cyber DT&E / `ATLAS`) | 3.3, 3.7 |
 | 1.8 | 2 | Training & Operational Transition (HMT Calibration & Clean-Room Rebuilds) | 3.8 |

@@ -64,7 +64,7 @@ Standards apply strictly as invoked in Section 3.0. Order of precedence follows 
 
 **[RESERVED — Not Applicable to This Contract]**
 
-*This section number is intentionally reserved to preserve standard document numbering. To preserve SETA independence, the Contractor shall not execute prime qualification testing or formally accept third-party hardware/software deliverables (test observation advisory is covered under Section 3.1.2).*
+*This section number is intentionally reserved to preserve standard document numbering. To preserve SETA independence, prime qualification testing and formal acceptance of third-party hardware/software deliverables are excluded from this contract (test observation advisory is covered under Section 3.1.2).*
 
 #### 3.4 System Safety, Environmental, Occupational Health & Human Systems Integration
 

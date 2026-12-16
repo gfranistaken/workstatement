@@ -790,8 +790,8 @@ export const TEMPLATE_NUANCED_CDRLS: Record<string, NuancedCdrlTrigger[]> = {
     { when: 'Executing full MBSE / SysML Digital Thread where the model replaces static Word specs', did: 'DI-SESS-82364' },
     { when: 'Physics-based thermal, structural, or EMI M&S is credited for formal verification in lieu of physical test', did: 'DI-MSSM-81752' },
     { when: 'Multi-day joint interface working groups or technical conferences exceed standard Meeting Minutes', did: 'DI-ADMN-81308A' },
-    { when: 'Exercising Section 3.6.4 Initial Spares & Provisioning Option for LRIP fielding', did: 'DI-PSSS-82301' },
-    { when: 'Exercising Section 3.6.1 Operator & Maintenance Training Option', did: 'DI-SESS-81521B' },
+    { when: 'Exercising Section 3.8.4 Initial Spares & Provisioning Option for LRIP fielding', did: 'DI-PSSS-82301' },
+    { when: 'Exercising Section 3.8.3 Operator & Maintenance Training Option', did: 'DI-SESS-81521B' },
   ],
   'system-integration-lrip': [
     { when: 'Contract exceeds CSDR / FlexFile reporting thresholds or requires full EVMS tracking', did: 'DI-MGMT-81861D' },

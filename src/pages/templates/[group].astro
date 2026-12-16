@@ -40,12 +40,15 @@ const didLookup = DID_REGISTRY.map((d) => ({
 }));
 
 const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
-const nuancedCdrls = (TEMPLATE_NUANCED_CDRLS[group] || DEFAULT_NUANCED_CDRLS)
-  .map((item) => ({
-    when: item.when,
-    entry: didByCode.get(item.did),
-  }))
-  .filter((x): x is { when: string; entry: NonNullable<typeof x.entry> } => Boolean(x.entry));
+const hasNonSoo = items.some((it) => it.data.format !== 'SOO');
+const nuancedCdrls = hasNonSoo
+  ? (TEMPLATE_NUANCED_CDRLS[group] || DEFAULT_NUANCED_CDRLS)
+      .map((item) => ({
+        when: item.when,
+        entry: didByCode.get(item.did),
+      }))
+      .filter((x): x is { when: string; entry: NonNullable<typeof x.entry> } => Boolean(x.entry))
+  : [];
 ---
 
 <DocsLayout
@@ -255,11 +258,12 @@ const nuancedCdrls = (TEMPLATE_NUANCED_CDRLS[group] || DEFAULT_NUANCED_CDRLS)
         }
         textNodes.forEach((tn) => {
           const span = document.createElement('span');
-          span.innerHTML = (tn.nodeValue || '').replace(didCodeRe, (code) => {
+          const safeText = (tn.nodeValue || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          span.innerHTML = safeText.replace(didCodeRe, (code) => {
             const meta = didMap.get(code);
             const slug = code.toLowerCase();
             const titleAttr = meta
-              ? `${code} — ${meta.title} | Block 16: ${meta.tip}`.replace(/"/g, '&quot;')
+              ? `${code} — ${meta.title} | Block 16: ${meta.tip}`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
               : `View ${code} on DIDFinder.com`;
             return `<a href="https://didfinder.com/did/${slug}" target="_blank" rel="noopener noreferrer" title="${titleAttr}" class="font-mono font-semibold text-emerald-700 underline decoration-emerald-500/40 hover:decoration-emerald-600 dark:text-emerald-400">${code} ↗</a>`;
           });

@@ -57,7 +57,7 @@ Standards apply strictly as invoked in Section 3.0. Order of precedence follows 
 
 #### 3.2 Systems Engineering, Architecture (MOSA), Digital Engineering (ASoT) & Configuration Management (WBS 1.2)
 
-- **BIM Coordination, `DrChecks` & Submittal Control:** Resolve 100% of MEP/structural BIM clashes prior to 65%/95% gates and close 100% of `DrChecks/ProjNet` comments. Maintain a **Master Equipment Submittal Register (DLV-DB-03)** prohibiting installation of unapproved materials/substitutions.
+- **BIM Coordination, `DrChecks` & Submittal Control:** Resolve 100% of MEP/structural BIM clashes prior to 65%/95% gates and close 100% of `DrChecks/ProjNet` comments. Maintain a **Master Equipment Submittal Register (DLV-DB-03A)** prohibiting installation of unapproved materials/substitutions.
 
 #### 3.3 Test, Verification, Validation & Producibility / Quality Assurance (WBS 1.4)
 
@@ -70,7 +70,7 @@ Standards apply strictly as invoked in Section 3.0. Order of precedence follows 
 
 #### 3.5 Program Management, Governance, Meetings, Schedule & Cost Controls (WBS 1.2)
 
-- **CPM Schedule, OAC Meetings & Bilateral Review Clock:** Deliver a monthly **Critical Path Construction Schedule (`DI-MGMT-81861D`, DLV-DB-03)** and host weekly Owner-Architect-Contractor (OAC) progress meetings (`DI-ADMN-81250C`). **Buyer Review Clock:** Buyer will return consolidated design/equipment submittal approvals within **10 business days** of receipt.
+- **CPM Schedule, OAC Meetings & Bilateral Review Clock:** Deliver a monthly **Critical Path Construction Schedule (`DI-MGMT-81861D`, DLV-DB-03B)** and host weekly Owner-Architect-Contractor (OAC) progress meetings (`DI-ADMN-81250C`). **Buyer Review Clock:** Buyer will return consolidated design/equipment submittal approvals within **10 business days** of receipt.
 
 #### 3.6 Data Management, Repository Access (DAL) & Intellectual Property / Data Rights (GRID) (WBS 1.4)
 
@@ -84,8 +84,8 @@ Standards apply strictly as invoked in Section 3.0. Order of precedence follows 
 #### 3.8 Integrated Product Support (IPS), Sustainment, Training & Transition (WBS 1.4)
 
 - **3.8.1 Site Mobilization:** Obtain SSHASP approval and utility-outage calendar prior to mobilizing trades.
-- **3.8.2 O&M Manuals, Spares & Warranties (DLV-DB-06):** Deliver comprehensive **O&M Manuals**, preventive maintenance schedules, spare filters/consumables, lien waivers, and executed 1-year workmanship + OEM equipment warranties prior to retention release.
-- **3.8.3 Facility Staff Training:** Conduct at least **[16] hours** of hands-on, video-recorded O&M training for Buyer facility engineers on BAS, HVAC, UPS/generator, and cleanroom controls (DLV-DB-06).
+- **3.8.2 O&M Manuals, Spares & Warranties (DLV-DB-06A):** Deliver comprehensive **O&M Manuals**, preventive maintenance schedules, spare filters/consumables, lien waivers, and executed 1-year workmanship + OEM equipment warranties prior to final closeout.
+- **3.8.3 Facility Staff Training (DLV-DB-06B):** Conduct at least **[16] hours** of hands-on, video-recorded O&M training for Buyer facility engineers on BAS, HVAC, UPS/generator, and cleanroom controls.
 - **3.8.4 10-Month Seasonal Commissioning Walkthrough:** Execute a 10-month post-occupancy seasonal Cx warranty walkthrough resolving any opposite-season HVAC/BAS tuning defects prior to 1-year warranty expiration.
 
 #### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations (Non-CWBS)
@@ -122,8 +122,10 @@ Standards apply strictly as invoked in Section 3.0. Order of precedence follows 
 | --- | --- | --- | --- | --- | --- | --- |
 | DLV-DB-01 | Staged Design Packages (BOD, Stamped IFC, Clash-Free BIM & Cost) | DI-SESS-82168 | 1.1 | 3.1.1 | 35%, 65%, 95%, 100% IFC | A (10d) |
 | DLV-DB-02 | Site-Specific Health & Safety Plan (`SSHASP`) & Dust/Outage Plan | DI-SAFT-80101D | 1.2 | 3.4 | Pre-Mobilization | A (10d) |
-| DLV-DB-03 | Critical Path Construction Schedule (CPM) & Master Submittal Log | DI-MGMT-81861D | 1.2 | 3.2, 3.5 | Monthly / Pre-Procurement | A (10d) / I |
+| DLV-DB-03A | Master Material & Equipment Submittal Register | DI-MGMT-81991 | 1.2 | 3.2 | Pre-Procurement / Monthly | A (10d) |
+| DLV-DB-03B | Critical Path Construction Schedule (CPM) | DI-MGMT-81861D | 1.2 | 3.5 | Monthly | I |
 | DLV-DB-04 | Commissioning (Cx) Plan, TAB Report & 72-Hr Functional Test Pack | DI-NDTI-80809B | 1.4 | 3.3 | Pre-Substantial Completion | A (10d) |
 | DLV-DB-05 | Field-Verified Record As-Built Drawings, Native BIM & `COBie` | DI-SESS-81000F | 1.4 | 3.6 | Final Acceptance | A (10d) |
-| DLV-DB-06 | O&M Manuals, Recorded Staff Training (16h), Spares & Warranties | DI-TMSS-80527D | 1.4 | 3.8 | Prior to Retention Release | A (10d) |
+| DLV-DB-06A | O&M Manuals, Preventive Maint. Schedules, Spares & Warranties | DI-TMSS-80527D | 1.4 | 3.8.2 | Prior to Final Closeout | A (10d) |
+| DLV-DB-06B | Facility Staff O&M Training Package & Recorded Sessions (16h) | DI-ILSS-80872 | 1.4 | 3.8.3 | Prior to Occupancy | A (10d) |
 | DLV-DB-07 | FRCS Cybersecurity (`UFC 4-010-06`) RMF / OSCAL Authorization Pack | DI-MGMT-82001A | 1.3 | 3.7 | Pre-Occupancy ATO | A (10d) |

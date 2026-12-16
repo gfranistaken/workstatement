@@ -107,7 +107,7 @@ Upon written Buyer Phase 1 exit approval (or Phase 2 Option exercise, if structu
 
 Upon written Buyer Phase 2 exit approval (or Phase 3 Option exercise, if structured as Option CLINs), the Contractor shall finalize build-to documentation, qualify production-representative units, and deliver a validated Product-Level TDP:
 
-- **CDR, TRR & Qualification:** Conduct Critical Design Review (CDR) to lock the build-to baseline, fabricate [Qty: 12–15] production-representative qualification units, pass Test Readiness Review (TRR) with approved Safety Assessment Report (DLV-15, `DI-SAFT-80102D`) and Test Procedures (DLV-12, `DI-NDTI-80603A`), and complete full environmental, EMI/EMC, cyber (if digital/firmware-enabled), safety, and functional qualification testing (DLV-13, `DI-NDTI-80809B`).
+- **CDR, TRR & Qualification:** Conduct Critical Design Review (CDR) to lock the build-to baseline, fabricate [Qty: 12–15] production-representative qualification units, pass Test Readiness Review (TRR) with approved Safety Assessment Report (DLV-15, `DI-SAFT-80102D`) and Test Procedures (DLV-12, `DI-NDTI-80603A`), and complete full `MIL-STD-810H` environmental, `MIL-STD-461G` EMI/EMC, cyber (if digital/firmware-enabled), safety, and functional qualification testing (DLV-13, `DI-NDTI-80809B`).
 - **FCA / PCA, PRR & Final TDP:** Conduct Functional and Physical Configuration Audits (DLV-19, `DI-SESS-81022E`) and a Production Readiness Review (PRR) backed by Final MRA confirming MRL 8 maturity (DLV-17, `DI-SESS-81974`). Deliver the final `MIL-STD-31000C` Level-3 Product TDP (DLV-01, `DI-SESS-81000F`), Final ICD (DLV-03, `DI-SESS-81248B`), Indentured BOM/DMSMS (DLV-18, `DI-MGMT-82273`), and Product Support Analysis (DLV-16, `DI-MISC-80508B`).
 
 #### 3.2 Systems Engineering, Architecture (MOSA), Digital Engineering (ASoT) & Configuration Management (WBS 1.1.2)
@@ -151,8 +151,8 @@ Upon written Buyer Phase 2 exit approval (or Phase 3 Option exercise, if structu
 
 - **3.8.1 Phase-In / Mobilization:** Establish the ASoT repository, ITT roster, and CWBS baseline within 15 business days of award.
 - **3.8.2 Sustainment, PHS&T & Supportability:** Deliver the **Product Support & Maintainability Analysis Report (DLV-16, `DI-MISC-80508B`)** and comply with `ASTM D3951` / `MIL-STD-2073-1E` PHS&T and `MIL-STD-130N` IUID marking on prototype and qualification units.
-- **3.8.3 Operator & Maintenance Training — [RESERVED — Excluded from Base Contract]:** *This module is excluded from contract scope and pricing unless and until added via priced Option CLIN exercise or bilateral contract modification by the Contracting Officer (if activated, add DLV-25 `DI-ILSS-80872` and DLV-26 `DI-TMSS-80527D`).*
-- **3.8.4 Peculiar Support Equipment, Site Activation & Initial Spares — [RESERVED — Excluded from Base Contract]:** *These modules (WBS 1.1.6.2, 1.1.6.3, 1.2.5) are excluded from base development scope and pricing unless added via bilateral CO modification.*
+- **3.8.3 Operator & Maintenance Training — [RESERVED — Excluded from Base Contract]:** *This module is excluded from contract scope and pricing unless and until added via priced Option CLIN exercise or bilateral contract modification by the Contracting Officer.*
+- **3.8.4 Peculiar Support Equipment, Site Activation & Initial Spares — [RESERVED — Excluded from Base Contract]:** *This module is excluded from base development scope and pricing unless and until added via priced Option CLIN exercise or bilateral contract modification by the Contracting Officer.*
 
 #### 3.9 Government-Furnished Property, Information, Equipment & Buyer Obligations (Non-CWBS)
 
@@ -250,5 +250,3 @@ Upon written Buyer Phase 2 exit approval (or Phase 3 Option exercise, if structu
 | DLV-22 | Accident / Incident (Mishap) Report | DI-SAFT-81563 | I | 3.4 | — | — | — | — | — | — | AR (≤8h / ≤2d notice) |
 | DLV-23 | Data Accession List (DAL — Living Internal Artifact Index) | DI-MGMT-81453C | I | 3.6 | — | I | U | U | — | F | M (5d repo access) |
 | DLV-24 | Intellectual Property / Data Rights Matrix (GRID) | Contractual Attachment | A | 3.2, 3.6 | I | U | U | U | — | F | AR |
-| DLV-25 | *(Optional — §3.8.3)* Training Materials | DI-ILSS-80872 | A | 3.8.3 | — | — | — | I | — | F | If Active |
-| DLV-26 | *(Optional — §3.8.3)* COTS Manuals & Supplemental Data | DI-TMSS-80527D | A | 3.8.3 | — | — | — | I | — | F | If Active |

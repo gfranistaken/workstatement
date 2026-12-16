@@ -42,4 +42,4 @@ The program is structured across two severable phases to de-risk technical uncer
 ### 4.0 Key Constraints & Proposal Instructions
 - **Operating Environment:** Concepts must remain viable within the envelope defined in Attachment 1 (Preliminary Operational Envelope).
 - **Buyer Review Clock:** Buyer will provide consolidated review feedback on formal decision-gate packages within ten (10) business days of submission.
-- **Offeror Submittal:** In response to this SOO, Offerors shall submit a proposed SOW (≤8 pages), Level-3 CWBS, Deliverable Schedule (CDRL/SDRL), and pre-award IP assertion schedule (GRID / Background-Foreground IP Matrix).
+- **Offeror Submittal:** In response to this SOO, Offerors shall submit a proposed SOW or PWS structured to the **Canonical 1.0–5.0 / 3.1–3.10 SOW/PWS Skeleton** (≤8 pages), Level-3 MIL-STD-881F CWBS, Deliverable Schedule (CDRL/SDRL), and pre-award IP assertion schedule (GRID / Background-Foreground IP Matrix).

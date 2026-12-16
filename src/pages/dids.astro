@@ -9,7 +9,7 @@ const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
 
 <DocsLayout
   title="Data Item Descriptions (DIDs) & Recommended CDRLs by Template"
-  description="26 verified DoW / DoD ASSIST Data Item Descriptions synced directly to DIDFinder.com—filterable by domain or by any of our 16 work statement templates with DD Form 1423 Block 16 tailoring scripts."
+  description={`${DID_REGISTRY.length} verified DoW / DoD ASSIST Data Item Descriptions synced directly to DIDFinder.com—filterable by domain or by any of our 16 work statement templates with DD Form 1423 Block 16 tailoring scripts.`}
   eyebrow="CDRL & DID Engineering · Synced Directly to DIDFinder.com"
   wide={true}
   prev={{ title: 'AAF Acquisition Pathways', href: '/pathways' }}

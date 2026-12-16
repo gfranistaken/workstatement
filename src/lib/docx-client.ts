@@ -20,9 +20,9 @@ function parseInline(text: string): TextRun[] {
   while ((m = regex.exec(text)) !== null) {
     if (m.index > last) runs.push(new TextRun({ text: text.slice(last, m.index) }));
     const tok = m[0];
-    if (tok.startsWith('**')) runs.push(new TextRun({ text: tok.slice(2, -2), bold: true }));
+    if (tok.startsWith('**')) runs.push(new TextRun({ text: tok.slice(2, -2).replace(/`/g, ''), bold: true }));
     else if (tok.startsWith('`')) runs.push(new TextRun({ text: tok.slice(1, -1), font: 'Courier New' }));
-    else runs.push(new TextRun({ text: tok.slice(1, -1), italics: true }));
+    else runs.push(new TextRun({ text: tok.slice(1, -1).replace(/`/g, ''), italics: true }));
     last = regex.lastIndex;
   }
   if (last < text.length) runs.push(new TextRun({ text: text.slice(last) }));

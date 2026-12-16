@@ -66,7 +66,7 @@ Offerors shall propose a comprehensive Statement of Work (SOW) or Performance Wo
 
 - **Digital Engineering & Configuration Control:** Maintain an authoritative, configuration-managed digital engineering repository capturing requirements traceability, CAD/models, drawings, bills of materials (BOMs), interface definitions, and trade-off analyses, culminating in a complete Product-Level TDP sufficient for competitive or follow-on LRIP manufacturing.
 
-- **System Safety & Reliability:** Systematically identify, analyze, eliminate, or mitigate hardware and software hazards across storage, handling, transport, testing, and operation in compliance with [MIL-STD-882 / ISO 14971 / IEC 61508].
+- **System Safety & Reliability:** Systematically identify, analyze, eliminate, or mitigate hardware and software hazards across storage, handling, transport, testing, and operation in compliance with [MIL-STD-882E / ISO 14971 / IEC 61508].
 
 #### 3.2 Schedule & Phase-Gate Objectives
 
@@ -84,7 +84,7 @@ Offerors shall propose a comprehensive Statement of Work (SOW) or Performance Wo
 
 - **Intellectual Property & Data Rights Clarity:** Define transparent Intellectual Property / Data Rights boundaries upfront so [Sponsoring Organization] retains unambiguous rights to maintain, reprocure, and manage the configuration of the subsystem over its operational lifecycle.
 
-- **Information & Supply Chain Security:** Protect sensitive technical data and critical program information within compliant cybersecurity environments ([e.g., NIST SP 800-171 / ISO 27001]) and enforce strict counterfeit materials prevention ([e.g., SAE AS5553]).
+- **Information & Supply Chain Security:** Protect sensitive technical data and critical program information within compliant cybersecurity environments ([e.g., NIST SP 800-171 / ISO 27001]) and enforce strict counterfeit materials prevention ([e.g., SAE AS5553E / AS6174A]).
 
 ### 4.0 Key Constraints and Applicable Baselines
 
@@ -92,4 +92,4 @@ Offerors shall propose a comprehensive Statement of Work (SOW) or Performance Wo
 
 - **Excluded Scope (Unless Exercised as Optional Modules):** Full-rate production units, operational site activation, end-user training courses, and initial spares provisioning are excluded from the base development scope unless specifically added via modular contract options.
 
-- **Proposal Requirement:** In response to this SOO, the Offeror shall submit a proposed **Contractor SOW (CSOW) or PWS** mapped directly to the notional Program WBS and Master Data Requirements List attached to the solicitation.
+- **Proposal Requirement:** In response to this SOO, the Offeror shall submit a proposed **Contractor SOW (CSOW) or PWS** structured to the **Canonical 1.0–5.0 / 3.1–3.10 SOW/PWS Skeleton**, mapped directly to a MIL-STD-881F Contract WBS and Master Data Requirements List.

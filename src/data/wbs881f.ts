@@ -32,7 +32,7 @@ export const COMMODITY_PMP_EXAMPLES: Record<string, { label: string; appendix: s
   },
   software: {
     label: 'Software / Enterprise IT Product',
-    appendix: 'Appendix H (Software & Enterprise IT)',
+    appendix: 'Appendix J (Information Systems & Defense Business Systems / Software)',
     children: ['1.1.1 Core Application / Value Stream Release', '1.1.2 Cloud Infrastructure & DevSecOps Pipeline', '1.1.3 Data Platform, APIs & External Integrations'],
   },
   unmanned: {
@@ -271,19 +271,19 @@ export const WBS_881F_GENERAL: Wbs881Element[] = [
     writingGuidance: 'Keep §3.7.2 lean—specify commercial manuals and standard NIST calibration certs rather than custom engineering DIDs.',
     considerDids: [
       {
-        did: 'DI-SESS-81974',
-        title: 'COTS Equipment List & Commercial Manuals',
+        did: 'DI-TMSS-80527D',
+        title: 'Commercial Off-the-Shelf (COTS) Manuals and Associated Supplemental Data',
         tier: 'Consider',
         whenToConsider: 'Consider when procuring standard test racks or commercial tooling alongside hardware.',
         block16Tip: 'Accept standard OEM commercial manuals and calibration certificates; avoid custom military technical manuals.',
-        didfinderUrl: 'https://didfinder.com/did/di-mgmt-82273',
+        didfinderUrl: 'https://didfinder.com/did/di-tmss-80527d',
       },
     ],
   },
   {
     code: '1.9',
     title: 'Operational / Site Activation',
-    sowSection: '§3.8 Site Preparation, Installation & Commissioning (Optional)',
+    sowSection: '§3.8.2–3.8.4 Site Preparation, Installation & Commissioning (Optional)',
     isCore: false,
     defaultEnabled: false,
     included: 'Facility/platform modifications, physical installation, site integration, and operational handover at fielded locations.',
@@ -303,7 +303,7 @@ export const WBS_881F_GENERAL: Wbs881Element[] = [
   {
     code: '1.10',
     title: 'Industrial Facilities',
-    sowSection: '§3.9 Manufacturing Tooling & Plant Activation (Optional)',
+    sowSection: '§3.8.2 Manufacturing Tooling & Plant Activation (Optional)',
     isCore: false,
     defaultEnabled: false,
     included: 'Construction, conversion, or expansion of industrial/contractor production facilities, special manufacturing tooling, and production line activation required for LRIP/FRP.',

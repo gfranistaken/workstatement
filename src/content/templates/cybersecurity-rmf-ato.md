@@ -77,11 +77,11 @@ Baselines apply strictly as invoked in Section 3.0. Order of precedence follows 
 
 #### 3.6 Data Management, Repository Access (DAL) & Intellectual Property / Data Rights (GRID) (WBS 1.6)
 
-- **SIEM Rules, Playbooks & DAL:** All SIEM correlation rules, SOAR playbooks, OSCAL packages, and scan telemetry created under this contract are delivered into Buyer repositories with Unlimited Rights (`DFARS 252.227-7014`), indexed via monthly **DAL (`DI-MGMT-81453C`)**.
+- **SIEM Rules, Playbooks & DAL:** All SIEM correlation rules, SOAR playbooks, OSCAL packages, and scan telemetry created under this contract are delivered into Buyer repositories with Unlimited Rights (`DFARS 252.227-7014`), indexed via monthly **DAL (DLV-05B, `DI-MGMT-81453C`)**.
 
 #### 3.7 Security, Cybersecurity, OPSEC, DD 254 & Supply Chain Risk Management (WBS 1.4)
 
-- **Contractor Clearances, C-SCRM & DD 254:** *(Mission SOC/RMF operations are governed in §3.1).* Contractor personnel shall hold required clearances per the **Section J DD Form 254**, maintain `NIST SP 800-171` / `DFARS 252.204-7012` compliance on Contractor support networks, and enforce `NIST SP 800-161r1` **C-SCRM** (`DI-MGMT-82256A`) & FOCI/Section 889 vetting across all security tooling and SBOMs (`DI-SCRE-82505`).
+- **Contractor Clearances, C-SCRM & DD 254:** *(Mission SOC/RMF operations are governed in §3.1).* Contractor personnel shall hold required clearances per the **Section J DD Form 254**, maintain `NIST SP 800-171` / `DFARS 252.204-7012` compliance on Contractor support networks, and enforce `NIST SP 800-161r1` **C-SCRM (DLV-05A, `DI-MGMT-82256A`)** & FOCI/Section 889 vetting across all security tooling and SBOMs (`DI-SCRE-82505`).
 
 #### 3.8 Integrated Product Support (IPS), Sustainment, Training & Transition (WBS 1.6)
 
@@ -118,9 +118,9 @@ Baselines apply strictly as invoked in Section 3.0. Order of precedence follows 
 | WBS Code | Level | WBS Element Title | PWS Ref | Linked Deliverables |
 | --- | --- | --- | --- | --- |
 | 1.1 | 2 | RMF / ATO, Continuous Vulnerability & 24/7 MDR/SOC Operations | 3.1 | DLV-01, DLV-02, DLV-04 |
-| 1.4 | 2 | Security Architecture, CM Drift Control & Contractor C-SCRM | 3.2, 3.7 | DLV-01, DLV-05 |
+| 1.4 | 2 | Security Architecture, CM Drift Control & Contractor C-SCRM | 3.2, 3.7 | DLV-01, DLV-05A |
 | 1.5 | 2 | Adversarial Penetration Testing & Purple-Team Validation | 3.3 | DLV-03 |
-| 1.6 | 2 | Data, SIEM/SOAR Playbooks, DAL & Phase-In/Out Transition | 3.6, 3.8 | DAL / Runbooks |
+| 1.6 | 2 | Data, SIEM/SOAR Playbooks, DAL & Phase-In/Out Transition | 3.6, 3.8 | DLV-05B / Runbooks |
 | 1.7 | 2 | Program Management, SLA Governance & DCWF Staffing | 3.5, 3.10 | DLV-02 / Minutes |
 
 ### Appendix B: Master Data Requirements List (CDRL / SDRL Matrix)
@@ -131,4 +131,5 @@ Baselines apply strictly as invoked in Section 3.0. Order of precedence follows 
 | DLV-02 | Vulnerability, KEV, SBOM & SOC SLA Scorecard | DI-MGMT-81991 / DI-SCRE-82505 | 1.1 | 3.1.2, 3.5 | Dashboard + CSV/JSON | Monthly (3rd Bus. Day) | I |
 | DLV-03 | Penetration Test & Retest Verification Report | DI-NDTI-80809B / DI-IPSC-82250A | 1.5 | 3.3 | Report + PoC Evidence | Semi-Annual | A (10d) |
 | DLV-04 | Security Incident & Root-Cause Post-Mortem | DI-MGMT-82002B | 1.1 | 3.1.3 | Structured IR Report | Within 72h of P1/P2 | A (5d) |
-| DLV-05 | C-SCRM Plan & Data Accession List (SIEM/SOAR Repo) | DI-MGMT-82256A / DI-MGMT-81453C | 1.4 | 3.6, 3.7 | Repo Manifest | Award +30d / Monthly | A (10d) / I |
+| DLV-05A | Cybersecurity Supply Chain Risk Management (C-SCRM) Plan | DI-MGMT-82256A | 1.4 | 3.7 | Plan + Vetting Log | Award +30d / Annual | A (10d) |
+| DLV-05B | Data Accession List (SIEM Rules, SOAR Playbooks & Runbooks) | DI-MGMT-81453C | 1.6 | 3.6 | Repo Manifest | Monthly | I |

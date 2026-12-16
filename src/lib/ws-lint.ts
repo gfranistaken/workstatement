@@ -359,7 +359,7 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
 
   // 6. WS-006: Missing Buyer Review Turnaround Clock
   if (allIdCounts.size > 0 || /\bdeliverable|submittal|approval\b/i.test(text)) {
-    const hasClock = /\b(?:\d+|\(\d+\))\s+(business|calendar|working)\s+days?\b|\bA\s*\(\d+d\)/i.test(text);
+    const hasClock = /(?:\b\d+\b|\(\d+\))\s+(business|calendar|working)\s+days?\b|\bA\s*\(\d+d\)/i.test(text);
     if (!hasClock) {
       deductions += 8;
       findings.push({
@@ -400,7 +400,7 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
   }
 
   // 8. WS-008: Section 2.0 "Kitchen Sink" Reference Check
-  const stdRe = /\b(MIL-STD-\d+[A-Z]?|MIL-HDBK-\d+[A-Z]?|ISO\s+\d+(?:-\d+)?|IEEE\s+\d+(?:\.\d+)?|NIST\s+SP\s+\d+-\d+|AS\d{4}[A-Z]?|FAR\s+\d+\.\d+|DFARS\s+2\d{2}\.\d+-\d+)\b/gi;
+  const stdRe = /\b(MIL-STD-\d+(?:-\d+)?[A-Z]?|MIL-HDBK-\d+[A-Z]?|ISO(?:\/IEC)?\s+\d+(?:-\d+)?|IEEE\s+\d+(?:\.\d+)?|NIST\s+SP\s+\d+-\d+|AS\d{4}[A-Z]?|FAR\s+\d+\.\d+(?:-\d+)?|DFARS\s+2\d{2}\.\d+(?:-\d+)?)\b/gi;
   const stdCounts = new Map<string, number>();
   (text.match(stdRe) || []).forEach((s) => {
     const norm = s.toUpperCase().replace(/\s+/g, ' ');
@@ -425,7 +425,7 @@ export function runWsLint(text: string, format: DocFormat, pricing: PricingMode 
 
   // 9. WS-009: Silent IP & Data Lock-In Check
   if (words.length >= 120 && /\b(design|source code|cad|tdp|model|software|drawing|architecture)\b/i.test(text)) {
-    const hasIp = /\b(unlimited rights|government purpose rights|gpr|limited rights|grid|foreground ip|background ip|intellectual property|dfars 252\.227|native\s+(format|cad|editable))\b/i.test(text);
+    const hasIp = /\b(unlimited rights|government purpose rights|gpr|limited rights|grid|foreground\s*(?:\/\s*background\s*)?ip|background ip|intellectual property|dfars 252\.227|far 52\.227|native\s+(format|cad|editable))\b/i.test(text);
     if (!hasIp) {
       deductions += 10;
       findings.push({

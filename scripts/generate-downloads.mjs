@@ -114,9 +114,9 @@ function parseInlineRuns(text) {
     }
     const token = m[0];
     if (token.startsWith('**')) {
-      runs.push(new TextRun({ text: token.slice(2, -2), bold: true }));
+      runs.push(new TextRun({ text: token.slice(2, -2).replace(/`/g, ''), bold: true }));
     } else if (token.startsWith('*')) {
-      runs.push(new TextRun({ text: token.slice(1, -1), italics: true }));
+      runs.push(new TextRun({ text: token.slice(1, -1).replace(/`/g, ''), italics: true }));
     } else if (token.startsWith('`')) {
       runs.push(new TextRun({ text: token.slice(1, -1), font: 'Courier New' }));
     }
