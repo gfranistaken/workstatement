@@ -19,14 +19,42 @@ function badgeClasses(badge?: string) {
   if (badge === 'SOW') return 'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70';
   if (badge === 'PWS') return 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70';
   if (badge === 'TOOL') return 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/70';
+  if (badge === 'AAF' || badge === 'DID') return 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70';
   return 'bg-slate-100 text-slate-600 border-slate-200/80 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700/70';
+}
+
+function isGroupOpenByDefault(groupTitle: string, items: { href: string }[]) {
+  const hasActive = items.some((it) => {
+    const base = normalize(it.href.split('#')[0]);
+    return normCurrent === base && !it.href.includes('#');
+  });
+  if (hasActive) return true;
+  // Keep Core, Guides, and Tools open; collapse extra Template domain groups unless active or on /templates
+  if (!groupTitle.startsWith('Templates')) return true;
+  if (normCurrent === '/templates') return true;
+  return groupTitle === 'Templates · Hardware & Systems';
 }
 ---
 
+<!-- Desktop floating re-open button (shown only when sidebar is collapsed) -->
+<button
+  id="sidebar-expand-btn"
+  type="button"
+  aria-label="Expand sidebar"
+  title="Expand navigation sidebar"
+  class="hidden fixed left-3 top-[7.25rem] z-30 h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white/90 text-slate-600 shadow-xs backdrop-blur-xs hover:border-emerald-500/60 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+>
+  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M9 3v18M13 9l3 3-3 3" />
+  </svg>
+</button>
+
 <aside
   id="docs-sidebar"
-  class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-slate-200/80 bg-white pt-4 pb-10 transition-transform duration-200 dark:border-slate-800/80 dark:bg-[#0b0f14] lg:sticky lg:top-[6.25rem] lg:z-0 lg:h-[calc(100vh-6.25rem)] lg:w-64 lg:shrink-0 lg:translate-x-0 lg:border-r-0 lg:bg-transparent lg:pt-6"
+  class="fixed inset-y-0 left-0 z-50 w-80 -translate-x-full border-r border-slate-200/80 bg-white pt-4 pb-10 transition-all duration-200 dark:border-slate-800/80 dark:bg-[#0b0f14] lg:sticky lg:top-[6.25rem] lg:z-0 lg:h-[calc(100vh-6.25rem)] lg:w-[19rem] lg:shrink-0 lg:translate-x-0 lg:border-r lg:border-slate-200/60 dark:lg:border-slate-800/60 lg:bg-transparent lg:pt-5"
 >
+  <!-- Mobile drawer header -->
   <div class="flex items-center justify-between px-4 pb-3 border-b border-slate-200 dark:border-slate-800 lg:hidden">
     <span class="text-sm font-semibold text-slate-900 dark:text-white">Navigation</span>
     <button
@@ -41,45 +69,88 @@ function badgeClasses(badge?: string) {
     </button>
   </div>
 
-  <nav aria-label="Documentation sidebar" class="ws-scroll h-full overflow-y-auto px-3 py-4 lg:py-0 lg:pr-4 lg:pl-0 space-y-6">
-    {SIDEBAR_NAV.map((group) => (
-      <div>
-        <h3 class="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          {group.title}
-        </h3>
-        <ul class="space-y-0.5">
-          {group.items.map((item) => {
-            const hrefBase = normalize(item.href.split('#')[0]);
-            const isActive = normCurrent === hrefBase && !item.href.includes('#');
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  class:list={[
-                    'group flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13.5px] transition-colors',
-                    isActive
-                      ? 'bg-emerald-50/90 font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-100',
-                  ]}
-                >
-                  <span class="truncate">{item.title}</span>
-                  {item.badge && (
-                    <span
-                      class:list={[
-                        'shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold leading-none tracking-tight',
-                        badgeClasses(item.badge),
-                      ]}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    ))}
+  <!-- Desktop collapse bar -->
+  <div class="hidden lg:flex items-center justify-between pr-3 pb-3 mb-2 border-b border-slate-100 dark:border-slate-800/70">
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Navigation</span>
+    <div class="flex items-center gap-1">
+      <button
+        id="sidebar-wide-btn"
+        type="button"
+        title="Toggle wider sidebar"
+        aria-label="Toggle wider sidebar"
+        class="inline-flex h-6 w-6 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+      </button>
+      <button
+        id="sidebar-collapse-btn"
+        type="button"
+        title="Collapse sidebar"
+        aria-label="Collapse sidebar"
+        class="inline-flex h-6 w-6 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M9 3v18M15 15l-3-3 3-3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav aria-label="Documentation sidebar" class="ws-scroll h-[calc(100%-2.5rem)] overflow-y-auto px-3 py-3 lg:py-0 lg:pr-3 lg:pl-0 space-y-4">
+    {SIDEBAR_NAV.map((group) => {
+      const openDefault = isGroupOpenByDefault(group.title, group.items);
+      return (
+        <details open={openDefault} class="group/sec">
+          <summary class="mb-1.5 flex items-center justify-between px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300 cursor-pointer list-none select-none">
+            <span>{group.title}</span>
+            <svg
+              class="h-3 w-3 text-slate-400 transition-transform duration-150 group-open/sec:rotate-90"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </summary>
+          <ul class="space-y-0.5">
+            {group.items.map((item) => {
+              const hrefBase = normalize(item.href.split('#')[0]);
+              const isActive = normCurrent === hrefBase && !item.href.includes('#');
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'group flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-snug transition-colors',
+                      isActive
+                        ? 'bg-emerald-50/90 font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                        : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-100',
+                    ]}
+                  >
+                    <span class="truncate">{item.title}</span>
+                    {item.badge && (
+                      <span
+                        class:list={[
+                          'shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold leading-none tracking-tight',
+                          badgeClasses(item.badge),
+                        ]}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
   </nav>
 </aside>
 
@@ -88,3 +159,43 @@ function badgeClasses(badge?: string) {
   id="mobile-menu-backdrop"
   class="fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-xs lg:hidden"
 ></div>
+
+<script is:inline>
+  (() => {
+    const aside = document.getElementById('docs-sidebar');
+    const collapseBtn = document.getElementById('sidebar-collapse-btn');
+    const expandBtn = document.getElementById('sidebar-expand-btn');
+    const wideBtn = document.getElementById('sidebar-wide-btn');
+
+    function applySidebarState() {
+      const collapsed = localStorage.getItem('ws-sidebar-collapsed') === 'true';
+      const wide = localStorage.getItem('ws-sidebar-wide') === 'true';
+      if (!aside || !expandBtn) return;
+
+      aside.classList.toggle('lg:hidden', collapsed);
+      expandBtn.classList.toggle('lg:inline-flex', collapsed);
+      expandBtn.classList.toggle('hidden', !collapsed);
+
+      aside.classList.toggle('lg:w-[23rem]', wide && !collapsed);
+      aside.classList.toggle('lg:w-[19rem]', !wide && !collapsed);
+    }
+
+    applySidebarState();
+
+    collapseBtn?.addEventListener('click', () => {
+      localStorage.setItem('ws-sidebar-collapsed', 'true');
+      applySidebarState();
+    });
+
+    expandBtn?.addEventListener('click', () => {
+      localStorage.setItem('ws-sidebar-collapsed', 'false');
+      applySidebarState();
+    });
+
+    wideBtn?.addEventListener('click', () => {
+      const next = localStorage.getItem('ws-sidebar-wide') !== 'true';
+      localStorage.setItem('ws-sidebar-wide', String(next));
+      applySidebarState();
+    });
+  })();
+</script>
