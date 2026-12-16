@@ -17,6 +17,7 @@ export interface DidEntry {
   block16Tailoring: string;
   modernReplacement: string;
   didfinderUrl: string;
+  sampleClause: string;
 }
 
 export interface TemplateCdrlRecommendation {
@@ -39,6 +40,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver in native editable Excel/XML aligned strictly to MIL-STD-881F Level 3; WBS Dictionary for Level 3+ work packages only. Exclude Government-internal PWBS elements.',
     modernReplacement: 'Living MIL-STD-881F WBS + Dictionary synced to IMS & ERP cost collectors.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-81334d',
+    sampleClause: 'The Contractor shall develop, maintain, and deliver a Contract Work Breakdown Structure (CWBS) and WBS Dictionary aligned to MIL-STD-881F Level 3 (CDRL, DI-MGMT-81334D) reflecting 100% of contracted scope.',
   },
   {
     did: 'DI-MGMT-81861D',
@@ -52,6 +54,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'For contracts <$20M or FFP prototyping: tailor strictly to native Integrated Master Schedule (.mpp/.xml) and 2-page monthly Variance Narrative; waive full ANSI/EIA-748 EVMS certification.',
     modernReplacement: 'Native IMS (.xml) + automated critical-path variance dashboard.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-81861d',
+    sampleClause: 'The Contractor shall deliver a monthly Integrated Master Schedule (IMS) in native editable format (.mpp/.xml) accompanied by a concise critical-path variance narrative (CDRL, DI-MGMT-81861D, tailored).',
   },
   {
     did: 'DI-MGMT-81453C',
@@ -65,6 +68,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Index all Contractor internal working engineering artifacts monthly; provide Government read-only access via digital repository within 5 business days of CO/COR request.',
     modernReplacement: 'Replaces 15–30 separate paper status CDRLs with on-demand digital access.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-81453c',
+    sampleClause: 'In lieu of static monthly paper reports, the Contractor shall maintain a monthly Data Accession List (DAL) (CDRL, DI-MGMT-81453C) indexing internal working engineering artifacts accessible via the digital repository within five (5) business days of request.',
   },
   {
     did: 'DI-MGMT-81991',
@@ -78,6 +82,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Limit to concise monthly summary of accomplishments, funds expenditure/burn rate, open action items, and 30-day lookahead; contractor format acceptable.',
     modernReplacement: 'Live program status dashboard or automated monthly ERP/Jira export.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-81991',
+    sampleClause: 'The Contractor shall submit a concise monthly Contract Status Report (CDRL, DI-MGMT-81991) summarizing milestone progress, burn rate, open action items, and 30-day lookahead.',
   },
   {
     did: 'DI-ADMN-81373',
@@ -91,6 +96,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Contractor native slide format acceptable; cap PMR decks at ≤20 slides covering critical path, top 5 risks, and decisions needed. Submit 3 business days prior to review.',
     modernReplacement: 'Live dashboard walkthrough + concise executive delta deck.',
     didfinderUrl: 'https://didfinder.com/did/di-admn-81373',
+    sampleClause: 'The Contractor shall deliver Program Management Review (PMR) Presentation Material (CDRL, DI-ADMN-81373) in native slide format (≤20 slides) at least three (3) business days prior to each scheduled review.',
   },
   {
     did: 'DI-MGMT-81809',
@@ -104,6 +110,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver as live export of Contractor Risk, Issue & Opportunity (RIO) Register with 5×5 likelihood/consequence scoring and burn-down mitigation plans.',
     modernReplacement: 'Shared digital RIO register in Jira / SharePoint / PLM.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-81809',
+    sampleClause: 'The Contractor shall maintain and deliver a monthly Risk Management Status Report / RIO Register (CDRL, DI-MGMT-81809) tracking 5×5 likelihood/consequence scores and mitigation burn-down plans.',
   },
   {
     did: 'DI-SESS-81785B',
@@ -117,6 +124,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Tailor to ≤25 pages defining Technical Review entry/exit criteria (PDR/CDR/TRR/FCA/PCA), RVTM traceability workflow, and CCB rules. Skip on lean OTA/MTA.',
     modernReplacement: 'Living MBSE / digital engineering playbook in shared repo.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81785b',
+    sampleClause: 'The Contractor shall prepare and maintain a tailored Systems Engineering Management Plan (SEMP) (CDRL, DI-SESS-81785B) defining technical review entry/exit criteria, RVTM management, and CCB governance.',
   },
   {
     did: 'DI-SESS-82168',
@@ -130,6 +138,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver 10 business days prior to SRR, PDR, CDR, TRR, and PRR with objective entry-criteria checklist and open RFA log.',
     modernReplacement: 'Live digital engineering model walkthrough + snapshot PDF.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-82168',
+    sampleClause: 'The Contractor shall submit a Technical Review Presentation Package (TRPP) (CDRL, DI-SESS-82168) ten (10) business days prior to each formal technical review (SRR, PDR, CDR, TRR, PRR) with entry-criteria verification.',
   },
   {
     did: 'DI-SESS-80858D',
@@ -143,6 +152,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Tailor to EIA-649C baseline control, Class I vs. Class II Engineering Change Proposals (ECPs), and Request for Variance (RFV) prohibitions on Build-to-Print baselines.',
     modernReplacement: 'PLM / Git-enforced branch protection & automated CCB change log.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-80858d',
+    sampleClause: 'The Contractor shall implement baseline configuration control and deliver a tailored Supplier\'s Configuration Management Plan (CDRL, DI-SESS-80858D) governing Class I/II ECPs and prohibiting unauthorized variances.',
   },
   {
     did: 'DI-SESS-81022E',
@@ -156,6 +166,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Required at Functional Configuration Audit (FCA) and Physical Configuration Audit (PCA) to certify Product Baseline readiness prior to LRIP/FRP.',
     modernReplacement: 'Signed digital FCA/PCA discrepancy closure report + BOM diff.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81022e',
+    sampleClause: 'Upon completion of Functional and Physical Configuration Audits (FCA/PCA), the Contractor shall deliver the Configuration Audit Summary Report and Certification (CDRL, DI-SESS-81022E) establishing the Product Baseline.',
   },
   {
     did: 'DI-SESS-81000F',
@@ -169,6 +180,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver MIL-STD-31000B Level 2 (Developmental) or Level 3 (Product) TDP in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals rejected.',
     modernReplacement: 'Model-Based Definition (MBD) native STEP AP242 + PLM BOM export.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81000f',
+    sampleClause: 'The Contractor shall deliver a MIL-STD-31000B Technical Data Package (TDP) (CDRL, DI-SESS-81000F) in native editable 3D CAD (STEP AP242 + native), schematics, and indented BOM; PDF-only submittals are unacceptable.',
   },
   {
     did: 'DI-SESS-81248B',
@@ -182,6 +194,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Must specify all external Form-Fit-Function mechanical, electrical, thermal, and software API boundaries with Unlimited Rights (DFARS 252.227-7013) to enable competitive re-procurement.',
     modernReplacement: 'OpenAPI / Protobuf schema + native mechanical envelope STEP model.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81248b',
+    sampleClause: 'The Contractor shall develop and deliver an open Interface Control Document (ICD) (CDRL, DI-SESS-81248B) defining all external Form-Fit-Function mechanical, electrical, thermal, and API boundaries with Unlimited Rights (DFARS 252.227-7013).',
   },
   {
     did: 'DI-NDTI-80566A',
@@ -195,6 +208,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Contractor format acceptable provided 100% Requirements Verification Traceability Matrix (RVTM) and calibrated setup diagrams are included; Government approval clock is 10 business days.',
     modernReplacement: 'Automated RVTM-linked test plan + CI hardware-in-the-loop scripts.',
     didfinderUrl: 'https://didfinder.com/did/di-ndti-80566a',
+    sampleClause: 'The Contractor shall submit a Test Plan and Procedures (CDRL, DI-NDTI-80566A) with 100% Requirements Verification Traceability Matrix (RVTM) mapping at least fifteen (15) business days prior to Test Readiness Review (TRR).',
   },
   {
     did: 'DI-NDTI-80809B',
@@ -208,6 +222,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Include pass/fail summary mapped 1:1 to RVTM, NIST-traceable calibration certs, anomaly/RCCA logs, and raw unedited telemetry datasets (.csv/.parquet).',
     modernReplacement: 'Structured test summary + raw telemetry archive in digital repo.',
     didfinderUrl: 'https://didfinder.com/did/di-ndti-80809b',
+    sampleClause: 'Within ten (10) business days of test completion, the Contractor shall deliver a signed Test/Inspection Report (CDRL, DI-NDTI-80809B) containing pass/fail RVTM verification, NIST calibration certs, and raw unedited CSV telemetry.',
   },
   {
     did: 'DI-NDTI-82326',
@@ -221,6 +236,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Pair with AS9102 Forms 1–3 First Article Inspection; enforce mandatory production hold until Government written approval (10 business day review clock).',
     modernReplacement: 'Digital AS9102 inspection sheet + raw acceptance test CSV.',
     didfinderUrl: 'https://didfinder.com/did/di-ndti-82326',
+    sampleClause: 'Prior to full-rate production lot release, the Contractor shall execute First Article Inspection/Test (AS9102 Forms 1–3) and deliver the First Article Test/Inspection Procedures and Report (CDRL, DI-NDTI-82326) for Government approval.',
   },
   {
     did: 'DI-SAFT-80101D',
@@ -234,6 +250,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Limit formal MIL-STD-882E tracking to Catastrophic (Cat I) and Critical (Cat II) severity hazards; deliver via living Hazard Tracking System export prior to PDR, CDR, and TRR.',
     modernReplacement: 'Living Hazard Tracking System (HTS) database export.',
     didfinderUrl: 'https://didfinder.com/did/di-saft-80101d',
+    sampleClause: 'The Contractor shall conduct MIL-STD-882E hazard analysis and deliver a System Safety Hazard Analysis Report (SSHAR) (CDRL, DI-SAFT-80101D) tracking Catastrophic (Cat I) and Critical (Cat II) hazards prior to PDR, CDR, and TRR.',
   },
   {
     did: 'DI-QCIC-81722',
@@ -247,6 +264,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Accept active AS9100D / ISO 9001 certificate in lieu of rewriting corporate QMS; tailor strictly to contract-specific inspection gates, SPC, and SAE AS5553 counterfeit controls.',
     modernReplacement: 'Active QMS certification + digital SPC yield telemetry.',
     didfinderUrl: 'https://didfinder.com/did/di-qcic-81722',
+    sampleClause: 'The Contractor shall maintain an AS9100D/ISO 9001 quality system and deliver a tailored Quality Program Plan (QPP) (CDRL, DI-QCIC-81722) covering contract inspection gates, SPC controls, and SAE AS5553 counterfeit prevention.',
   },
   {
     did: 'DI-SESS-81974',
@@ -260,6 +278,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Tailor to Manufacturing Readiness Level (MRL) 8 exit criteria prior to PRR / Milestone C LRIP decision; focus on long-lead supply chain and special tooling risks.',
     modernReplacement: 'Structured MRA risk matrix & supplier readiness scorecard.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81974',
+    sampleClause: 'Prior to Production Readiness Review (PRR), the Contractor shall deliver an Assessment of Manufacturing Risk and Readiness (CDRL, DI-SESS-81974) validating MRL 8 maturity across long-lead suppliers and tooling.',
   },
   {
     did: 'DI-IPSC-81431A',
@@ -273,6 +292,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Waive legacy 200-page Word SRS; deliver living Architecture Decision Records (ADRs), C4 diagrams, and OpenAPI specs directly inside the Government Git repository.',
     modernReplacement: 'Docs-as-Code Markdown ADRs + OpenAPI/AsyncAPI in Git.',
     didfinderUrl: 'https://didfinder.com/did/di-ipsc-81431a',
+    sampleClause: 'The Contractor shall maintain living System/Subsystem Architecture Documentation (CDRL, DI-IPSC-81431A, tailored to Git Markdown ADRs, C4 diagrams, and OpenAPI schemas) directly inside the Government repository.',
   },
   {
     did: 'DI-IPSC-81427B',
@@ -286,6 +306,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Tailor to DevSecOps CI/CD pipeline architecture, automated test/coverage gates, Definition of Done (DoD), and SBOM generation—≤15 pages or living repo README.',
     modernReplacement: 'Living DevSecOps Engineering Handbook & CI/CD pipeline-as-code.',
     didfinderUrl: 'https://didfinder.com/did/di-ipsc-81427b',
+    sampleClause: 'The Contractor shall deliver a tailored Software Development Plan (SDP) (CDRL, DI-IPSC-81427B) documenting DevSecOps CI/CD pipelines, automated test coverage gates (≥80%), CycloneDX SBOM generation, and Definition of Done.',
   },
   {
     did: 'DI-MGMT-82001A',
@@ -299,6 +320,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver in native OSCAL / eMASS format paired with automated CI/CD CycloneDX SBOM and authenticated vulnerability scan telemetry (CISA KEV ≤7d remediation).',
     modernReplacement: 'OSCAL Compliance-as-Code + automated eMASS / cATO pipeline.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-82001a',
+    sampleClause: 'The Contractor shall maintain and deliver an audit-ready DoD RMF Authorization Package (SSP, Control Traceability Matrix, and POA&M) in native OSCAL/eMASS format (CDRL, DI-MGMT-82001A) supporting continuous ATO.',
   },
   {
     did: 'DI-MGMT-82002B',
@@ -312,6 +334,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Focus on NIST SP 800-171 / CMMC 2.0 / Zero Trust enclave controls, incident reporting timelines (DFARS 252.204-7012 72h), and continuous monitoring.',
     modernReplacement: 'Living Zero Trust & CMMC SSP controls matrix.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-82002b',
+    sampleClause: 'The Contractor shall deliver a Cybersecurity Implementation Plan (CDRL, DI-MGMT-82002B) detailing NIST SP 800-171 / CMMC 2.0 controls, Zero Trust segmentation, and DFARS 252.204-7012 72-hour incident reporting.',
   },
   {
     did: 'DI-MGMT-82273',
@@ -325,6 +348,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Deliver quarterly BOM health export flagging end-of-life (EOL) components ≥6 months prior to stock depletion with last-time-buy or F3 alternate recommendations.',
     modernReplacement: 'Automated SiliconExpert / IHS BOM obsolescence feed.',
     didfinderUrl: 'https://didfinder.com/did/di-mgmt-82273',
+    sampleClause: 'The Contractor shall monitor component end-of-life status and deliver a quarterly DMSMS Health Assessment Report (CDRL, DI-MGMT-82273) flagging obsolescence risks ≥6 months prior to stock depletion.',
   },
   {
     did: 'DI-SESS-80255B',
@@ -338,6 +362,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Maintain closed-loop FRACAS database for 100% of inducted/test failures; trigger formal RCCA investigation when identical failure mode recurs ≥3 times in 90 days.',
     modernReplacement: 'Live web-accessible FRACAS / Jira Reliability Tracker export.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-80255b',
+    sampleClause: 'The Contractor shall log 100% of test and field failures in a closed-loop FRACAS database and deliver a monthly Failure Summary and Analysis Report (CDRL, DI-SESS-80255B), triggering formal RCCA when any failure mode recurs ≥3 times in 90 days.',
   },
   {
     did: 'DI-PSSS-82301',
@@ -351,6 +376,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Include ONLY if initial spares/provisioning option is exercised; deliver indented spare-parts BOM with CAGE codes, lead times, and recommended buffer quantities.',
     modernReplacement: 'Structured PLM spares/provisioning CSV export.',
     didfinderUrl: 'https://didfinder.com/did/di-psss-82301',
+    sampleClause: 'Upon exercise of the Provisioning Option, the Contractor shall deliver Provisioning Technical Documentation (PTD) (CDRL, DI-PSSS-82301) with indented spare-parts BOM, CAGE codes, lead times, and recommended buffer quantities.',
   },
   {
     did: 'DI-SESS-81521B',
@@ -364,6 +390,7 @@ export const DID_REGISTRY: DidEntry[] = [
     block16Tailoring: 'Map Job Task Analysis (JTA) directly to testable competency outcomes; require native editable courseware source + SCORM/xAPI runtime with Unlimited Rights.',
     modernReplacement: 'Living JTA competency matrix + SCORM/xAPI repository.',
     didfinderUrl: 'https://didfinder.com/did/di-sess-81521b',
+    sampleClause: 'The Contractor shall conduct Job Task Analysis (JTA) and deliver a Training Program Structure Document (CDRL, DI-SESS-81521B) mapping operational tasks to testable student competency outcomes.',
   },
 ];
 

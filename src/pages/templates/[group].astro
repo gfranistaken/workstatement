@@ -30,12 +30,13 @@ const primary = items[0];
 const displayTitle = primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, '');
 const defaultHeadings = renderedItems[0].headings;
 
-// Compact DID lookup for inline section pills & table auto-linking
+// Compact DID lookup for end-of-section stacked overlays & table auto-linking
 const didLookup = DID_REGISTRY.map((d) => ({
   did: d.did,
   title: d.title,
   url: d.didfinderUrl,
   tip: d.block16Tailoring,
+  clause: d.sampleClause,
 }));
 ---
 
@@ -166,12 +167,18 @@ const didLookup = DID_REGISTRY.map((d) => ({
         { re: /mro|overhaul|induction|ber|service desk|noc|receiving|fulfillment/i, dids: ['DI-MGMT-81991', 'DI-QCIC-81722'] },
       ];
 
-      // 1. Inject sleek inline "Consider DID:" chips right under matching section headings
+      // 1. Inject stacked "Consider CDRLs / DIDs + Sample Language" card at the END of each matching section
+      function escAttr(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
       document.querySelectorAll('.ws-template-prose').forEach((article) => {
         const headings = Array.from(article.querySelectorAll('h3, h4, h5'));
         headings.forEach((h) => {
           const txt = (h.textContent || '').trim();
-          // Skip top-level metadata/background/applicable-docs headings
           if (/^(1\.0|2\.0|4\.0|5\.0|appendix|statement of|performance work)/i.test(txt)) return;
 
           const matched = new Set();
@@ -182,24 +189,72 @@ const didLookup = DID_REGISTRY.map((d) => ({
           }
           if (matched.size === 0) return;
 
-          const pills = Array.from(matched)
+          const items = Array.from(matched)
             .slice(0, 3)
             .map((id) => didMap.get(id))
             .filter(Boolean);
-          if (pills.length === 0) return;
+          if (items.length === 0) return;
 
-          const bar = document.createElement('div');
-          bar.className = 'not-prose my-2 flex flex-wrap items-center gap-1.5 text-[11px]';
-          bar.innerHTML =
-            `<span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-0.5">Consider DID:</span>` +
-            pills
+          // Find the last sibling element belonging to this section (stop before next heading of same or higher level)
+          const hLevel = Number(h.tagName.slice(1));
+          let anchor = h;
+          let cursor = h.nextElementSibling;
+          while (cursor) {
+            if (/^H[1-6]$/.test(cursor.tagName)) {
+              const nextLvl = Number(cursor.tagName.slice(1));
+              if (nextLvl <= hLevel) break;
+              // If this heading has sub-headings (e.g., 3.1 -> 3.1.1), skip injecting on parent so child sections get their own tailored blocks
+              if (nextLvl > hLevel) {
+                anchor = null;
+                break;
+              }
+            }
+            anchor = cursor;
+            cursor = cursor.nextElementSibling;
+          }
+          if (!anchor) return;
+
+          const box = document.createElement('div');
+          box.className = 'not-prose my-4 rounded-xl border border-emerald-500/25 bg-emerald-50/30 p-3.5 dark:border-emerald-800/50 dark:bg-emerald-950/15 space-y-2.5';
+          box.innerHTML =
+            `<div class="flex items-center justify-between gap-2 text-[11px]">` +
+            `<span class="font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Consider for This Section · CDRL / DID Language</span>` +
+            `<a href="/dids" class="font-mono text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400">All 26 DIDs →</a>` +
+            `</div>` +
+            `<div class="space-y-2">` +
+            items
               .map(
                 (d) =>
-                  `<a href="${d.url}" target="_blank" rel="noopener noreferrer" title="${d.title} — Block 16: ${d.tip.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-50/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70 transition-colors"><span>${d.did}</span><span class="font-sans font-normal text-slate-600 dark:text-slate-400 hidden sm:inline">· ${d.title.length > 34 ? d.title.slice(0, 34) + '…' : d.title}</span><span class="opacity-70">↗</span></a>`
+                  `<div class="rounded-lg border border-slate-200/80 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900/70">` +
+                  `<div class="flex flex-wrap items-center justify-between gap-2">` +
+                  `<div class="flex flex-wrap items-center gap-1.5">` +
+                  `<span class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-emerald-600">${escHtml(d.did)}</span>` +
+                  `<strong class="text-slate-900 dark:text-white">${escHtml(d.title)}</strong>` +
+                  `</div>` +
+                  `<div class="flex items-center gap-2">` +
+                  `<button type="button" data-copy-clause="${escAttr(d.clause)}" class="copy-did-clause rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10.5px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">Copy Clause</button>` +
+                  `<a href="${escAttr(d.url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400">DIDFinder ↗</a>` +
+                  `</div>` +
+                  `</div>` +
+                  `<p class="mt-2 rounded bg-slate-50 px-2.5 py-2 font-mono text-[11px] leading-relaxed text-slate-800 dark:bg-[#0b0f14] dark:text-slate-200">${escHtml(d.clause)}</p>` +
+                  `<p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400"><strong class="text-slate-600 dark:text-slate-300">DD 1423 Block 16:</strong> ${escHtml(d.tip)}</p>` +
+                  `</div>`
               )
-              .join('');
+              .join('') +
+            `</div>`;
 
-          h.insertAdjacentElement('afterend', bar);
+          anchor.insertAdjacentElement('afterend', box);
+        });
+
+        // Wire Copy Clause buttons
+        article.querySelectorAll('.copy-did-clause').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy-clause') || '';
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => (btn.textContent = orig), 1500);
+          });
         });
 
         // 2. Auto-link any DI-XXXX-XXXXX code inside tables or prose directly to didfinder.com/did/<slug>
