@@ -1,0 +1,219 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const pathways = [
+  {
+    id: 'mca',
+    code: 'MCA',
+    name: 'Major Capability Acquisition',
+    authority: 'DoDI 5000.85',
+    horizon: '5–12+ Years · Milestones A / B / C',
+    bestVehicles: ['SOO (TMRR)', 'Phased SOW (EMD)', 'Build-to-Print SOW (FRP)'],
+    pricing: 'CPIF / FPIF (TMRR & EMD) → FFP (LRIP / FRP)',
+    reviews: 'ASR → SRR → SFR → PDR → CDR → TRR → PRR → FCA / PCA',
+    wbsDepth: 'MIL-STD-881F Level 3–4 (Full Commodity Appendix A–K)',
+    dids: ['DI-MGMT-81334D (CWBS)', 'DI-MGMT-81861C (IPMDAR)', 'DI-SESS-81000F (TDP)', 'DI-SAFT-80101D (SSHA)'],
+    guidance: 'Use a 3–5 page SOO during TMRR competitive prototyping to unlock architectural trade space, then transition to a stage-gated SOW or milestone PWS for EMD qualification and a strict configuration-locked Build-to-Print SOW for Full-Rate Production.',
+    templates: [
+      { label: 'Hardware Subsystem Redesign (SOO · SOW · PWS)', href: '/templates/hardware-redesign' },
+      { label: 'System Integration & LRIP (SOW)', href: '/templates/system-integration-lrip' },
+      { label: 'Build-to-Print Manufacturing (SOW)', href: '/templates/build-to-print-manufacturing' },
+    ],
+  },
+  {
+    id: 'mta',
+    code: 'MTA',
+    name: 'Middle Tier of Acquisition (Rapid Prototyping & Rapid Fielding)',
+    authority: 'DoDI 5000.80 · 10 U.S.C. § 3601',
+    horizon: '2–5 Years · Residual Operational Capability',
+    bestVehicles: ['True SOO', 'Milestone PWS'],
+    pricing: 'FPIF / FFP Milestone / OTA Prototype',
+    reviews: 'Tailored PDR / PTA / Operational Demo (Skip Legacy Bureaucracy)',
+    wbsDepth: 'MIL-STD-881F Level 2–3 (Tailored)',
+    dids: ['DI-MGMT-81453C (DAL)', 'DI-SESS-81248B (Open ICD)', 'DI-NDTI-80809B (Test Report)'],
+    guidance: 'MTA is exempt from JCIDS and traditional DoDI 5000.85 milestones. NEVER bog down an MTA contract with a 40-page prescriptive SOW or 35 paper CDRLs—use a crisp 3-page SOO or outcome PWS paired with a Data Accession List (DAL) and Unlimited-Rights Open ICDs.',
+    templates: [
+      { label: 'R&D & Concept Exploration (SOO)', href: '/templates/rd-concept-exploration' },
+      { label: 'Hardware Subsystem Redesign (SOO)', href: '/templates/hardware-redesign?format=soo' },
+    ],
+  },
+  {
+    id: 'swp',
+    code: 'SWP',
+    name: 'Software Acquisition Pathway',
+    authority: 'DoDI 5000.87',
+    horizon: 'Continuous Delivery · MVP ≤ 1 Year',
+    bestVehicles: ['Agile SOO', 'Outcome-Based DevSecOps PWS'],
+    pricing: 'FFP Agile Pods (Capacity-Bounded) / Modular Task Orders',
+    reviews: 'Continuous Sprint Demos · Automated DoD · Continuous ATO (cATO)',
+    wbsDepth: 'MIL-STD-881F Appendix H (Product / Value Stream Oriented)',
+    dids: ['DI-MGMT-82001A (OSCAL RMF/cATO)', 'DI-IPSC-81431A (Living Git ADRs)'],
+    guidance: 'Replace legacy waterfall PDR/CDR and static monthly PDF CDRLs with a contractual Definition of Done (DoD), continuous Git/CI-CD repository ownership, automated DORA/flow metrics, and CycloneDX SBOM delivery.',
+    templates: [
+      { label: 'Agile Software & DevSecOps (SOO · PWS)', href: '/templates/agile-software-devsecops' },
+      { label: 'Data & AI/ML Engineering (PWS)', href: '/templates/ai-ml-engineering' },
+      { label: 'Cybersecurity, RMF ATO & SOC (PWS)', href: '/templates/cybersecurity-rmf-ato' },
+    ],
+  },
+  {
+    id: 'urgent',
+    code: 'UCA',
+    name: 'Urgent Capability Acquisition (JUON / JEON)',
+    authority: 'DoDI 5000.81',
+    horizon: '< 2 Years · Immediate Warfighter Need',
+    bestVehicles: ['Streamlined Outcome PWS', 'Rapid SOO'],
+    pricing: 'FFP / FPIF / Undefinitized Contract Action (UCA)',
+    reviews: 'Rapid Safety Release · Operational Assessment',
+    wbsDepth: 'MIL-STD-881F Level 2 (Lean)',
+    dids: ['DI-SAFT-80101D (Pre-Test Safety Release)', 'DI-NDTI-80809B (Test Data)', 'DI-SESS-81248B (ICD)'],
+    guidance: 'Speed to field is paramount. Strip Section 2.0 to mandatory safety and interface baselines only, enforce 5-business-day Government review clocks, and pair rapid fielding with a follow-on sustainment transition option.',
+    templates: [
+      { label: 'Hardware Subsystem Redesign (PWS)', href: '/templates/hardware-redesign?format=pws' },
+      { label: 'Independent V&V & Certification (SOW)', href: '/templates/independent-vv-testing' },
+    ],
+  },
+  {
+    id: 'services',
+    code: 'SERVICES',
+    name: 'Acquisition of Services (PBSA)',
+    authority: 'DoDI 5000.74 · FAR Subpart 37.6',
+    horizon: 'Base + 4 Option Years (Severable Annual Funds)',
+    bestVehicles: ['Performance Work Statement (PWS) + QASP', 'Non-Personal SETA SOW'],
+    pricing: 'FFP Monthly Recurring / Per-Unit MRO + O&A CLIN',
+    reviews: '30/60/90 Transition Gate · Monthly PRS / CPARS Surveillance',
+    wbsDepth: 'Service-Line / Outcome WBS (Strictly Severable)',
+    dids: ['DI-SESS-80255B (FRACAS)', 'DI-SESS-81974 (DMSMS)', 'DI-MGMT-81991 (PMR)'],
+    guidance: 'FAR 37.6 mandates Performance-Based Services Acquisition (PBSA) as the default. Every PWS must pair measurable Acceptable Quality Levels (AQLs) in a PRS table with a standalone unilateral Government QASP (FAR 46.4). For SETA/A&AS advisory, enforce strict FAR 37.104 Non-Personal Services & FAR 9.5 OCI firewalls.',
+    templates: [
+      { label: 'Depot MRO & Sustainment (PWS)', href: '/templates/depot-mro-sustainment' },
+      { label: 'IT Managed Services & NOC/SOC (PWS)', href: '/templates/it-managed-services' },
+      { label: 'Logistics, Warehousing & 3PL (PWS)', href: '/templates/logistics-3pl-supply-chain' },
+      { label: 'Engineering & Advisory / SETA (SOW)', href: '/templates/engineering-advisory' },
+    ],
+  },
+  {
+    id: 'dbs',
+    code: 'DBS',
+    name: 'Defense Business Systems',
+    authority: 'DoDI 5000.75',
+    horizon: '1–3 Years · ERP / COTS / SaaS Modernization',
+    bestVehicles: ['Milestone Implementation SOW', 'Outcome PWS'],
+    pricing: 'FFP Milestone + Bounded Integration Pool',
+    reviews: 'Business Process Reengineering (BPR) · Fit-Gap · UAT · Cutover',
+    wbsDepth: 'Release / Capability WBS (Level 2–3)',
+    dids: ['DI-MGMT-82001A (RMF/ATO)', 'DI-MGMT-81334D (CWBS)'],
+    guidance: 'Prioritize out-of-the-box COTS configuration over custom code, require 100.0% reconciled mock data migrations before production cutover, and enforce clear Foreground/Background IP boundaries on integration scripts.',
+    templates: [
+      { label: 'Enterprise COTS / SaaS Integration (SOW)', href: '/templates/cots-saas-integration' },
+      { label: 'Training Curriculum & Delivery (PWS)', href: '/templates/training-curriculum-delivery' },
+    ],
+  },
+  {
+    id: 'ota',
+    code: 'OTA',
+    name: 'Other Transaction Authority (Prototype → Follow-On Production)',
+    authority: '10 U.S.C. § 4022',
+    horizon: '6–36 Months · Non-Traditional Defense Contractors',
+    bestVehicles: ['True SOO', 'Commercial-Style Milestone PWS'],
+    pricing: 'Fixed-Price Payable Milestones / Expenditure-Based',
+    reviews: 'Payable Milestone Demonstrations (Zero Legacy FAR Overhead)',
+    wbsDepth: 'Milestone / Deliverable-Oriented (Lightweight)',
+    dids: ['Tailored Commercial Artifacts + Open ICD (No Mandatory DD 1423 Bloat)'],
+    guidance: 'OTAs are not subject to the FAR/DFARS, enabling rapid engagement with non-traditional defense tech startups. Keep the SOO under 4 pages, negotiate custom IP/MOSA open-interface terms directly in the agreement, and include the statutory 10 U.S.C. § 4022(f) follow-on production language upfront.',
+    templates: [
+      { label: 'R&D & Concept Exploration (SOO)', href: '/templates/rd-concept-exploration' },
+      { label: 'Agile Software & DevSecOps (SOO)', href: '/templates/agile-software-devsecops?format=soo' },
+      { label: 'Data & AI/ML Engineering (PWS)', href: '/templates/ai-ml-engineering' },
+    ],
+  },
+];
+---
+
+<DocsLayout
+  title="DoW / DoD Adaptive Acquisition Framework (AAF) Pathways"
+  description="Match your acquisition pathway (MCA, MTA, SWP, Urgent, Services, DBS, or OTA) to the exact right Work Statement vehicle (SOO, PWS, SOW), MIL-STD-881F WBS depth, SE Technical Reviews, and ASSIST DIDs."
+  eyebrow="DoDI 5000.02 · Adaptive Acquisition Framework"
+  wide={true}
+  prev={{ title: 'Overview', href: '/' }}
+  next={{ title: 'DID & CDRL Library (DIDFinder)', href: '/dids' }}
+>
+  <!-- Quick Pathway Jump Pills -->
+  <div class="mb-8 flex flex-wrap gap-2">
+    {pathways.map((p) => (
+      <a
+        href={`#${p.id}`}
+        class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/60 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors"
+      >
+        {p.code}
+      </a>
+    ))}
+  </div>
+
+  <!-- Pathway Cards -->
+  <div class="space-y-6">
+    {pathways.map((p) => (
+      <section
+        id={p.id}
+        class="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/40"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-emerald-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                {p.code}
+              </span>
+              <span class="font-mono text-xs font-medium text-slate-400">{p.authority}</span>
+              <span class="text-slate-300 dark:text-slate-700">·</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">{p.horizon}</span>
+            </div>
+            <h2 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">{p.name}</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            {p.bestVehicles.map((v) => (
+              <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
+                {v}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <p class="mt-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {p.guidance}
+        </p>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+            <div class="font-mono text-[10px] font-semibold uppercase text-slate-400">Contract Pricing</div>
+            <div class="mt-1 font-medium text-slate-800 dark:text-slate-200">{p.pricing}</div>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+            <div class="font-mono text-[10px] font-semibold uppercase text-slate-400">SE Technical Reviews</div>
+            <div class="mt-1 font-medium text-slate-800 dark:text-slate-200">{p.reviews}</div>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+            <div class="font-mono text-[10px] font-semibold uppercase text-slate-400">WBS Depth</div>
+            <div class="mt-1 font-medium text-slate-800 dark:text-slate-200">{p.wbsDepth}</div>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+            <div class="font-mono text-[10px] font-semibold uppercase text-slate-400">Core DIDs / CDRLs</div>
+            <div class="mt-1 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{p.dids.join(' · ')}</div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400 mr-1">Matching Templates:</span>
+          {p.templates.map((t) => (
+            <a
+              href={t.href}
+              class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-400 transition-colors"
+            >
+              <span>{t.label}</span>
+              <span>→</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</DocsLayout>

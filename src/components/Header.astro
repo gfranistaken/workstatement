@@ -68,32 +68,16 @@ function isTabActive(prefixes: string[], label: string) {
       </button>
     </div>
 
-    <!-- Right: Sector Mode Toggle + Theme Toggle -->
+    <!-- Right: DoW / FAR Badge + Theme Toggle -->
     <div class="flex items-center gap-2">
-      <!-- Rosetta Sector Switch -->
-      <div
-        id="sector-toggle"
-        role="group"
-        aria-label="Terminology sector mode"
-        class="hidden sm:inline-flex items-center rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs font-medium dark:border-slate-800 dark:bg-slate-900"
+      <a
+        href="/pathways"
+        class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 hover:border-emerald-500/50 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors"
+        title="DoW / DoD Adaptive Acquisition Framework Pathways"
       >
-        <button
-          type="button"
-          data-sector="gov"
-          class="sector-btn rounded-md px-2.5 py-1 transition-all cursor-pointer"
-          title="Government FAR / DFARS / DoD terminology"
-        >
-          Gov FAR
-        </button>
-        <button
-          type="button"
-          data-sector="comm"
-          class="sector-btn rounded-md px-2.5 py-1 transition-all cursor-pointer"
-          title="Commercial B2B / MSA / ISO terminology"
-        >
-          Commercial
-        </button>
-      </div>
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        <span>DoW · FAR / DFARS</span>
+      </a>
 
       <!-- Mobile search icon -->
       <button

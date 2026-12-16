@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { SIDEBAR_NAV } from '../data/navigation';
 import { ROSETTA_TERMS } from '../data/rosetta';
 import { TAXONOMY } from '../data/taxonomy';
+import { DID_REGISTRY } from '../data/dids';
 
 function extractSnippet(body: string) {
   return body
@@ -34,6 +35,22 @@ export const GET: APIRoute = async () => {
       badge: t.data.format,
       snippet: t.data.description,
       keywords: `${t.data.title} ${t.data.description} ${t.data.category} ${t.data.contractTypes} ${extractSnippet(t.body || '')}`.toLowerCase(),
+    })),
+    {
+      title: 'DoW / DoD Adaptive Acquisition Framework (AAF) Pathways',
+      href: '/pathways',
+      category: 'DoDI 5000.02 Pathways',
+      badge: 'AAF',
+      snippet: 'MCA (5000.85), MTA (5000.80), SWP (5000.87), Urgent Capability (5000.81), Services (5000.74), DBS (5000.75), and OTA (10 U.S.C. 4022).',
+      keywords: 'aaf pathways mca mta swp urgent capability services pbsa dbs ota dodi 5000.02 5000.85 5000.80 5000.87 5000.81 5000.74 5000.75 4022 rapid prototyping'.toLowerCase(),
+    },
+    ...DID_REGISTRY.map((d) => ({
+      title: `${d.did} — ${d.title}`,
+      href: `/dids#${d.did.toLowerCase()}`,
+      category: `DID & CDRL Library · ${d.category}`,
+      badge: 'DID',
+      snippet: d.block16Tailoring,
+      keywords: `${d.did} ${d.title} ${d.category} ${d.pathways.join(' ')} ${d.block16Tailoring} ${d.dataRights} didfinder dd 1423 cdrl`.toLowerCase(),
     })),
     {
       title: 'Atomic Clause Library: Battle-Tested Clauses to Steal',

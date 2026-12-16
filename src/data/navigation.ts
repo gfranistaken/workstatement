@@ -1,7 +1,7 @@
 export interface NavItem {
   title: string;
   href: string;
-  badge?: 'SOO' | 'SOW' | 'PWS' | 'SOO · SOW · PWS' | 'SOO · PWS' | 'TOOL' | 'GUIDE';
+  badge?: 'SOO' | 'SOW' | 'PWS' | 'SOO · SOW · PWS' | 'SOO · PWS' | 'TOOL' | 'GUIDE' | 'AAF' | 'DID';
 }
 
 export interface NavGroup {
@@ -16,29 +16,31 @@ export interface TopTab {
 }
 
 export const TOP_TABS: TopTab[] = [
-  { label: 'Guides', href: '/guides/soo-vs-sow-vs-pws', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns'] },
+  { label: 'Pathways', href: '/pathways', matchPrefix: ['/pathways'] },
+  { label: 'Guides', href: '/guides/soo-vs-sow-vs-pws', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta'] },
   { label: 'Templates', href: '/templates', matchPrefix: ['/templates'] },
-  { label: 'WBS & Data', href: '/guides/wbs-golden-thread', matchPrefix: ['/guides/wbs-golden-thread', '/guides/data-ip-rights'] },
-  { label: 'Rosetta Stone', href: '/rosetta', matchPrefix: ['/rosetta'] },
+  { label: 'DIDs & CDRLs', href: '/dids', matchPrefix: ['/dids'] },
   { label: 'Studio & Linter', href: '/builder', matchPrefix: ['/builder'] },
 ];
 
 export const SIDEBAR_NAV: NavGroup[] = [
   {
-    title: 'Getting Started',
+    title: 'DoW / DoD Acquisition Core',
     items: [
       { title: 'Overview', href: '/' },
+      { title: 'AAF Pathways (MCA · MTA · SWP)', href: '/pathways', badge: 'AAF' },
+      { title: 'DID & CDRL Library (DIDFinder)', href: '/dids', badge: 'DID' },
       { title: '60-Second Format Selector', href: '/guides/format-selector', badge: 'TOOL' },
       { title: 'Project Domain Map (16/16)', href: '/taxonomy' },
-      { title: 'Gov ↔ Commercial Rosetta Stone', href: '/rosetta' },
+      { title: 'Dual-Use / Commercial Rosetta', href: '/rosetta' },
     ],
   },
   {
     title: 'Practitioner Master Guides',
     items: [
       { title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws', badge: 'GUIDE' },
-      { title: 'WBS & The Golden Thread', href: '/guides/wbs-golden-thread', badge: 'GUIDE' },
-      { title: 'Data Requirements & IP Rights', href: '/guides/data-ip-rights', badge: 'GUIDE' },
+      { title: 'WBS & The Golden Thread (881F)', href: '/guides/wbs-golden-thread', badge: 'GUIDE' },
+      { title: 'Data Rights, CDRLs & GRID', href: '/guides/data-ip-rights', badge: 'GUIDE' },
       { title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook', badge: 'GUIDE' },
       { title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist', badge: 'GUIDE' },
       { title: 'Atomic Clause Library', href: '/clauses', badge: 'GUIDE' },
@@ -46,7 +48,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     ],
   },
   {
-    title: 'Templates · Hardware',
+    title: 'Templates · Hardware & Systems',
     items: [
       { title: 'Browse All 16 Templates', href: '/templates' },
       { title: 'R&D & Concept Exploration', href: '/templates/rd-concept-exploration', badge: 'SOO' },
@@ -56,32 +58,32 @@ export const SIDEBAR_NAV: NavGroup[] = [
     ],
   },
   {
-    title: 'Templates · Software & AI',
+    title: 'Templates · Software, AI & Cyber',
     items: [
       { title: 'Agile Software & DevSecOps', href: '/templates/agile-software-devsecops', badge: 'SOO · PWS' },
-      { title: 'Enterprise COTS / SaaS Integration', href: '/templates/cots-saas-integration', badge: 'SOW' },
+      { title: 'Enterprise COTS / DBS Integration', href: '/templates/cots-saas-integration', badge: 'SOW' },
       { title: 'Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'PWS' },
       { title: 'Cybersecurity, RMF ATO & SOC', href: '/templates/cybersecurity-rmf-ato', badge: 'PWS' },
     ],
   },
   {
-    title: 'Templates · Operations & Services',
+    title: 'Templates · Sustainment & Services',
     items: [
-      { title: 'Depot MRO & Sustainment', href: '/templates/depot-mro-sustainment', badge: 'PWS' },
+      { title: 'Depot MRO & Sustainment (PBL)', href: '/templates/depot-mro-sustainment', badge: 'PWS' },
       { title: 'IT Managed Services & NOC/SOC', href: '/templates/it-managed-services', badge: 'PWS' },
       { title: 'Logistics, Warehousing & 3PL', href: '/templates/logistics-3pl-supply-chain', badge: 'PWS' },
       { title: 'Engineering & Advisory (SETA)', href: '/templates/engineering-advisory', badge: 'SOW' },
       { title: 'Independent V&V & Certification', href: '/templates/independent-vv-testing', badge: 'SOW' },
       { title: 'Training Curriculum & Delivery', href: '/templates/training-curriculum-delivery', badge: 'PWS' },
       { title: 'A-E Design & Environmental', href: '/templates/ae-design-environmental', badge: 'SOW' },
-      { title: 'Design-Build Facility Mod', href: '/templates/design-build-facility', badge: 'SOW' },
+      { title: 'Design-Build Facility (MILCON)', href: '/templates/design-build-facility', badge: 'SOW' },
     ],
   },
   {
     title: 'Interactive Tools',
     items: [
-      { title: 'Golden-Thread Builder', href: '/builder', badge: 'TOOL' },
-      { title: 'Red-Team Auditor (.docx)', href: '/builder#linter', badge: 'TOOL' },
+      { title: 'Golden-Thread Builder (.docx)', href: '/builder', badge: 'TOOL' },
+      { title: 'Red-Team Auditor (WS-LINT)', href: '/builder#linter', badge: 'TOOL' },
       { title: 'Bidder RFP Shredder', href: '/builder#shredder', badge: 'TOOL' },
     ],
   },
