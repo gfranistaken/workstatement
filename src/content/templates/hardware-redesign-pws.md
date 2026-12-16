@@ -64,7 +64,7 @@ Performance is structured across three outcome-gated phases. Exercise of Option 
 
 ### 2.0 Mandatory Compliance & Interface Baselines
 
-While the Contractor retains flexibility to select internal engineering processes and best commercial practices, the delivered subsystem design, test evidence, and data artifacts shall strictly satisfy the external boundary specifications and statutory/safety standards listed in **Section 2.1 through Section 2.3 of the Program Baseline** ([SPEC-SYS-001], [SPEC-SUB-002], [ICD-SUB-003], [MIL-STD-882E / ISO 14971], [SAE AS5553D], and [NIST SP 800-171 / ISO 27001]). Where commercial equivalents are proposed in lieu of defense standards, the Contractor shall demonstrate equivalency at Phase 1 kickoff.
+While the Contractor retains flexibility to select internal engineering processes and best commercial practices, the delivered subsystem design, digital artifacts, test evidence, and data rights shall strictly satisfy the external boundary specifications and statutory/safety standards in **Section 2.1 through Section 2.4 of the Program Baseline** ([SPEC-SYS-001], [SPEC-SUB-002], [ICD-SUB-003], `10 U.S.C. § 4401` MOSA, `DoDI 5000.97` Digital Engineering ASoT, `DoW Manual 5000.103` DT&E, [MIL-STD-882E / ISO 14971], [SAE AS5553D], and [NIST SP 800-171 / DFARS 252.204-7012]). Where commercial equivalents are proposed in lieu of defense standards, the Contractor shall demonstrate equivalency at Phase 1 kickoff.
 
 ### 3.0 Performance Requirements (Outcome-Driven Work Elements)
 
@@ -106,17 +106,19 @@ While the Contractor retains flexibility to select internal engineering processe
 
 - Complete Functional Configuration Audit (FCA) and Physical Configuration Audit (PCA) confirming ≥99% drawing-to-hardware dimensional/BOM accuracy (DLV-01, DLV-18) with **100% closure of all audit discrepancies** prior to final milestone acceptance, alongside delivery of the final Product Support & Maintainability Analysis (DLV-16).
 
-#### 3.2 Systems Engineering & Configuration Integrity Outcomes (WBS 1.1.2)
+#### 3.2 Systems Engineering, MOSA, Digital Engineering & Configuration Outcomes (WBS 1.1.2)
 
-- **Required Result:** Maintain unbroken requirements traceability, counterfeit-free component selection, and strict configuration baseline integrity from initial allocation through final TDP delivery (DLV-09, DLV-10).
+- **Required Result:** Deliver a modular open architecture (`10 U.S.C. § 4401`), authoritative digital engineering thread (`DoDI 5000.97`), unbroken requirements traceability, counterfeit-free component selection, and disciplined Request for Action (RFA) & configuration baseline integrity from initial allocation through final TDP delivery (DLV-09A–E, DLV-10).
 
 - **Performance Standards:**
 
-- Maintain **100% bi-directional traceability** in the Requirements Verification Traceability Matrix (DLV-10) linking every parent requirement in [SPEC-SUB-002] and [ICD-SUB-003] to design elements and objective verification evidence—with **zero (**0**) orphan or unverified requirements** at FCA.
+- **MOSA & Unlimited-Rights Interfaces:** Partition subsystem modules along open consensus standards documented in the OSMP (DLV-09B) and deliver external Form-Fit-Function boundaries in the ICD (DLV-03) with **100% Unlimited Rights** (`DFARS 252.227-7013`) and zero undisclosed proprietary lock-in.
 
-- Enforce strict baseline configuration control: **100% of post-baseline changes** impacting form, fit, function, safety, cost, or schedule are submitted via formal Engineering Change Proposal (ECP) or Request for Variance (RFV) for Buyer Configuration Control Board (CCB) approval prior to implementation.
+- **Digital Engineering ASoT & Traceability:** Maintain continuous Buyer read-only access to the authoritative Digital System Model (DLV-09D) and **100% bi-directional traceability** in the Requirements Verification Traceability Matrix (DLV-10) linking every parent requirement in [SPEC-SUB-002] and [ICD-SUB-003] to design elements and objective verification evidence—with **zero (0) orphan or unverified requirements** at FCA.
 
-- Achieve **zero (**0**) counterfeit electronic or mechanical parts** in delivered prototypes or qualification units per [SAE AS5553D].
+- **Technical Review Packages & RFA Closure:** Deliver Technical Review Presentation Packages (TRPP, `DI-SESS-82168`, DLV-04A) ≥10 business days prior to PDR, PTA, CDR, TRR, and PRR. Adjudicate **100% of Critical (Severity-1) RFAs** within 5 business days (zero open Critical RFAs at gate exit) and **Major (Severity-2) RFAs** within 10 business days, closed only upon Government Review Chair written concurrence in Meeting Minutes (`DI-ADMN-81250C`, DLV-04C).
+
+- **Configuration Control & Counterfeit Prevention:** Enforce strict baseline configuration control: **100% of post-baseline Class I changes** impacting form, fit, function, safety, interfaces, cost, or schedule are submitted via formal Engineering Change Proposal (`DI-SESS-80639E`) or Request for Variance (`DI-SESS-80640E`) for Buyer CCB approval prior to implementation. Achieve **zero (0) counterfeit electronic or mechanical parts** per [SAE AS5553D].
 
 #### 3.3 Test & Verification Validity Outcomes (WBS 1.1.3)
 
@@ -124,11 +126,11 @@ While the Contractor retains flexibility to select internal engineering processe
 
 - **Performance Standards:**
 
-- **100% of formal developmental and qualification tests** are executed using calibrated instrumentation (traceable to NIST or equivalent national standards) under Buyer-approved Test Plans and Procedures (DLV-11, DLV-12).
+- **100% of formal developmental and qualification tests** (`DoW Manual 5000.103`) are executed using NIST-traceable calibrated instrumentation under Buyer-approved Test Plans (`DI-NDTI-80566A`, DLV-11) and Test Procedures (`DI-NDTI-80603A`, DLV-12). Where Modeling & Simulation (M&S) is credited for verification, deliver an empirically correlated **M&S V&V Report (`DI-MSSM-81752`, DLV-13B)**.
 
 - Provide Buyer and independent test representatives ≥10 business days advance notice and unobstructed witness access (on-site or live virtual telemetry/video) for **100% of formal qualification and gate-verification tests**.
 
-- Deliver accurate Test/Inspection Reports (DLV-13) requiring no more than one (1) revision cycle to resolve Buyer technical comments.
+- Deliver accurate **Test/Inspection Reports (`DI-NDTI-80809B`, DLV-13)** with raw unedited `.csv`/`.parquet` telemetry (and Cyber DT&E findings for firmware-enabled units) within 10 business days of test completion, requiring no more than one (1) revision cycle to resolve Buyer technical comments.
 
 #### 3.4 Program Governance, Schedule & Cost Transparency Outcomes (WBS 1.1.4)
 
@@ -138,7 +140,7 @@ While the Contractor retains flexibility to select internal engineering processe
 
 - **Deliverable Timeliness & First-Time Quality:** Deliver ≥95% of all scheduled CDRL/SDRL data items on or before contractual due dates, achieving ≥90% first-time Buyer acceptance (requiring zero or minor administrative revisions only).
 
-- **Schedule Predictability:** Maintain an accurate, logic-linked critical-path IMS (DLV-08) synced with the CWBS (DLV-06) and IMP (DLV-07). Major gate reviews (PDR, PTA, CDR, FCA/PCA) shall occur within ≤10 business days of the baseline schedule unless excused by Buyer-caused delay. Any critical-path variance exceeding 10 business days shall include an actionable schedule recovery plan within 5 business days.
+- **Schedule Predictability & Governance Transparency:** Maintain an accurate, logic-linked critical-path IMS delivered monthly in native `.mpp`/`.xml` format (`DI-MGMT-81861D`, tailored IPMDAR, DLV-08) synced with the MIL-STD-881F CWBS (`DI-MGMT-81334D`, DLV-06) and IMP (DLV-07). Deliver Meeting Agendas (`DI-ADMN-81249C`, DLV-04B) ≥5 business days prior and Meeting Minutes / Action Item Logs (`DI-ADMN-81250C`, DLV-04C) ≤5 business days after each formal review or TIM. Major gate reviews (PDR, PTA, CDR, FCA/PCA) shall occur within ≤10 business days of the baseline schedule unless excused by Buyer-caused delay. Any critical-path variance exceeding 10 business days shall include an actionable schedule recovery plan within 5 business days.
 
 - **Financial & Risk Transparency:** Submit monthly Cost/Funds Status Reports (DLV-05) with ≥98% invoicing accuracy and maintain a live Risk Register (DLV-20) where **100% of High/Critical risks** have active mitigation plans, assigned owners, and tracked burn-down milestones reviewed with the Buyer at agreed governance touchpoints (DLV-04, DLV-19).
 

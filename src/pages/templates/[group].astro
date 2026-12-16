@@ -151,15 +151,20 @@ const didLookup = DID_REGISTRY.map((d) => ({
 
       // Contextual mapping from section heading keywords -> logical DIDs to consider inline
       const sectionRules = [
+        { re: /technical review|rfa|design review|pdr|cdr|trr|prr/i, dids: ['DI-SESS-82168', 'DI-ADMN-81249C', 'DI-ADMN-81250C'] },
+        { re: /mosa|modular open|open systems|key interface/i, dids: ['DI-MGMT-82099A', 'DI-SESS-81248B'] },
+        { re: /digital engineering|authoritative source|asot|mbse|digital thread|digital model/i, dids: ['DI-SESS-82538', 'DI-SESS-82364', 'DI-MGMT-81453C'] },
         { re: /preliminary design|product design|architecture|tdp|design-build|a-e design|phased.*design/i, dids: ['DI-SESS-81000F', 'DI-SESS-81248B', 'DI-SESS-82168'] },
-        { re: /prototype|integration|qualification|test|t&e|iv&v|verification|commissioning|evaluation/i, dids: ['DI-NDTI-80566A', 'DI-NDTI-80809B'] },
-        { re: /first article|fai|fat|manufacturing readiness|full-rate production|spc|lot acceptance/i, dids: ['DI-NDTI-82326', 'DI-SESS-81974', 'DI-QCIC-81722'] },
-        { re: /configuration|fca|pca|baseline.*lock|variance/i, dids: ['DI-SESS-80858D', 'DI-SESS-81022E'] },
-        { re: /systems engineering|technical.*objectives|requirements engineering/i, dids: ['DI-SESS-81785B', 'DI-SESS-81248B'] },
-        { re: /system safety|hazard|environmental/i, dids: ['DI-SAFT-80101D'] },
+        { re: /modeling|simulation|m&s/i, dids: ['DI-MSSM-81752', 'DI-NDTI-80809B'] },
+        { re: /prototype|integration|qualification|test|t&e|dt&e|iv&v|verification|commissioning|evaluation/i, dids: ['DI-NDTI-80566A', 'DI-NDTI-80603A', 'DI-NDTI-80809B'] },
+        { re: /producibility|manufacturability|first article|fai|fat|manufacturing readiness|full-rate production|spc|lot acceptance/i, dids: ['DI-SESS-81974', 'DI-NDTI-82326', 'DI-QCIC-81722'] },
+        { re: /configuration|ecp|rfv|fca|pca|baseline.*lock|variance/i, dids: ['DI-SESS-80858D', 'DI-SESS-80639E', 'DI-SESS-81022E'] },
+        { re: /systems engineering|technical.*objectives|requirements engineering/i, dids: ['DI-SESS-81785B', 'DI-MGMT-82099A', 'DI-SESS-82538'] },
+        { re: /system safety|hazard|environmental/i, dids: ['DI-SAFT-80101D', 'DI-SAFT-80102D'] },
         { re: /cyber|rmf|ato|security|devsecops|vulnerability|penetration|soc/i, dids: ['DI-MGMT-82001A', 'DI-MGMT-82002B'] },
         { re: /agile|software|backlog|mvp|platform configuration|api/i, dids: ['DI-IPSC-81427B', 'DI-IPSC-81431A', 'DI-MGMT-81453C'] },
-        { re: /program management|schedule|ims|risk|governance|flow metrics|analytics/i, dids: ['DI-MGMT-81334D', 'DI-MGMT-81861D', 'DI-MGMT-81991', 'DI-ADMN-81373'] },
+        { re: /tim|meeting|agenda|minutes|governance cadence/i, dids: ['DI-ADMN-81249C', 'DI-ADMN-81250C', 'DI-ADMN-81373', 'DI-ADMN-81308A'] },
+        { re: /program management|schedule|ims|risk|governance|flow metrics|analytics/i, dids: ['DI-MGMT-81334D', 'DI-MGMT-81861D', 'DI-ADMN-81249C', 'DI-ADMN-81250C'] },
         { re: /data.*rights|ip|deliverables|data management|repository|cdrl/i, dids: ['DI-MGMT-81453C'] },
         { re: /dmsms|obsolescence|spares|provisioning|supply chain|inventory/i, dids: ['DI-MGMT-82273', 'DI-PSSS-82301'] },
         { re: /fracas|failure|reliability|problem management/i, dids: ['DI-SESS-80255B'] },
@@ -190,7 +195,7 @@ const didLookup = DID_REGISTRY.map((d) => ({
           if (matched.size === 0) return;
 
           const items = Array.from(matched)
-            .slice(0, 3)
+            .slice(0, 4)
             .map((id) => didMap.get(id))
             .filter(Boolean);
           if (items.length === 0) return;
@@ -219,7 +224,7 @@ const didLookup = DID_REGISTRY.map((d) => ({
           box.innerHTML =
             `<div class="flex items-center justify-between gap-2 text-[11px]">` +
             `<span class="font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Consider for This Section · CDRL / DID Language</span>` +
-            `<a href="/dids" class="font-mono text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400">All 26 DIDs →</a>` +
+            `<a href="/dids" class="font-mono text-[10px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400">All ${didLookup.length} DIDs →</a>` +
             `</div>` +
             `<div class="space-y-2">` +
             items
