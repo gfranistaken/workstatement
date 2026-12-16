@@ -3,42 +3,42 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 
 const flagshipCards = [
   {
-    code: '1.2',
+    domain: 'Hardware Engineering',
     title: 'Hardware Subsystem Redesign',
     formats: ['SOO', 'SOW', 'PWS'],
     desc: 'Form-Fit-Function obsolescence redesign with stage-gate CLIN options, MIL-STD-881F WBS, and full CDRL/PRS matrices.',
     href: '/templates/hardware-redesign',
   },
   {
-    code: '2.1',
+    domain: 'Software & DevSecOps',
     title: 'Agile Software & DevSecOps',
     formats: ['SOO', 'PWS'],
     desc: 'Cloud-native delivery with contractual Definition of Done, living Git/CI-CD deliverables, and DORA flow metrics.',
     href: '/templates/agile-software-devsecops',
   },
   {
-    code: '2.3',
+    domain: 'Data & AI/ML',
     title: 'Data & AI/ML Engineering',
     formats: ['PWS'],
     desc: 'Golden Evaluation Sets, grounding thresholds, adversarial red-teaming, Model Cards, and zero-external-training IP clauses.',
     href: '/templates/ai-ml-engineering',
   },
   {
-    code: '3.1',
+    domain: 'Sustainment & MRO',
     title: 'Depot MRO & Sustainment',
     formats: ['PWS'],
     desc: 'Asset induction, BER / Over-and-Above governance, DMSMS spares buffering, FRACAS, and Turnaround Time SLAs.',
     href: '/templates/depot-mro-sustainment',
   },
   {
-    code: '3.2',
+    domain: 'IT & Cloud Ops',
     title: 'IT Managed Services & NOC/SOC',
     formats: ['PWS'],
     desc: '30/60/90-day transition-in, Tier 1–3 Service Desk, Priority P1–P4 response matrix, and Fee-at-Risk service credits.',
     href: '/templates/it-managed-services',
   },
   {
-    code: '1.4',
+    domain: 'Manufacturing',
     title: 'Build-to-Print Manufacturing',
     formats: ['SOW'],
     desc: 'Strict configuration lock, zero unauthorized variances, AS9102 First Article Inspection (FAI/FAT), SPC, and LAT.',
@@ -232,7 +232,7 @@ function fmtClass(fmt: string) {
         >
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs font-semibold text-slate-400">Archetype {card.code}</span>
+              <span class="text-xs font-medium text-slate-400">{card.domain}</span>
               <div class="flex items-center gap-1">
                 {card.formats.map((f) => (
                   <span class:list={['rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold', fmtClass(f)]}>

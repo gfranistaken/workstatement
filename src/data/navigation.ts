@@ -29,7 +29,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     items: [
       { title: 'Overview', href: '/' },
       { title: '60-Second Format Selector', href: '/guides/format-selector', badge: 'TOOL' },
-      { title: 'Master Project Taxonomy', href: '/taxonomy' },
+      { title: 'Project Domain Map', href: '/taxonomy' },
       { title: 'Gov ↔ Commercial Rosetta Stone', href: '/rosetta' },
     ],
   },
@@ -43,17 +43,27 @@ export const SIDEBAR_NAV: NavGroup[] = [
     ],
   },
   {
-    title: 'Template Library',
+    title: 'Templates · Hardware',
     items: [
       { title: 'Browse All Templates', href: '/templates' },
-      { title: '1.2 Hardware Redesign', href: '/templates/hardware-redesign', badge: 'SOO · SOW · PWS' },
-      { title: '1.4 Build-to-Print Manufacturing', href: '/templates/build-to-print-manufacturing', badge: 'SOW' },
-      { title: '2.1 Agile Software & DevSecOps', href: '/templates/agile-software-devsecops', badge: 'SOO · PWS' },
-      { title: '2.3 Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'PWS' },
-      { title: '3.1 Depot MRO & Sustainment', href: '/templates/depot-mro-sustainment', badge: 'PWS' },
-      { title: '3.2 IT Managed Services & NOC/SOC', href: '/templates/it-managed-services', badge: 'PWS' },
-      { title: '4.1 Engineering & Advisory (SETA)', href: '/templates/engineering-advisory', badge: 'SOW' },
-      { title: '5.2 Design-Build Facility Mod', href: '/templates/design-build-facility', badge: 'SOW' },
+      { title: 'Hardware Subsystem Redesign', href: '/templates/hardware-redesign', badge: 'SOO · SOW · PWS' },
+      { title: 'Build-to-Print Manufacturing', href: '/templates/build-to-print-manufacturing', badge: 'SOW' },
+    ],
+  },
+  {
+    title: 'Templates · Software & AI',
+    items: [
+      { title: 'Agile Software & DevSecOps', href: '/templates/agile-software-devsecops', badge: 'SOO · PWS' },
+      { title: 'Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'PWS' },
+    ],
+  },
+  {
+    title: 'Templates · Operations & Services',
+    items: [
+      { title: 'Depot MRO & Sustainment', href: '/templates/depot-mro-sustainment', badge: 'PWS' },
+      { title: 'IT Managed Services & NOC/SOC', href: '/templates/it-managed-services', badge: 'PWS' },
+      { title: 'Engineering & Advisory (SETA)', href: '/templates/engineering-advisory', badge: 'SOW' },
+      { title: 'Design-Build Facility Mod', href: '/templates/design-build-facility', badge: 'SOW' },
     ],
   },
   {

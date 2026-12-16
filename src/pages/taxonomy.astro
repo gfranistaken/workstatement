@@ -10,9 +10,9 @@ function fmtBadge(fmt: string) {
 ---
 
 <DocsLayout
-  title="Master Project Archetype Taxonomy"
-  description="WorkStatement.com organizes work statements across 5 domain categories and 16 lifecycle archetypes—each mapped to Government (FAR/DoD) and Commercial (B2B) contexts and optimal contractual vehicles."
-  eyebrow="Architecture & Catalog"
+  title="Project Domain Map"
+  description="WorkStatement.com organizes work statements across 5 domain categories and 16 lifecycle project types—each mapped to Government (FAR/DoD) and Commercial (B2B) contexts and optimal contractual vehicles."
+  eyebrow="Domain Architecture & Roadmap"
   wide={true}
   prev={{ title: '60-Second Format Selector', href: '/guides/format-selector' }}
   next={{ title: 'Gov ↔ Commercial Rosetta Stone', href: '/rosetta' }}
@@ -35,8 +35,8 @@ function fmtBadge(fmt: string) {
             <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
               <div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    Archetype {arch.code}
+                  <span class="text-xs font-medium text-slate-400">
+                    {cat.title.split('&')[0].trim()}
                   </span>
                   <div class="flex items-center gap-1">
                     {arch.bestFormats.map((f) => (

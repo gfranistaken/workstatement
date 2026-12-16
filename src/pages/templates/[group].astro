@@ -26,14 +26,14 @@ const renderedItems = await Promise.all(
 );
 
 const primary = items[0];
-const displayTitle = primary.data.shortTitle.replace(/\s*\((SOO|SOW|PWS)\)$/, '');
+const displayTitle = primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, '');
 const defaultHeadings = renderedItems[0].headings;
 ---
 
 <DocsLayout
   title={displayTitle}
   description={primary.data.description}
-  eyebrow={`Archetype ${primary.data.archetypeCode} · ${primary.data.category}`}
+  eyebrow={`Template · ${primary.data.category}`}
   headings={items.length === 1 ? defaultHeadings : []}
   wide={items.length > 1}
   prev={{ title: 'Template Library', href: '/templates' }}
