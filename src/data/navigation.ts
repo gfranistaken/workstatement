@@ -17,7 +17,7 @@ export interface TopTab {
 
 export const TOP_TABS: TopTab[] = [
   { label: 'Pathways', href: '/pathways', matchPrefix: ['/pathways'] },
-  { label: 'Guides', href: '/guides', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta', '/wbs-881f'] },
+  { label: 'Guides', href: '/guides', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta', '/wbs-881f', '/engineering'] },
   { label: 'Templates', href: '/templates', matchPrefix: ['/templates'] },
   { label: 'DIDs & CDRLs', href: '/dids', matchPrefix: ['/dids'] },
   { label: 'Studio & Linter', href: '/builder', matchPrefix: ['/builder'] },
@@ -29,6 +29,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     items: [
       { title: 'Overview', href: '/' },
       { title: 'AAF Pathways (MCA · MTA · SWP)', href: '/pathways', badge: 'AAF' },
+      { title: 'DoW Engineering Hub (12 Guides)', href: '/engineering', badge: 'GUIDE' },
       { title: 'MIL-STD-881F WBS × DID Overlay', href: '/wbs-881f', badge: 'TOOL' },
       { title: 'DID & CDRL Library (DIDFinder)', href: '/dids', badge: 'DID' },
       { title: '60-Second Format Selector', href: '/guides/format-selector', badge: 'TOOL' },

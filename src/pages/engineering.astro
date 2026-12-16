@@ -1,0 +1,158 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { ENGINEERING_REFERENCES } from '../data/engineering-standards';
+import { DID_REGISTRY } from '../data/dids';
+
+const didMap = new Map(DID_REGISTRY.map((d) => [d.did, d]));
+const categories = ['All', 'Systems & Digital Eng', 'T&E & M&S', 'Software & Cyber', 'AI & Autonomy', 'Manufacturing'] as const;
+---
+
+<DocsLayout
+  title="DoW / DoD Engineering Reference Hub"
+  description="Practical SOW & PWS translation of 12 authoritative DoW/DoD engineering directives, manuals, and guidebooks — mapped directly to enforceable clauses, verified DIDFinder.com DIDs, and templates."
+  eyebrow="DoW Engineering × Contracting"
+  prev={{ title: 'DID & CDRL Library', href: '/dids' }}
+  next={{ title: 'Template Library', href: '/templates' }}
+>
+  <p class="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+    Good work statements never dump whole directives or 200-page guidebooks into Section 2.0 ("kitchen-sink citation"). Instead, extract the specific engineering mechanics that protect your program — MOSA interfaces, ASoT repositories, RFA closure rules, timed Cyber DT&amp;E SLAs, M&amp;S correlation, or Gage R&amp;R — and wire them directly into Section 3.0 and tailored DD Form 1423 CDRLs.
+  </p>
+
+  <!-- Anti-Kitchen-Sink Warning Callout -->
+  <div class="not-prose my-6 rounded-xl border border-amber-500/30 bg-amber-50/60 p-4 text-xs text-slate-700 dark:border-amber-800/60 dark:bg-amber-950/25 dark:text-slate-300">
+    <div class="flex items-start gap-2.5">
+      <span class="mt-0.5 rounded bg-amber-600 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white">Tailoring Rule</span>
+      <p class="leading-relaxed">
+        <strong>Directives &amp; Manuals</strong> (e.g., <code class="font-mono">DoDI 5000.88</code>, <code class="font-mono">DoDI 5000.97</code>, <code class="font-mono">DoW Manual 5000.103</code>) bind Government program offices and must be translated into explicit contractor tasks in §3.0. <strong>Engineering Guidebooks</strong> are <em>non-binding practitioner guidance</em> — never require a contractor to "comply with the entire Guidebook."
+      </p>
+    </div>
+  </div>
+
+  <!-- Category Filter Pills -->
+  <div class="not-prose mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter engineering references">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        data-eng-filter={cat}
+        class:list={[
+          'eng-filter-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
+          idx === 0
+            ? 'border-emerald-500/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800',
+        ]}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <!-- Reference Cards Grid -->
+  <div class="not-prose space-y-4">
+    {ENGINEERING_REFERENCES.map((ref) => (
+      <section
+        id={ref.id}
+        data-eng-card
+        data-eng-category={ref.category}
+        class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs transition-colors dark:border-slate-800 dark:bg-slate-900/50"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-emerald-600">
+                {ref.code}
+              </span>
+              <span
+                class:list={[
+                  'rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold',
+                  ref.authority === 'Directive / Manual'
+                    ? 'border-amber-300/80 bg-amber-50 text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-300'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300',
+                ]}
+              >
+                {ref.authority}
+              </span>
+              <span class="font-mono text-[11px] text-slate-400">{ref.date}</span>
+            </div>
+            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{ref.title}</h2>
+          </div>
+          <span class="rounded-md bg-emerald-50 px-2 py-1 font-mono text-[10.5px] font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+            {ref.category}
+          </span>
+        </div>
+
+        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{ref.summary}</p>
+
+        <!-- Concrete SOW/PWS Mechanics -->
+        <div class="mt-3.5 rounded-lg border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#0b0f14]/60">
+          <div class="mb-2 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            What to Translate Into §3.0 Clauses
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
+            {ref.whatToPutInSow.map((item) => (
+              <li class="leading-relaxed">{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- DIDs & Applied Templates Footer -->
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-[10.5px] font-semibold uppercase text-slate-400 mr-1">Consider DIDs:</span>
+            {ref.considerDids.map((code) => {
+              const entry = didMap.get(code);
+              const url = entry ? entry.didfinderUrl : `https://didfinder.com/did/${code.toLowerCase()}`;
+              return (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={entry ? `${code} — ${entry.title}` : code}
+                  class="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-50/60 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50 transition-colors"
+                >
+                  <span>{code}</span>
+                  <span class="opacity-70">↗</span>
+                </a>
+              );
+            })}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[10.5px] font-semibold uppercase text-slate-400">Wired Into:</span>
+            {ref.appliedTemplates.map((tpl) => (
+              <a
+                href={tpl.href}
+                class="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              >
+                {tpl.label} →
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script>
+    (() => {
+      const btns = document.querySelectorAll('.eng-filter-btn');
+      const cards = document.querySelectorAll('[data-eng-card]');
+      const activeCls = ['border-emerald-500/60', 'bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-950/60', 'dark:text-emerald-300'];
+      const idleCls = ['border-slate-200', 'bg-white', 'text-slate-600', 'hover:bg-slate-50', 'dark:border-slate-800', 'dark:bg-slate-900', 'dark:text-slate-400', 'dark:hover:bg-slate-800'];
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-eng-filter');
+          btns.forEach((b) => {
+            const on = b === btn;
+            activeCls.forEach((c) => b.classList.toggle(c, on));
+            idleCls.forEach((c) => b.classList.toggle(c, !on));
+          });
+          cards.forEach((card) => {
+            const match = cat === 'All' || card.getAttribute('data-eng-category') === cat;
+            (card as HTMLElement).style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</DocsLayout>

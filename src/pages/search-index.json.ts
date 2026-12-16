@@ -4,6 +4,7 @@ import { SIDEBAR_NAV } from '../data/navigation';
 import { ROSETTA_TERMS } from '../data/rosetta';
 import { TAXONOMY } from '../data/taxonomy';
 import { DID_REGISTRY } from '../data/dids';
+import { ENGINEERING_REFERENCES } from '../data/engineering-standards';
 
 function extractSnippet(body: string) {
   return body
@@ -52,6 +53,14 @@ export const GET: APIRoute = async () => {
       snippet: 'MCA (5000.85), MTA (5000.80), SWP (5000.87), Urgent Capability (5000.81), Services (5000.74), DBS (5000.75), and OTA (10 U.S.C. 4022).',
       keywords: 'aaf pathways mca mta swp urgent capability services pbsa dbs ota dodi 5000.02 5000.85 5000.80 5000.87 5000.81 5000.74 5000.75 4022 rapid prototyping'.toLowerCase(),
     },
+    ...ENGINEERING_REFERENCES.map((r) => ({
+      title: `${r.code} — ${r.title}`,
+      href: `/engineering#${r.id}`,
+      category: `DoW Engineering Hub · ${r.category}`,
+      badge: 'GUIDE',
+      snippet: r.summary,
+      keywords: `${r.code} ${r.title} ${r.category} ${r.summary} ${r.whatToPutInSow.join(' ')} ${r.considerDids.join(' ')}`.toLowerCase(),
+    })),
     ...DID_REGISTRY.map((d) => ({
       title: `${d.did} — ${d.title}`,
       href: `/dids#${d.did.toLowerCase()}`,
