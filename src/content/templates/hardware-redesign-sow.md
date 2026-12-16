@@ -14,8 +14,6 @@ hasPrs: false
 order: 2
 ---
 
-- **Archetype:** 1.2 Hardware Subsystem Redesign & Phased Prototyping (Form-Fit-Function Replacement)
-
 - **Improvements Over Raw Reference File:**
 
 - Completely scrubbed of CUI, weapon-system nomenclature, NSNs, and facility names.

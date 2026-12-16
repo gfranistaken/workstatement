@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import { DID_REGISTRY, TEMPLATE_RECOMMENDED_CDRLS } from '../../data/dids';
+import { DID_REGISTRY } from '../../data/dids';
 
 export async function getStaticPaths() {
   const allTemplates = await getCollection('templates');
@@ -30,8 +30,13 @@ const primary = items[0];
 const displayTitle = primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, '');
 const defaultHeadings = renderedItems[0].headings;
 
-const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
-const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
+// Compact DID lookup for inline section pills & table auto-linking
+const didLookup = DID_REGISTRY.map((d) => ({
+  did: d.did,
+  title: d.title,
+  url: d.didfinderUrl,
+  tip: d.block16Tailoring,
+}));
 ---
 
 <DocsLayout
@@ -73,7 +78,7 @@ const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
       data-tab-panel={item.id}
       class:list={[idx === 0 ? 'block' : 'hidden']}
     >
-      <!-- Practitioner Download & Metadata Toolbar (Synced to Gov FAR / Commercial Sector Toggle) -->
+      <!-- Practitioner Download & Metadata Toolbar -->
       <div class="mb-8 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -82,26 +87,18 @@ const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
               <strong class="font-mono text-slate-900 dark:text-white">{item.data.format}</strong>
             </div>
             <div>
-              <span class="text-slate-400">Edition:</span>{' '}
-              <strong
-                class="font-mono text-emerald-700 dark:text-emerald-400"
-                data-gov-text="Gov FAR / DoD"
-                data-comm-text="Commercial B2B"
-              >
-                Gov FAR / DoD
-              </strong>
-            </div>
-            <div>
               <span class="text-slate-400">Best Pricing:</span>{' '}
               <strong class="text-slate-800 dark:text-slate-200">{item.data.contractTypes}</strong>
+            </div>
+            <div>
+              <span class="text-slate-400">DIDs:</span>{' '}
+              <strong class="text-emerald-700 dark:text-emerald-400">Inline per section (DIDFinder.com ↗)</strong>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <a
               href={`/downloads/${item.id}.docx`}
-              data-gov-href={`/downloads/${item.id}.docx`}
-              data-comm-href={`/downloads/${item.id}-commercial.docx`}
               download
               class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
             >
@@ -113,8 +110,6 @@ const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
 
             <a
               href={`/downloads/${item.id}.md`}
-              data-gov-href={`/downloads/${item.id}.md`}
-              data-comm-href={`/downloads/${item.id}-commercial.md`}
               download
               class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
             >
@@ -134,8 +129,6 @@ const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
             <button
               type="button"
               data-copy-url={`/downloads/${item.id}.md`}
-              data-gov-copy={`/downloads/${item.id}.md`}
-              data-comm-copy={`/downloads/${item.id}-commercial.md`}
               class="copy-md-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               <span>Copy Text</span>
@@ -144,119 +137,149 @@ const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
         </div>
       </div>
 
-      <!-- Non-Prescriptive "Consider..." Recommended CDRLs & Verified DIDFinder.com Overlay -->
-      {templateCdrls.length > 0 && (
-        <details class="mb-8 rounded-xl border border-emerald-500/30 bg-emerald-50/35 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/20">
-          <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer text-xs font-semibold text-emerald-900 dark:text-emerald-200 list-none">
-            <span class="flex items-center gap-2">
-              <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">CONSIDER</span>
-              <span>Recommended CDRLs ({templateCdrls.length}) &amp; Verified DIDFinder.com Links for This Template</span>
-            </span>
-            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">Expand ▾</span>
-          </summary>
-          <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
-            Tailor—never blindly mandate. Consider pairing only the CDRLs below that match your risk, AAF pathway, and <a href="/wbs-881f" class="font-semibold text-emerald-700 underline dark:text-emerald-400">MIL-STD-881F WBS</a>:
-          </p>
-          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {templateCdrls.map((c) => {
-              const info = didByCode.get(c.did);
-              return (
-                <div class="rounded-lg border border-slate-200/80 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                      <span class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-emerald-600">{c.cdrlNo}</span>
-                      <span class="font-mono font-bold text-slate-900 dark:text-white">{c.did}</span>
-                    </div>
-                    <a
-                      href={info?.didfinderUrl || 'https://didfinder.com'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
-                    >
-                      DIDFinder ↗
-                    </a>
-                  </div>
-                  <div class="mt-1 font-semibold text-slate-800 dark:text-slate-200">{info?.title || c.did}</div>
-                  <p class="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">{c.rationale}</p>
-                  {info && (
-                    <p class="mt-1 rounded bg-slate-50 px-2 py-1 font-mono text-[10.5px] text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
-                      <strong>Block 16:</strong> {info.block16Tailoring}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </details>
-      )}
-
-      <!-- Full Template Prose (Live Gov FAR ↔ Commercial Translation Enabled) -->
-      <article class="ws-prose ws-sector-translate">
+      <!-- Full Template Prose (with inline per-section DIDFinder.com chips) -->
+      <article class="ws-prose ws-template-prose">
         <Content />
       </article>
     </div>
   ))}
 
-  <script is:inline>
-    // Format tab switching with URL ?format= sync
-    const tabs = Array.from(document.querySelectorAll('.format-tab'));
-    const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+  <script define:vars={{ didLookup }}>
+    (() => {
+      const didMap = new Map(didLookup.map((d) => [d.did, d]));
 
-    function activateTab(tab, updateUrl = true) {
-      const target = tab.getAttribute('data-tab-target');
-      const fmtKey = tab.getAttribute('data-format-key');
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('border-emerald-500/60', active);
-        t.classList.toggle('bg-emerald-50', active);
-        t.classList.toggle('text-emerald-700', active);
-        t.classList.toggle('dark:bg-emerald-950/60', active);
-        t.classList.toggle('dark:text-emerald-300', active);
-        t.classList.toggle('border-slate-200', !active);
-        t.classList.toggle('bg-white', !active);
-        t.classList.toggle('text-slate-600', !active);
-        t.classList.toggle('dark:border-slate-800', !active);
-        t.classList.toggle('dark:bg-slate-900', !active);
-        t.classList.toggle('dark:text-slate-400', !active);
-      });
-      panels.forEach((p) => {
-        const show = p.getAttribute('data-tab-panel') === target;
-        p.classList.toggle('hidden', !show);
-        p.classList.toggle('block', show);
-      });
-      if (updateUrl && fmtKey) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('format', fmtKey);
-        window.history.replaceState({}, '', url);
-      }
-    }
+      // Contextual mapping from section heading keywords -> logical DIDs to consider inline
+      const sectionRules = [
+        { re: /preliminary design|product design|architecture|tdp|design-build|a-e design|phased.*design/i, dids: ['DI-SESS-81000F', 'DI-SESS-81248B', 'DI-SESS-82168'] },
+        { re: /prototype|integration|qualification|test|t&e|iv&v|verification|commissioning|evaluation/i, dids: ['DI-NDTI-80566A', 'DI-NDTI-80809B'] },
+        { re: /first article|fai|fat|manufacturing readiness|full-rate production|spc|lot acceptance/i, dids: ['DI-NDTI-82326', 'DI-SESS-81974', 'DI-QCIC-81722'] },
+        { re: /configuration|fca|pca|baseline.*lock|variance/i, dids: ['DI-SESS-80858D', 'DI-SESS-81022E'] },
+        { re: /systems engineering|technical.*objectives|requirements engineering/i, dids: ['DI-SESS-81785B', 'DI-SESS-81248B'] },
+        { re: /system safety|hazard|environmental/i, dids: ['DI-SAFT-80101D'] },
+        { re: /cyber|rmf|ato|security|devsecops|vulnerability|penetration|soc/i, dids: ['DI-MGMT-82001A', 'DI-MGMT-82002B'] },
+        { re: /agile|software|backlog|mvp|platform configuration|api/i, dids: ['DI-IPSC-81427B', 'DI-IPSC-81431A', 'DI-MGMT-81453C'] },
+        { re: /program management|schedule|ims|risk|governance|flow metrics|analytics/i, dids: ['DI-MGMT-81334D', 'DI-MGMT-81861D', 'DI-MGMT-81991', 'DI-ADMN-81373'] },
+        { re: /data.*rights|ip|deliverables|data management|repository|cdrl/i, dids: ['DI-MGMT-81453C'] },
+        { re: /dmsms|obsolescence|spares|provisioning|supply chain|inventory/i, dids: ['DI-MGMT-82273', 'DI-PSSS-82301'] },
+        { re: /fracas|failure|reliability|problem management/i, dids: ['DI-SESS-80255B'] },
+        { re: /training|curriculum|courseware|cohort/i, dids: ['DI-SESS-81521B', 'DI-ADMN-81373'] },
+        { re: /mro|overhaul|induction|ber|service desk|noc|receiving|fulfillment/i, dids: ['DI-MGMT-81991', 'DI-QCIC-81722'] },
+      ];
 
-    tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab, true)));
+      // 1. Inject sleek inline "Consider DID:" chips right under matching section headings
+      document.querySelectorAll('.ws-template-prose').forEach((article) => {
+        const headings = Array.from(article.querySelectorAll('h3, h4, h5'));
+        headings.forEach((h) => {
+          const txt = (h.textContent || '').trim();
+          // Skip top-level metadata/background/applicable-docs headings
+          if (/^(1\.0|2\.0|4\.0|5\.0|appendix|statement of|performance work)/i.test(txt)) return;
 
-    // Pre-select tab from ?format= query param
-    const urlFmt = new URLSearchParams(window.location.search).get('format');
-    if (urlFmt) {
-      const matchTab = tabs.find((t) => t.getAttribute('data-format-key') === urlFmt.toLowerCase());
-      if (matchTab) activateTab(matchTab, false);
-    }
+          const matched = new Set();
+          for (const rule of sectionRules) {
+            if (rule.re.test(txt)) {
+              rule.dids.forEach((id) => matched.add(id));
+            }
+          }
+          if (matched.size === 0) return;
 
-    // Copy template Markdown to clipboard (respects Gov/Commercial sector)
-    document.querySelectorAll('.copy-md-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const url = btn.getAttribute('data-copy-url');
-        if (!url) return;
-        try {
-          const res = await fetch(url);
-          const text = await res.text();
-          await navigator.clipboard.writeText(text);
-          const orig = btn.innerHTML;
-          btn.innerHTML = '<span>Copied ✓</span>';
-          setTimeout(() => (btn.innerHTML = orig), 1800);
-        } catch {
-          btn.innerHTML = '<span>Copy failed</span>';
+          const pills = Array.from(matched)
+            .slice(0, 3)
+            .map((id) => didMap.get(id))
+            .filter(Boolean);
+          if (pills.length === 0) return;
+
+          const bar = document.createElement('div');
+          bar.className = 'not-prose my-2 flex flex-wrap items-center gap-1.5 text-[11px]';
+          bar.innerHTML =
+            `<span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-0.5">Consider DID:</span>` +
+            pills
+              .map(
+                (d) =>
+                  `<a href="${d.url}" target="_blank" rel="noopener noreferrer" title="${d.title} — Block 16: ${d.tip.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-50/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70 transition-colors"><span>${d.did}</span><span class="font-sans font-normal text-slate-600 dark:text-slate-400 hidden sm:inline">· ${d.title.length > 34 ? d.title.slice(0, 34) + '…' : d.title}</span><span class="opacity-70">↗</span></a>`
+              )
+              .join('');
+
+          h.insertAdjacentElement('afterend', bar);
+        });
+
+        // 2. Auto-link any DI-XXXX-XXXXX code inside tables or prose directly to didfinder.com/did/<slug>
+        const didCodeRe = /\b(DI-[A-Z]{4}-\d{5}[A-Z]?)\b/g;
+        const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement?.closest('a, .not-prose')) continue;
+          if (didCodeRe.test(node.nodeValue || '')) textNodes.push(node);
+          didCodeRe.lastIndex = 0;
         }
+        textNodes.forEach((tn) => {
+          const span = document.createElement('span');
+          span.innerHTML = (tn.nodeValue || '').replace(didCodeRe, (code) => {
+            const slug = code.toLowerCase();
+            return `<a href="https://didfinder.com/did/${slug}" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-emerald-700 underline decoration-emerald-500/40 hover:decoration-emerald-600 dark:text-emerald-400">${code} ↗</a>`;
+          });
+          tn.replaceWith(span);
+        });
       });
-    });
+
+      // Format tab switching with URL ?format= sync
+      const tabs = Array.from(document.querySelectorAll('.format-tab'));
+      const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+
+      function activateTab(tab, updateUrl = true) {
+        const target = tab.getAttribute('data-tab-target');
+        const fmtKey = tab.getAttribute('data-format-key');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('border-emerald-500/60', active);
+          t.classList.toggle('bg-emerald-50', active);
+          t.classList.toggle('text-emerald-700', active);
+          t.classList.toggle('dark:bg-emerald-950/60', active);
+          t.classList.toggle('dark:text-emerald-300', active);
+          t.classList.toggle('border-slate-200', !active);
+          t.classList.toggle('bg-white', !active);
+          t.classList.toggle('text-slate-600', !active);
+          t.classList.toggle('dark:border-slate-800', !active);
+          t.classList.toggle('dark:bg-slate-900', !active);
+          t.classList.toggle('dark:text-slate-400', !active);
+        });
+        panels.forEach((p) => {
+          const show = p.getAttribute('data-tab-panel') === target;
+          p.classList.toggle('hidden', !show);
+          p.classList.toggle('block', show);
+        });
+        if (updateUrl && fmtKey) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('format', fmtKey);
+          window.history.replaceState({}, '', url);
+        }
+      }
+
+      tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab, true)));
+
+      const urlFmt = new URLSearchParams(window.location.search).get('format');
+      if (urlFmt) {
+        const matchTab = tabs.find((t) => t.getAttribute('data-format-key') === urlFmt.toLowerCase());
+        if (matchTab) activateTab(matchTab, false);
+      }
+
+      document.querySelectorAll('.copy-md-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const url = btn.getAttribute('data-copy-url');
+          if (!url) return;
+          try {
+            const res = await fetch(url);
+            const text = await res.text();
+            await navigator.clipboard.writeText(text);
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<span>Copied ✓</span>';
+            setTimeout(() => (btn.innerHTML = orig), 1800);
+          } catch {
+            btn.innerHTML = '<span>Copy failed</span>';
+          }
+        });
+      });
+    })();
   </script>
 </DocsLayout>

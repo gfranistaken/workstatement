@@ -14,8 +14,6 @@ hasPrs: true
 order: 3
 ---
 
-- **Archetype:** 1.2 Hardware Subsystem Redesign & Phased Prototyping (Form-Fit-Function Replacement)
-
 <!-- ws-meta-start -->
 > **Practitioner Guidance Box for workstatement.com — Avoiding the "Fake PWS" Trap:**
 <!-- ws-meta-end -->

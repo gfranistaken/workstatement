@@ -14,8 +14,6 @@ hasPrs: false
 order: 1
 ---
 
-- **Archetype:** 1.2 Hardware Subsystem Redesign & Phased Prototyping (Form-Fit-Function Replacement)
-
 <!-- ws-meta-start -->
 > **Illustrative Scenario:** High-Reliability Thermal Power Module Redesign (Sanitized from legacy weapon-system battery replacement; 100% public-domain safe)
 <!-- ws-meta-end -->
