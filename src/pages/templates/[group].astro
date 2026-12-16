@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import { DID_REGISTRY, type DidEntry } from '../../data/dids';
+import { DID_REGISTRY, TEMPLATE_RECOMMENDED_CDRLS } from '../../data/dids';
 
 export async function getStaticPaths() {
   const allTemplates = await getCollection('templates');
@@ -30,23 +30,8 @@ const primary = items[0];
 const displayTitle = primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, '');
 const defaultHeadings = renderedItems[0].headings;
 
-// Select logical "Consider..." ASSIST DIDs matched to this template's domain (non-prescriptive)
-function getSuggestedDids(category: string, slug: string): DidEntry[] {
-  const cat = category.toLowerCase();
-  const picks = new Set<string>(['DI-MGMT-81334D', 'DI-MGMT-81453C']);
-  if (cat.includes('hardware') || slug.includes('testing')) {
-    ['DI-SESS-81248B', 'DI-SESS-81000F', 'DI-NDTI-80566A', 'DI-NDTI-80809B', 'DI-SAFT-80101D', 'DI-QCIC-81722'].forEach((d) => picks.add(d));
-  } else if (cat.includes('software') || cat.includes('ai')) {
-    ['DI-IPSC-81431A', 'DI-MGMT-82001A', 'DI-SESS-81248B'].forEach((d) => picks.add(d));
-  } else if (cat.includes('sustainment')) {
-    ['DI-SESS-81974', 'DI-SESS-80255B', 'DI-MGMT-81991'].forEach((d) => picks.add(d));
-  } else {
-    ['DI-MGMT-81991', 'DI-SESS-80858D', 'DI-NDTI-80809B'].forEach((d) => picks.add(d));
-  }
-  return DID_REGISTRY.filter((d) => picks.has(d.did)).slice(0, 6);
-}
-
-const suggestedDids = getSuggestedDids(primary.data.category, group);
+const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
+const templateCdrls = TEMPLATE_RECOMMENDED_CDRLS[group]?.cdrls || [];
 ---
 
 <DocsLayout
@@ -159,38 +144,51 @@ const suggestedDids = getSuggestedDids(primary.data.category, group);
         </div>
       </div>
 
-      <!-- Non-Prescriptive "Consider..." ASSIST DIDs & MIL-STD-881F Overlay -->
-      <details class="mb-8 rounded-xl border border-emerald-500/30 bg-emerald-50/35 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/20">
-        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer text-xs font-semibold text-emerald-900 dark:text-emerald-200 list-none">
-          <span class="flex items-center gap-2">
-            <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">CONSIDER</span>
-            <span>Logical ASSIST DIDs &amp; DD Form 1423 Tailoring for This Domain ({suggestedDids.length} DIDs · DIDFinder.com)</span>
-          </span>
-          <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">Expand ▾</span>
-        </summary>
-        <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
-          Tailor—never blindly mandate. Consider pairing only the DIDs below that match your program's risk, AAF pathway, and <a href="/wbs-881f" class="font-semibold text-emerald-700 underline dark:text-emerald-400">MIL-STD-881F WBS</a>:
-        </p>
-        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {suggestedDids.map((d) => (
-            <div class="rounded-lg border border-slate-200/80 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono font-bold text-slate-900 dark:text-white">{d.did}</span>
-                <a
-                  href={d.didfinderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
-                >
-                  DIDFinder ↗
-                </a>
-              </div>
-              <div class="mt-0.5 font-semibold text-slate-700 dark:text-slate-200">{d.title}</div>
-              <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400"><strong>Block 16:</strong> {d.block16Tailoring}</p>
-            </div>
-          ))}
-        </div>
-      </details>
+      <!-- Non-Prescriptive "Consider..." Recommended CDRLs & Verified DIDFinder.com Overlay -->
+      {templateCdrls.length > 0 && (
+        <details class="mb-8 rounded-xl border border-emerald-500/30 bg-emerald-50/35 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/20">
+          <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer text-xs font-semibold text-emerald-900 dark:text-emerald-200 list-none">
+            <span class="flex items-center gap-2">
+              <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">CONSIDER</span>
+              <span>Recommended CDRLs ({templateCdrls.length}) &amp; Verified DIDFinder.com Links for This Template</span>
+            </span>
+            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">Expand ▾</span>
+          </summary>
+          <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
+            Tailor—never blindly mandate. Consider pairing only the CDRLs below that match your risk, AAF pathway, and <a href="/wbs-881f" class="font-semibold text-emerald-700 underline dark:text-emerald-400">MIL-STD-881F WBS</a>:
+          </p>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {templateCdrls.map((c) => {
+              const info = didByCode.get(c.did);
+              return (
+                <div class="rounded-lg border border-slate-200/80 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-emerald-600">{c.cdrlNo}</span>
+                      <span class="font-mono font-bold text-slate-900 dark:text-white">{c.did}</span>
+                    </div>
+                    <a
+                      href={info?.didfinderUrl || 'https://didfinder.com'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                    >
+                      DIDFinder ↗
+                    </a>
+                  </div>
+                  <div class="mt-1 font-semibold text-slate-800 dark:text-slate-200">{info?.title || c.did}</div>
+                  <p class="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">{c.rationale}</p>
+                  {info && (
+                    <p class="mt-1 rounded bg-slate-50 px-2 py-1 font-mono text-[10.5px] text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
+                      <strong>Block 16:</strong> {info.block16Tailoring}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      )}
 
       <!-- Full Template Prose (Live Gov FAR ↔ Commercial Translation Enabled) -->
       <article class="ws-prose ws-sector-translate">

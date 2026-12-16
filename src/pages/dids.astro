@@ -1,22 +1,24 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
-import { DID_REGISTRY } from '../data/dids';
+import { DID_REGISTRY, TEMPLATE_RECOMMENDED_CDRLS } from '../data/dids';
 
 const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.category)))];
+const templateEntries = Object.entries(TEMPLATE_RECOMMENDED_CDRLS);
+const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
 ---
 
 <DocsLayout
-  title="Data Item Descriptions (DIDs) & DD Form 1423 Tailoring Library"
-  description="Searchable DoW / DoD ASSIST Data Item Description (DID) reference with copy-paste DD Form 1423 Block 16 tailoring scripts, DFARS 252.227 data rights guidance, modern digital replacements, and direct lookup on DIDFinder.com."
-  eyebrow="CDRL & DID Engineering · Powered with DIDFinder.com"
+  title="Data Item Descriptions (DIDs) & Recommended CDRLs by Template"
+  description="26 verified DoW / DoD ASSIST Data Item Descriptions synced directly to DIDFinder.com—filterable by domain or by any of our 16 work statement templates with DD Form 1423 Block 16 tailoring scripts."
+  eyebrow="CDRL & DID Engineering · Synced Directly to DIDFinder.com"
   wide={true}
   prev={{ title: 'AAF Acquisition Pathways', href: '/pathways' }}
-  next={{ title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook' }}
+  next={{ title: 'MIL-STD-881F WBS × DID Overlay', href: '/wbs-881f' }}
 >
   <!-- External DIDFinder Callout -->
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-50/50 p-4 dark:border-emerald-500/20 dark:bg-emerald-950/25">
     <div class="text-xs text-emerald-950 dark:text-emerald-200">
-      <strong>Need the full ASSIST PDF text for any of 10,000+ DoD DIDs?</strong> Every entry below links directly to <strong>DIDFinder.com</strong> for instant full-text lookup alongside our practitioner Block 16 tailoring scripts.
+      <strong>Verified Against DIDFinder.com (1,196 Official ASSIST DIDs):</strong> Every DID below uses its verified revision letter, official ASSIST title, and direct canonical <code>didfinder.com/did/&lt;slug&gt;</code> page.
     </div>
     <a
       href="https://didfinder.com"
@@ -24,16 +26,101 @@ const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.categ
       rel="noopener noreferrer"
       class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
     >
-      Open DIDFinder.com ↗
+      Search All 1,196 DIDs on DIDFinder.com ↗
     </a>
   </div>
 
-  <!-- Search + Category Filter -->
+  <!-- Recommended CDRLs by Template Selector -->
+  <section class="mb-8 rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Tailoring Matrix · Non-Prescriptive "Consider" List
+        </div>
+        <h2 class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+          Recommended CDRLs by Template (All 16 Archetypes)
+        </h2>
+      </div>
+      <select
+        id="tpl-cdrl-select"
+        class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      >
+        {templateEntries.map(([slug, val]) => (
+          <option value={slug}>{val.label}</option>
+        ))}
+      </select>
+    </div>
+
+    {templateEntries.map(([slug, val], idx) => (
+      <div data-tpl-cdrl-panel={slug} class:list={['mt-4 overflow-x-auto', idx !== 0 && 'hidden']}>
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+            <tr>
+              <th class="px-3 py-2 font-semibold text-slate-500">CDRL</th>
+              <th class="px-3 py-2 font-semibold text-slate-500">Verified DID</th>
+              <th class="px-3 py-2 font-semibold text-slate-500">Official Title</th>
+              <th class="px-3 py-2 font-semibold text-slate-500">Recommendation</th>
+              <th class="px-3 py-2 font-semibold text-slate-500">Why Consider</th>
+              <th class="px-3 py-2 font-semibold text-slate-500 text-right">Reference</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+            {val.cdrls.map((c) => {
+              const info = didByCode.get(c.did);
+              return (
+                <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-900/50">
+                  <td class="px-3 py-2.5 font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">{c.cdrlNo}</td>
+                  <td class="px-3 py-2.5 font-mono font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{c.did}</td>
+                  <td class="px-3 py-2.5 font-medium text-slate-800 dark:text-slate-200">{info?.title || c.did}</td>
+                  <td class="px-3 py-2.5 whitespace-nowrap">
+                    <span
+                      class:list={[
+                        'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold',
+                        c.tier === 'Strongly Consider'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                          : c.tier === 'Consider'
+                          ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+                      ]}
+                    >
+                      {c.tier}
+                    </span>
+                  </td>
+                  <td class="px-3 py-2.5 text-slate-600 dark:text-slate-400">{c.rationale}</td>
+                  <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                    <a
+                      href={info?.didfinderUrl || 'https://didfinder.com'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                    >
+                      DIDFinder ↗
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <div class="mt-3 flex justify-end">
+          <a href={`/templates/${slug}`} class="text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
+            Open {val.label} Template →
+          </a>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Full Searchable DID Registry -->
+  <h2 class="mb-4 text-base font-bold text-slate-900 dark:text-white">
+    Complete Verified DID Registry &amp; Block 16 Tailoring Scripts ({DID_REGISTRY.length} Core DIDs)
+  </h2>
+
   <div class="mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
     <input
       id="did-search"
       type="text"
-      placeholder="Filter by DID number, title, pathway, or keyword (e.g., 81334, TDP, DAL, SSHA, OSCAL)…"
+      placeholder="Filter by DID number, title, pathway, or keyword (e.g., 81334, IPMDAR, DMSMS, DAL, OSCAL)…"
       class="flex-1 max-w-md rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
     />
     <div class="flex flex-wrap gap-1.5">
@@ -54,7 +141,6 @@ const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.categ
     </div>
   </div>
 
-  <!-- DID Cards -->
   <div id="did-list" class="space-y-4">
     {DID_REGISTRY.map((d) => (
       <section
@@ -86,7 +172,7 @@ const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.categ
                 Bloat Risk: {d.bloatRisk}
               </span>
             </div>
-            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{d.title}</h2>
+            <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{d.title}</h3>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -103,7 +189,7 @@ const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.categ
               rel="noopener noreferrer"
               class="rounded-lg border border-emerald-500/40 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 transition-colors"
             >
-              DIDFinder.com ↗
+              View on DIDFinder.com ↗
             </a>
           </div>
         </div>
@@ -129,6 +215,17 @@ const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.categ
 
   <script is:inline>
     (() => {
+      // Template CDRL selector
+      const tplSel = document.getElementById('tpl-cdrl-select');
+      const tplPanels = Array.from(document.querySelectorAll('[data-tpl-cdrl-panel]'));
+      tplSel?.addEventListener('change', () => {
+        const val = tplSel.value;
+        tplPanels.forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-tpl-cdrl-panel') !== val);
+        });
+      });
+
+      // Registry search & category filter
       const searchEl = document.getElementById('did-search');
       const cards = Array.from(document.querySelectorAll('.did-card'));
       const catBtns = Array.from(document.querySelectorAll('.did-cat-btn'));
