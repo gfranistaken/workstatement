@@ -39,7 +39,9 @@ export const SIDEBAR_NAV: NavGroup[] = [
       { title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws', badge: 'GUIDE' },
       { title: 'WBS & The Golden Thread', href: '/guides/wbs-golden-thread', badge: 'GUIDE' },
       { title: 'Data Requirements & IP Rights', href: '/guides/data-ip-rights', badge: 'GUIDE' },
+      { title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook', badge: 'GUIDE' },
       { title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist', badge: 'GUIDE' },
+      { title: 'Atomic Clause Library', href: '/clauses', badge: 'GUIDE' },
     ],
   },
   {

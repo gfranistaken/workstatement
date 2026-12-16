@@ -1,0 +1,147 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const clauses = [
+  {
+    id: 'review-clock',
+    title: 'Bilateral Buyer Deliverable Review Clock (Anti-Delay Shield)',
+    category: 'Governance & Schedule',
+    formats: ['SOW', 'PWS'],
+    why: 'Prevents Buyer-Caused Delay & Unabsorbed Overhead claims when an engineering review stalls silently in a COR/TPM inbox.',
+    gov: `For all Deliverables designated Approval ("A") in Exhibit A (CDRL), the Government Program Team shall provide consolidated written approval or specific defect comments within ten (10) business days of receipt. Failure to respond within the review window shall automatically trigger a day-for-day schedule adjustment without equitable price increase unless critical path impact is formally validated by the Contracting Officer (CO).`,
+    comm: `For all Deliverables designated Formal Approval in the Supplier Data Requirements List (SDRL), the Customer Core Team shall provide consolidated written sign-off or actionable defect notes within ten (10) business days of receipt. Any Buyer review overrun beyond ten (10) business days automatically extends dependent downstream milestone dates day-for-day without penalty to Supplier.`,
+  },
+  {
+    id: 'mosa-icd',
+    title: 'MOSA Open-ICD & Anti-IP-Lock-In Boundary',
+    category: 'IP & Data Rights',
+    formats: ['SOO', 'SOW', 'PWS'],
+    why: 'Separates vendor proprietary internals ("secret sauce") from open Form-Fit-Function interfaces so the Buyer can re-compete sustainment in Year 3.',
+    gov: `The Contractor shall segregate proprietary Background/Limited Rights designs at the lowest practicable subassembly level and deliver all external mechanical, electrical, thermal, and diagnostic Interface Control Documents (ICDs) with Unlimited Rights (DFARS 252.227-7013). Upfront Government Rights in Data (GRID) assertions shall be submitted prior to contract award; unasserted technical data shall default to Unlimited Rights.`,
+    comm: `Supplier retains ownership of pre-existing Background IP isolated at the internal module level, provided that all external Form-Fit-Function mechanical, electrical, and API Interface Specifications are delivered as Buyer-owned Foreground IP (or perpetual, royalty-free, transferable license) sufficient to enable third-party integration and competitive follow-on procurement.`,
+  },
+  {
+    id: 'ai-zero-training',
+    title: 'AI / LLM Data Sovereignty & Zero-External-Training Mandate',
+    category: 'AI / ML & Cyber',
+    formats: ['PWS', 'SOW'],
+    why: 'Blocks vendors from leaking proprietary/mission prompts, fine-tuning weights, or RAG corpora into commercial foundation model training pools.',
+    gov: `Zero-External-Training Mandate: All Government Furnished Information (GFI), operational prompts, telemetry logs, embeddings, and fine-tuned model weights produced under this contract remain the exclusive property of the Government. The Contractor shall enforce technical tenant isolation prohibiting any ingestion, caching, or secondary training of external commercial foundation models.`,
+    comm: `Data Sovereignty & Zero-Training Clause: All Customer datasets, prompts, RAG indices, and fine-tuned weights remain Customer Confidential Property. Supplier shall guarantee zero-data-retention API endpoints and contractual/technical isolation prohibiting use of Customer inputs or outputs to train or improve any shared or third-party AI model.`,
+  },
+  {
+    id: 'agile-dod',
+    title: 'Contractual Agile Definition of Done (DoD)',
+    category: 'Software & DevSecOps',
+    formats: ['PWS'],
+    why: 'Stops "90% done" sprint theater by tying acceptance and invoicing to automated CI/CD gates rather than subjective PowerPoint demos.',
+    gov: `A User Story or software increment is contractually accepted ("Done") only when: (1) source code is merged to the Government-owned Git repository; (2) automated unit/integration test coverage is ≥80% with 100% passing; (3) SAST/DAST and container scans show zero (0) unresolved Critical or High vulnerabilities; (4) CycloneDX SBOM is published; and (5) the increment is deployed to the staging/production environment with COR acceptance.`,
+    comm: `A Sprint Increment achieves Contractual Acceptance only when: (1) code and IaC are committed to Customer's Git repository; (2) automated test suite passes at ≥80% coverage; (3) automated security scanning reports zero (0) Critical/High CVEs; (4) updated API documentation and SBOM are generated in CI/CD; and (5) Customer Product Owner verifies acceptance criteria in staging.`,
+  },
+  {
+    id: 'living-repo',
+    title: 'Living Repository Deliverables (Replacing Paper CDRL Bloat)',
+    category: 'Data & Deliverables',
+    formats: ['PWS', 'SOW'],
+    why: 'Eliminates 20–40% vendor bid inflation spent formatting static monthly PDF reports that nobody reads.',
+    gov: `In lieu of static monthly PDF reports, the Contractor shall provide continuous, read-only Government access to live project repositories (Git, Jira/Azure DevOps, CI/CD telemetry, and Data Accession List per DI-MGMT-81453B). Formal CDRL submittals shall be limited to milestone baseline snapshots and statutory financial/safety artifacts explicitly listed in Exhibit A.`,
+    comm: `To eliminate administrative overhead, Supplier shall provide Customer Core Team continuous direct access to live delivery tooling (Git, Jira/Linear, CI/CD dashboards, and automated test telemetry) as the authoritative source of status truth, replacing static weekly/monthly PDF status decks.`,
+  },
+  {
+    id: 'anti-kitchen-sink',
+    title: 'Anti-"Kitchen Sink" Section 2.0 Standards Precedence Clause',
+    category: 'Standards & Compliance',
+    formats: ['SOW', 'PWS'],
+    why: 'Prevents vendors from pricing compliance with 5,000 pages of irrelevant MIL-STD/ISO clauses accidentally dumped into Section 2.0.',
+    gov: `Documents listed in Section 2.0 are mandatory ONLY to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements.`,
+    comm: `Industry standards listed in Section 2.0 apply solely to the specific sections and compliance controls explicitly referenced in Section 3.0. General reference to a standard does not obligate Supplier to certify against unreferenced clauses.`,
+  },
+  {
+    id: 'ber-oa',
+    title: 'Depot MRO Beyond Economical Repair (BER) & Over-and-Above Gate',
+    category: 'Sustainment & MRO',
+    formats: ['PWS', 'SOW'],
+    why: 'Prevents runaway T&M repair bills on damaged inductions by enforcing a hard 65% BER threshold and Contracting Officer authorization gate.',
+    gov: `If incoming teardown reveals damage exceeding 65% of current replacement value (Beyond Economical Repair) or non-standard Over-and-Above (O&A) effort, the Contractor shall halt work within five (5) business days of induction and submit a Firm-Fixed-Price O&A / BER Disposition Report (DLV-02). No O&A work shall proceed without written Contracting Officer (CO) authorization.`,
+    comm: `If diagnostic teardown identifies repair costs exceeding 65% of replacement unit value (BER) or out-of-scope damage, Supplier shall pause repair within five (5) business days and submit an itemized Over-and-Above quote for Procurement Lead approval. Unapproved out-of-scope repairs are performed at Supplier's sole expense.`,
+  },
+  {
+    id: 'non-personal-oci',
+    title: 'Non-Personal Services & Organizational Conflict of Interest (OCI) Firewall',
+    category: 'Advisory & SETA',
+    formats: ['SOW'],
+    why: 'Protects advisory contracts from illegal personal-services conversion and disqualifies advisory firms from unfairly bidding prime hardware/software work.',
+    gov: `This effort is strictly a Non-Personal Services contract (FAR 37.104). Contractor personnel shall not perform inherently governmental functions, direct Government employees, or obligate funds. The Contractor and its affiliates shall execute an Organizational Conflict of Interest (OCI) firewall (FAR Subpart 9.5) barring participation as a prime or subcontractor on hardware/software competitions supported under this SOW for 24 months post-completion.`,
+    comm: `Consultant operates strictly as an independent advisor without authority to bind Customer, direct Customer employees, or approve vendor invoices. Consultant shall maintain an ethical firewall and disclose any commercial partnerships or reseller incentives with vendors evaluated under this engagement.`,
+  },
+];
+---
+
+<DocsLayout
+  title="Atomic Clause Library: Battle-Tested Clauses to Steal"
+  description="Copy-paste, litigation-hardened clauses for Buyer review clocks, MOSA IP boundaries, AI data sovereignty, Agile DoD, and anti-bloat governance. Toggle Gov FAR ↔ Commercial in the top bar to switch editions live."
+  eyebrow="Steal This Clause · Gov FAR & Commercial B2B"
+  wide={true}
+  prev={{ title: 'Red-Team Checklist', href: '/guides/red-team-checklist' }}
+  next={{ title: 'Template Library', href: '/templates' }}
+>
+  <div class="space-y-4">
+    {clauses.map((c) => (
+      <section
+        id={c.id}
+        class="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                {c.category}
+              </span>
+              {c.formats.map((f) => (
+                <span class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  {f}
+                </span>
+              ))}
+            </div>
+            <h2 class="mt-1 text-base font-bold text-slate-900 dark:text-white">{c.title}</h2>
+          </div>
+
+          <button
+            type="button"
+            data-clause-id={c.id}
+            class="copy-clause-btn shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+          >
+            Copy Clause
+          </button>
+        </div>
+
+        <blockquote
+          id={`clause-text-${c.id}`}
+          data-gov-text={c.gov}
+          data-comm-text={c.comm}
+          class="mt-3 rounded-lg border-l-2 border-emerald-500 bg-slate-50/80 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:bg-[#0b0f14] dark:text-slate-200"
+        >
+          {c.gov}
+        </blockquote>
+
+        <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+          <strong class="text-slate-700 dark:text-slate-300">Why it holds up:</strong> {c.why}
+        </p>
+      </section>
+    ))}
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('.copy-clause-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-clause-id');
+        const el = document.getElementById(`clause-text-${id}`);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.textContent.trim());
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => (btn.textContent = orig), 1600);
+      });
+    });
+  </script>
+</DocsLayout>

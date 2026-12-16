@@ -1,0 +1,110 @@
+---
+// Interactive MOSA IP Boundary & Re-Competition Simulator
+---
+
+<div class="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+    <div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Interactive Explainable · Data Delivery ≠ Data Rights
+      </div>
+      <h3 class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+        MOSA IP Boundary &amp; Lock-In Simulator
+      </h3>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <div class="flex items-center gap-1.5">
+        <span class="text-slate-500">Funding:</span>
+        <select id="ip-funding" class="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900">
+          <option value="buyer">100% Buyer Funded</option>
+          <option value="mixed" selected>Mixed (Buyer + Vendor IR&amp;D)</option>
+          <option value="private">100% Private / Commercial COTS</option>
+        </select>
+      </div>
+      <label class="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+        <input id="ip-mosa" type="checkbox" checked class="accent-emerald-600" />
+        <span>Enforce MOSA Open-ICD Boundary</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+    <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">LICENSE TIER (GOV / COMM)</div>
+      <div id="ip-tier" class="mt-1.5 text-base font-bold text-slate-900 dark:text-white">Government Purpose Rights (GPR)</div>
+      <p id="ip-tier-note" class="mt-1 text-slate-500 dark:text-slate-400">Buyer can share with 3rd-party competitors for government/internal re-procurement.</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">FORM-FIT-FUNCTION ICD</div>
+      <div id="ip-icd" class="mt-1.5 text-base font-bold text-emerald-600 dark:text-emerald-400">Unlimited Rights / Open Spec</div>
+      <p id="ip-icd-note" class="mt-1 text-slate-500 dark:text-slate-400">External connectors, thermal envelope, and diagnostic API remain 100% open.</p>
+    </div>
+
+    <div id="ip-verdict-box" class="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30">
+      <div class="font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">YEAR-3 RE-COMPETITION STATUS</div>
+      <div id="ip-verdict" class="mt-1.5 text-base font-bold text-emerald-800 dark:text-emerald-300">Protected · Can Re-Compete</div>
+      <p id="ip-verdict-note" class="mt-1 text-emerald-900/80 dark:text-emerald-200/80">You can swap out the vendor's internal black-box module without sole-source lock-in.</p>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const fSel = document.getElementById('ip-funding');
+    const mosaChk = document.getElementById('ip-mosa');
+    const tier = document.getElementById('ip-tier');
+    const tierNote = document.getElementById('ip-tier-note');
+    const icd = document.getElementById('ip-icd');
+    const icdNote = document.getElementById('ip-icd-note');
+    const vBox = document.getElementById('ip-verdict-box');
+    const verdict = document.getElementById('ip-verdict');
+    const vNote = document.getElementById('ip-verdict-note');
+
+    function update() {
+      const f = fSel.value;
+      const mosa = mosaChk.checked;
+
+      if (f === 'buyer') {
+        tier.textContent = 'Unlimited Rights / Foreground IP';
+        tierNote.textContent = 'Buyer owns unrestricted rights to use, modify, and re-compete full build-to-print TDP.';
+      } else if (f === 'mixed') {
+        tier.textContent = 'Government Purpose Rights (GPR) / Shared License';
+        tierNote.textContent = 'Buyer can release data to 3rd-party competitors under NDA for follow-on production (5-yr GPR period).';
+      } else {
+        tier.textContent = 'Limited / Restricted Rights (Background IP)';
+        tierNote.textContent = 'Vendor retains proprietary ownership of internal design/code; Buyer cannot share internals with competitors.';
+      }
+
+      if (mosa) {
+        icd.textContent = 'Unlimited Rights / Open ICD';
+        icd.className = 'mt-1.5 text-base font-bold text-emerald-600 dark:text-emerald-400';
+        icdNote.textContent = 'Form-Fit-Function interfaces (mechanical, electrical, API) are segregated and delivered with Unlimited Rights.';
+      } else {
+        icd.textContent = 'Bundled / Proprietary Interface';
+        icd.className = 'mt-1.5 text-base font-bold text-rose-600 dark:text-rose-400';
+        icdNote.textContent = 'Interfaces are entangled with proprietary internals—no competitor can integrate a drop-in replacement.';
+      }
+
+      if (f === 'private' && !mosa) {
+        vBox.className = 'rounded-xl border border-rose-300 bg-rose-50/70 p-4 dark:border-rose-900 dark:bg-rose-950/30';
+        verdict.textContent = 'LOCKED IN · 20-Yr Sole Source';
+        verdict.className = 'mt-1.5 text-base font-bold text-rose-700 dark:text-rose-300';
+        vNote.textContent = 'Even if the vendor delivers PDFs, Limited Rights + proprietary interfaces prevent any competitor from bidding sustainment.';
+      } else {
+        vBox.className = 'rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30';
+        verdict.textContent = 'Protected · Can Re-Compete';
+        verdict.className = 'mt-1.5 text-base font-bold text-emerald-800 dark:text-emerald-300';
+        vNote.textContent =
+          f === 'private'
+            ? 'Vendor keeps their secret sauce inside the box, while your Open ICD lets any competitor bid a Form-Fit-Function replacement.'
+            : 'Full competitive leverage preserved for production and sustainment phases.';
+      }
+    }
+
+    fSel.addEventListener('change', update);
+    mosaChk.addEventListener('change', update);
+    update();
+  })();
+</script>

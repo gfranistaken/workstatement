@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
+import ClauseMorph from '../components/ClauseMorph.astro';
 
 const flagshipCards = [
   {
@@ -81,6 +82,11 @@ function fmtClass(fmt: string) {
       <span>Builder &amp; Red-Team Linter</span>
     </a>
   </div>
+
+  <!-- Interactive Clause Morph & Risk Transfer Engine -->
+  <section class="mt-10">
+    <ClauseMorph />
+  </section>
 
   <!-- The Spectrum of Prescription -->
   <section class="mt-12">

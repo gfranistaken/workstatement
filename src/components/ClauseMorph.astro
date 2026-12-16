@@ -1,0 +1,198 @@
+---
+// Interactive 3-Way Clause Morph & Risk Transfer Engine (SOO <-> PWS <-> SOW)
+---
+
+<div class="ws-clause-morph rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/50">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+    <div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Interactive Explainable · Same Requirement Written 3 Ways
+      </div>
+      <h3 class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+        Clause Morph &amp; Risk Transfer Engine
+      </h3>
+    </div>
+
+    <!-- Scenario selector -->
+    <div class="flex flex-wrap gap-1.5" id="cm-scenarios">
+      <button type="button" data-sc="hw" class="cm-sc-btn rounded-md border border-emerald-500/60 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer">
+        Hardware Proto
+      </button>
+      <button type="button" data-sc="sw" class="cm-sc-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        DevSecOps
+      </button>
+      <button type="button" data-sc="ai" class="cm-sc-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        AI/ML Grounding
+      </button>
+      <button type="button" data-sc="mro" class="cm-sc-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        Depot MRO
+      </button>
+    </div>
+  </div>
+
+  <!-- Format Switcher Pills -->
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-800 dark:bg-slate-950" role="tablist">
+      <button type="button" data-fmt="SOO" class="cm-fmt-btn rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400">
+        SOO · Objectives
+      </button>
+      <button type="button" data-fmt="PWS" class="cm-fmt-btn rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer bg-white text-emerald-700 shadow-xs dark:bg-slate-800 dark:text-emerald-300">
+        PWS · Outcomes + SLA
+      </button>
+      <button type="button" data-fmt="SOW" class="cm-fmt-btn rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400">
+        SOW · Prescriptive Tasks
+      </button>
+    </div>
+    <span id="cm-pricing-pill" class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+      Best Pricing: FFP / FPIF
+    </span>
+  </div>
+
+  <!-- Morphed Clause Box -->
+  <div id="cm-clause-box" class="mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/30 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-slate-200">
+  </div>
+
+  <!-- Live Contract Physics Gauges -->
+  <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+      <div class="flex justify-between text-[11px]">
+        <span class="text-slate-500">Vendor Innovation Latitude</span>
+        <strong id="cm-g1-lbl" class="text-slate-900 dark:text-white">High (75%)</strong>
+      </div>
+      <div class="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="cm-g1-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 75%"></div>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+      <div class="flex justify-between text-[11px]">
+        <span class="text-slate-500">Execution Risk Owned By</span>
+        <strong id="cm-g2-lbl" class="text-slate-900 dark:text-white">Vendor (80%)</strong>
+      </div>
+      <div class="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="cm-g2-bar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 80%"></div>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+      <div class="flex justify-between text-[11px]">
+        <span class="text-slate-500">Buyer Oversight Burden</span>
+        <strong id="cm-g3-lbl" class="text-slate-900 dark:text-white">Low-Med (35%)</strong>
+      </div>
+      <div class="mt-1.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="cm-g3-bar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: 35%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const data = {
+      hw: {
+        SOO: `Objective 3.1 — Prototyping & Risk Reduction: Mature the redesigned Power Subsystem through field-representative prototyping to verify Form, Fit, and Function compatibility within the existing host envelope prior to full qualification. Offerors shall propose their prototype quantity, test sequence, and WBS.`,
+        PWS: `3.1.2 Prototype Validation (WBS 1.1.1.2) — Required Result: Fabricate and test field-representative prototypes demonstrating full host-interface compatibility. Performance Standard: Zero (0) unresolved Critical RFAs at Prototype Test Assessment (PTA); 100% traceability from test data to System Spec verification matrix (DLV-06).`,
+        SOW: `3.1.2 Phase 2 Prototyping (WBS 1.1.1.2): The Contractor shall fabricate twelve (12) Engineering Development Units (EDUs), submit the Prototype Test Plan (DLV-05) 15 business days prior to testing, execute vibration and thermal cycling per MIL-STD-810H Methods 501.7/514.8, and host a 2-day Buyer-witnessed PTA.`,
+      },
+      sw: {
+        SOO: `Objective 3.2 — Continuous DevSecOps Delivery: Establish an automated cloud-native CI/CD delivery capability that ships mission-ready software increments on a predictable cadence while maintaining continuous security compliance.`,
+        PWS: `3.2.1 Continuous Secure Delivery (WBS 1.2) — Required Result: Deliver production-ready increments into the Buyer Git repository every 2-week Sprint. Performance Standard: ≥85% 3-sprint commitment reliability, ≥80% automated unit test coverage, ≤10% Change Failure Rate, and zero (0) unremediated Critical/High CVEs deployed.`,
+        SOW: `3.2.1 Software Build & Scanning (WBS 1.2): The Contractor shall configure GitLab CI pipelines executing SonarQube SAST, Trivy container scanning, and OWASP ZAP DAST on every merge request, hold 30-minute sprint demos every alternate Thursday, and archive signed SBOM artifacts (DLV-04).`,
+      },
+      ai: {
+        SOO: `Objective 3.1 — Auditable AI Grounding: Develop a domain-grounded AI inference capability that measurably improves analyst accuracy while preventing data leakage, model drift, and unverified hallucinations.`,
+        PWS: `3.2.1 Grounded Model Performance (WBS 1.2) — Required Result: Deploy production RAG/ML models evaluated against the Buyer-owned Golden Evaluation Set (DLV-01). Performance Standard: F1 ≥ 0.90, citation faithfulness ≥ 95%, hallucination rate ≤ 2%, and P95 latency ≤ 1.8 seconds; zero external model training on Buyer data.`,
+        SOW: `3.2.1 Model Evaluation & Red-Teaming (WBS 1.2): The Contractor shall construct a 1,500-prompt stratified evaluation dataset, execute automated RAGAS faithfulness scoring weekly, conduct a 40-hour adversarial prompt-injection red-team exercise, and deliver a Model Card (DLV-03) 10 business days prior to release.`,
+      },
+      mro: {
+        SOO: `Objective 3.1 — Operational Availability: Sustain fleet mission readiness for legacy subsystems through predictable depot turnaround, proactive obsolescence mitigation, and closed-loop failure analysis.`,
+        PWS: `3.1.1 Standard Overhaul & Return-to-Service (WBS 1.1) — Required Result: Induct, overhaul, test, and return unserviceable assets to Ready-for-Issue (RFI) condition. Performance Standard: Routine Turnaround Time (TAT) ≤ 30 calendar days (≥95% on-time); ≥98% defect-free receipt; ≥95% 90-day post-repair warranty survival.`,
+        SOW: `3.1.1 Depot Teardown & Inspection (WBS 1.1): Within 5 business days of receipt, the Contractor shall log asset serial numbers in the Buyer ERP, perform incoming bench diagnostics per Technical Order 14-2-1, submit a BER/Over-and-Above estimate (DLV-02) if repair exceeds 65% of replacement value, and package RFI units per MIL-STD-2073.`,
+      },
+    };
+
+    const meta = {
+      SOO: {
+        pricing: 'Best Pricing: CPIF / CPFF / Phased OTA',
+        boxCls: 'mt-4 rounded-xl border border-sky-200/80 bg-sky-50/35 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-sky-900/60 dark:bg-sky-950/20 dark:text-slate-200',
+        pillCls: 'rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
+        g1: ['Maximum (95%)', '95%'],
+        g2: ['Shared (50%)', '50%'],
+        g3: ['Low (20%)', '20%'],
+      },
+      PWS: {
+        pricing: 'Best Pricing: FFP / FPIF / Award Fee',
+        boxCls: 'mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/35 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-slate-200',
+        pillCls: 'rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+        g1: ['High (75%)', '75%'],
+        g2: ['Vendor (85%)', '85%'],
+        g3: ['Metrics-Based (35%)', '35%'],
+      },
+      SOW: {
+        pricing: 'Best Pricing: FFP (Build-to-Print) / CPIF / T&M',
+        boxCls: 'mt-4 rounded-xl border border-amber-200/80 bg-amber-50/35 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-slate-200',
+        pillCls: 'rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+        g1: ['Low (20%)', '20%'],
+        g2: ['Buyer Process Risk (70%)', '70%'],
+        g3: ['High (85%)', '85%'],
+      },
+    };
+
+    let sc = 'hw';
+    let fmt = 'PWS';
+
+    const box = document.getElementById('cm-clause-box');
+    const pill = document.getElementById('cm-pricing-pill');
+    const g1l = document.getElementById('cm-g1-lbl');
+    const g1b = document.getElementById('cm-g1-bar');
+    const g2l = document.getElementById('cm-g2-lbl');
+    const g2b = document.getElementById('cm-g2-bar');
+    const g3l = document.getElementById('cm-g3-lbl');
+    const g3b = document.getElementById('cm-g3-bar');
+    const scBtns = Array.from(document.querySelectorAll('.cm-sc-btn'));
+    const fmtBtns = Array.from(document.querySelectorAll('.cm-fmt-btn'));
+
+    function render() {
+      const m = meta[fmt];
+      if (!box) return;
+      box.textContent = data[sc][fmt];
+      box.className = m.boxCls;
+      pill.textContent = m.pricing;
+      pill.className = m.pillCls;
+      g1l.textContent = m.g1[0];
+      g1b.style.width = m.g1[1];
+      g2l.textContent = m.g2[0];
+      g2b.style.width = m.g2[1];
+      g3l.textContent = m.g3[0];
+      g3b.style.width = m.g3[1];
+    }
+
+    scBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        sc = b.getAttribute('data-sc');
+        scBtns.forEach((x) => {
+          const act = x === b;
+          x.className = act
+            ? 'cm-sc-btn rounded-md border border-emerald-500/60 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer'
+            : 'cm-sc-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer';
+        });
+        render();
+      })
+    );
+
+    fmtBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        fmt = b.getAttribute('data-fmt');
+        fmtBtns.forEach((x) => {
+          const act = x === b;
+          x.className = act
+            ? 'cm-fmt-btn rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer bg-white text-emerald-700 shadow-xs dark:bg-slate-800 dark:text-emerald-300'
+            : 'cm-fmt-btn rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer text-slate-600 dark:text-slate-400';
+        });
+        render();
+      })
+    );
+
+    render();
+  })();
+</script>

@@ -1,0 +1,125 @@
+---
+// Interactive 6-Column Golden Thread Circuit & Sabotage Lab
+---
+
+<div class="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+    <div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Interactive Explainable · Traceability Circuit
+      </div>
+      <h3 class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+        The Golden Thread &amp; Fault Simulator
+      </h3>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5">
+      <button type="button" data-gt-mode="healthy" class="gt-btn rounded-md border border-emerald-500/60 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer">
+        Healthy Thread
+      </button>
+      <button type="button" data-gt-mode="orphan" class="gt-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        Inject Orphan CDRL
+      </button>
+      <button type="button" data-gt-mode="ghost" class="gt-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        Inject Ghost Deliverable
+      </button>
+      <button type="button" data-gt-mode="specleak" class="gt-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer">
+        Spec Leak in SOW
+      </button>
+    </div>
+  </div>
+
+  <!-- 6-Node Chain -->
+  <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+    <div id="gt-n1" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">1. SYSTEM SPEC</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">REQ-PWR-04</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">28VDC ±1.5% @ -40°C</div>
+    </div>
+    <div id="gt-n2" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">2. WBS NODE</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">WBS 1.1.1.2</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">Prototype Hardware</div>
+    </div>
+    <div id="gt-n3" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">3. SOW / PWS</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">Section 3.1.2</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">Fabricate &amp; Test EDUs</div>
+    </div>
+    <div id="gt-n4" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">4. IMS GATE</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">PTA Gate</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">0 Critical RFAs</div>
+    </div>
+    <div id="gt-n5" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">5. CDRL / SDRL</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">DLV-06 (A · 10d)</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">Prototype Test Report</div>
+    </div>
+    <div id="gt-n6" class="gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20">
+      <div class="font-mono text-[10px] font-semibold text-slate-400">6. CLIN / FEE</div>
+      <div class="mt-1 font-semibold text-slate-900 dark:text-white">CLIN 0002 (Opt)</div>
+      <div class="mt-0.5 text-[11px] text-slate-500">Phase 2 FPIF Gate</div>
+    </div>
+  </div>
+
+  <!-- Diagnosis Callout -->
+  <div id="gt-diag" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200">
+    <strong>Unbroken Golden Thread:</strong> Every technical spec parameter maps 1:1 to a WBS element, SOW/PWS task, milestone exit gate, bilateral CDRL/SDRL (with 10-day Buyer review clock), and funded CLIN option.
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const okCls = 'gt-node rounded-xl border border-emerald-500/50 bg-emerald-50/40 p-3 dark:bg-emerald-950/20 transition-all';
+    const errCls = 'gt-node rounded-xl border-2 border-rose-500 bg-rose-50/70 p-3 dark:bg-rose-950/35 transition-all';
+    const dimCls = 'gt-node rounded-xl border border-slate-200 bg-slate-50/50 p-3 opacity-50 dark:border-slate-800 dark:bg-slate-900/30 transition-all';
+
+    const nodes = [1, 2, 3, 4, 5, 6].map((i) => document.getElementById(`gt-n${i}`));
+    const diag = document.getElementById('gt-diag');
+    const btns = Array.from(document.querySelectorAll('.gt-btn'));
+
+    const states = {
+      healthy: {
+        cls: [okCls, okCls, okCls, okCls, okCls, okCls],
+        diagCls: 'mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200',
+        html: '<strong>Unbroken Golden Thread:</strong> Every technical spec parameter maps 1:1 to a WBS element, SOW/PWS task, milestone exit gate, bilateral CDRL/SDRL (with 10-day Buyer review clock), and funded CLIN option.',
+      },
+      orphan: {
+        cls: [okCls, okCls, dimCls, okCls, errCls, okCls],
+        diagCls: 'mt-4 rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200',
+        html: '<strong>Fault — Orphan CDRL (Node 5 disconnected from Node 3):</strong> DLV-06 appears in Exhibit A, but no SOW/PWS paragraph instructs the contractor when or why to generate it. Result: Vendor either prices inflated worst-case effort or refuses delivery without a contract mod.',
+      },
+      ghost: {
+        cls: [okCls, okCls, errCls, okCls, dimCls, okCls],
+        diagCls: 'mt-4 rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200',
+        html: '<strong>Fault — Ghost Deliverable (Node 3 cites missing Node 5):</strong> Section 3.1.2 says "submit a test report," but Exhibit A omits it. Result: Zero enforceable format, zero approval authority (A vs I), and zero Buyer review clock — vendor ships a 2-page PDF with no native data.',
+      },
+      specleak: {
+        cls: [errCls, okCls, errCls, okCls, okCls, okCls],
+        diagCls: 'mt-4 rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200',
+        html: '<strong>Fault — Spec Tolerances Buried in SOW Prose (Node 1 collides with Node 3):</strong> Writing "28VDC ±1.5%" inside SOW prose duplicates the System Spec. When an ECP updates the Spec to ±2.0%, the SOW silently contradicts it — triggering an immediate Equitable Adjustment (REA) dispute.',
+      },
+    };
+
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const mode = b.getAttribute('data-gt-mode');
+        const st = states[mode];
+        btns.forEach((x) => {
+          const act = x === b;
+          x.className = act
+            ? 'gt-btn rounded-md border border-emerald-500/60 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer'
+            : 'gt-btn rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 cursor-pointer';
+        });
+        nodes.forEach((n, i) => {
+          if (n) n.className = st.cls[i];
+        });
+        if (diag) {
+          diag.className = st.diagCls;
+          diag.innerHTML = st.html;
+        }
+      })
+    );
+  })();
+</script>

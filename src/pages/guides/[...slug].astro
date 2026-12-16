@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import ClauseMorph from '../../components/ClauseMorph.astro';
+import GoldenThreadCircuit from '../../components/GoldenThreadCircuit.astro';
+import MosaIpSimulator from '../../components/MosaIpSimulator.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -22,6 +25,22 @@ const { Content, headings } = await render(guide);
   prev={guide.data.prevHref && guide.data.prevTitle ? { title: guide.data.prevTitle, href: guide.data.prevHref } : undefined}
   next={guide.data.nextHref && guide.data.nextTitle ? { title: guide.data.nextTitle, href: guide.data.nextHref } : undefined}
 >
+  {guide.id === 'soo-vs-sow-vs-pws' && (
+    <div class="mb-8">
+      <ClauseMorph />
+    </div>
+  )}
+  {guide.id === 'wbs-golden-thread' && (
+    <div class="mb-8">
+      <GoldenThreadCircuit />
+    </div>
+  )}
+  {guide.id === 'data-ip-rights' && (
+    <div class="mb-8">
+      <MosaIpSimulator />
+    </div>
+  )}
+
   <article class="ws-prose">
     <Content />
   </article>
