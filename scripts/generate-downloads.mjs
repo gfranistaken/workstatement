@@ -306,11 +306,12 @@ async function main() {
     const cleanBody = stripWebsiteMeta(body);
     const title = meta.title || id;
 
-    // 1. Gov FAR Edition (.md, .docx, -tables.csv)
-    const govMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: Government (FAR / DoD) | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${cleanBody}\n`;
+    // 1. Gov Edition (.md, .docx, -tables.csv)
+    const govEdition = meta.editionLabel || 'Government (FAR / DoD)';
+    const govMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: ${govEdition} | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${cleanBody}\n`;
     fs.writeFileSync(path.join(OUT_DIR, `${id}.md`), govMd, 'utf-8');
 
-    const govRes = buildDocxFromMarkdown(title, meta, cleanBody, 'Government (FAR / DoD)');
+    const govRes = buildDocxFromMarkdown(title, meta, cleanBody, govEdition);
     fs.writeFileSync(path.join(OUT_DIR, `${id}.docx`), await Packer.toBuffer(govRes.doc));
     if (govRes.csvRows.length > 0) {
       fs.writeFileSync(path.join(OUT_DIR, `${id}-tables.csv`), toCsv(govRes.csvRows), 'utf-8');

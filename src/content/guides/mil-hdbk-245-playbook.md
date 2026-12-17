@@ -63,4 +63,4 @@ Ordering a Data Item Description (DID) **"untailored"** forces the contractor to
 1. **Lock the Product-Oriented WBS First:** Never start writing Section 3.0 prose until your Level 1–3 product WBS (MIL-STD-881F or PMI) obeys the 100% Rule.
 2. **Map Section 3.0 Paragraphs 1:1 to WBS Elements:** Every Section 3.x header explicitly cites `(WBS 1.x.y)` so cost, schedule, and technical scope share one backbone.
 3. **Compile Section 2.0 *After* Section 3.0 Is Written:** Only include standards in Section 2.0 that were actually invoked and tailored in Section 3.0—zero "Kitchen Sink" dumps.
-4. **Reconcile Exhibit A (CDRL/SDRL) Bidirectionally:** Run your draft through our [100% Local WS-LINT Auditor](/builder#linter) to verify **0 Ghost Deliverables** and **0 Orphan CDRLs** before RFP release.
+4. **Reconcile Exhibit A (CDRL/SDRL) Bidirectionally:** Audit every deliverable citation across Section 3.0 and Appendix B to verify **0 Ghost Deliverables** and **0 Orphan CDRLs** before RFP release.

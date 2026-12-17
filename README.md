@@ -1,12 +1,12 @@
 # WorkStatement.com
 
-The definitive practitioner handbook, template library, and interactive Golden-Thread builder for writing **Statements of Objectives (SOO)**, **Statements of Work (SOW)**, **Performance Work Statements (PWS)**, and **Work Breakdown Structures (WBS)** across Government (FAR/DoD) and Commercial B2B programs.
+The definitive practitioner handbook and template library for writing **Statements of Objectives (SOO)**, **Statements of Work (SOW)**, **Performance Work Statements (PWS)**, and **Work Breakdown Structures (WBS)** across Government (FAR/DoD) and Commercial B2B programs.
 
 ## Stack
 
 - **Astro 5 (Static Output)** + **Tailwind CSS v4** + **MDX**
 - **Build-time `.docx`, `.md`, and `.csv` generator** (`scripts/generate-downloads.mjs`)
-- **Zero-backend client-side tools**: 60-Second Format Selector, Golden-Thread Outline Builder, 6-Point Red-Team Draft Linter, Searchable Rosetta Stone, and `⌘K` instant search.
+- **Zero-backend client-side reference tools**: 60-Second Format Selector, MIL-STD-881F WBS × DID Overlay, Searchable Rosetta Stone, and `⌘K` instant search.
 - **Hosted on Cloudflare** (Cloudflare Pages or Workers Static Assets via `wrangler.jsonc`).
 
 ## Local Development

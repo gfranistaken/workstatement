@@ -12,9 +12,12 @@ const pathways = [
     pricing: 'CPIF / FPIF (TMRR & EMD) → FFP (LRIP / FRP)',
     reviews: 'ASR → SRR → SFR → PDR → CDR → TRR → PRR → FCA / PCA',
     wbsDepth: 'MIL-STD-881F Level 3–4 (Full Commodity Appendix A–K)',
-    dids: ['DI-MGMT-81334D (CWBS)', 'DI-MGMT-81861C (IPMDAR)', 'DI-SESS-81000F (TDP)', 'DI-SAFT-80101D (SSHA)'],
+    dids: ['DI-MGMT-81334D (CWBS)', 'DI-MGMT-81861D (IPMDAR)', 'DI-SESS-81000F (TDP)', 'DI-SAFT-80101D (SSHA)'],
     guidance: 'Use a 3–5 page SOO during TMRR competitive prototyping to unlock architectural trade space, then transition to a stage-gated SOW or milestone PWS for EMD qualification and a strict configuration-locked Build-to-Print SOW for Full-Rate Production.',
     templates: [
+      { label: 'Clean-Sheet System Development (SOO · SOW)', href: '/templates/new-system-development' },
+      { label: 'Space Systems & Payload Integration (SOW · PWS)', href: '/templates/space-systems-payload' },
+      { label: 'Platform Mod & A/B-Kit Integration (SOW)', href: '/templates/platform-modification-integration' },
       { label: 'Hardware Subsystem Redesign (SOO · SOW · PWS)', href: '/templates/hardware-redesign' },
       { label: 'System Integration & LRIP (SOW)', href: '/templates/system-integration-lrip' },
       { label: 'Build-to-Print Manufacturing (SOW)', href: '/templates/build-to-print-manufacturing' },
@@ -33,8 +36,10 @@ const pathways = [
     dids: ['DI-MGMT-81453C (DAL)', 'DI-SESS-81248B (Open ICD)', 'DI-NDTI-80809B (Test Report)'],
     guidance: 'MTA is exempt from JCIDS and traditional DoDI 5000.85 milestones. NEVER bog down an MTA contract with a 40-page prescriptive SOW or 35 paper CDRLs—use a crisp 3-page SOO or outcome PWS paired with a Data Accession List (DAL) and Unlimited-Rights Open ICDs.',
     templates: [
-      { label: 'R&D & Concept Exploration (SOO)', href: '/templates/rd-concept-exploration' },
-      { label: 'Hardware Subsystem Redesign (SOO)', href: '/templates/hardware-redesign?format=soo' },
+      { label: 'MTA Rapid Prototyping (SOO · PWS)', href: '/templates/mta-rapid-prototyping' },
+      { label: 'Autonomous / Unmanned Systems (SOO · PWS)', href: '/templates/autonomous-unmanned-systems' },
+      { label: 'Rapid Fielding & Urgent Capability (PWS)', href: '/templates/rapid-fielding-urgent-capability' },
+      { label: 'OTA Prototype Agreement (SOO · PWS)', href: '/templates/ota-prototype' },
     ],
   },
   {
@@ -51,6 +56,7 @@ const pathways = [
     guidance: 'Replace legacy waterfall PDR/CDR and static monthly PDF CDRLs with a contractual Definition of Done (DoD), continuous Git/CI-CD repository ownership, automated DORA/flow metrics, and CycloneDX SBOM delivery.',
     templates: [
       { label: 'Agile Software & DevSecOps (SOO · PWS)', href: '/templates/agile-software-devsecops' },
+      { label: 'Cloud Migration & Modernization (PWS)', href: '/templates/cloud-migration-modernization' },
       { label: 'Data & AI/ML Engineering (PWS)', href: '/templates/ai-ml-engineering' },
       { label: 'Cybersecurity, RMF ATO & SOC (PWS)', href: '/templates/cybersecurity-rmf-ato' },
     ],
@@ -68,7 +74,7 @@ const pathways = [
     dids: ['DI-SAFT-80101D (Pre-Test Safety Release)', 'DI-NDTI-80809B (Test Data)', 'DI-SESS-81248B (ICD)'],
     guidance: 'Speed to field is paramount. Strip Section 2.0 to mandatory safety and interface baselines only, enforce 5-business-day Government review clocks, and pair rapid fielding with a follow-on sustainment transition option.',
     templates: [
-      { label: 'Hardware Subsystem Redesign (PWS)', href: '/templates/hardware-redesign?format=pws' },
+      { label: 'Rapid Fielding & Urgent Capability (PWS)', href: '/templates/rapid-fielding-urgent-capability' },
       { label: 'Independent V&V & Certification (SOW)', href: '/templates/independent-vv-testing' },
     ],
   },
@@ -82,10 +88,14 @@ const pathways = [
     pricing: 'FFP Monthly Recurring / Per-Unit MRO + O&A CLIN',
     reviews: '30/60/90 Transition Gate · Monthly PRS / CPARS Surveillance',
     wbsDepth: 'Service-Line / Outcome WBS (Strictly Severable)',
-    dids: ['DI-SESS-80255B (FRACAS)', 'DI-SESS-81974 (DMSMS)', 'DI-MGMT-81991 (PMR)'],
+    dids: ['DI-SESS-80255B (FRACAS)', 'DI-MGMT-82273 (DMSMS)', 'DI-MGMT-81991 (PMR)'],
     guidance: 'FAR 37.6 mandates Performance-Based Services Acquisition (PBSA) as the default. Every PWS must pair measurable Acceptable Quality Levels (AQLs) in a PRS table with a standalone unilateral Government QASP (FAR 46.4). For SETA/A&AS advisory, enforce strict FAR 37.104 Non-Personal Services & FAR 9.5 OCI firewalls.',
     templates: [
-      { label: 'Depot MRO & Sustainment (PWS)', href: '/templates/depot-mro-sustainment' },
+      { label: 'CLS & Fleet Availability PBL (PWS)', href: '/templates/cls-pbl-fleet-sustainment' },
+      { label: 'Product / Capacity-as-a-Service XaaS (PWS)', href: '/templates/product-capacity-as-a-service' },
+      { label: 'TDP Reverse Engineering & Breakout (SOW)', href: '/templates/tdp-reverse-engineering' },
+      { label: 'Remediation, D&D & Demilitarization (SOW · PWS)', href: '/templates/remediation-decommissioning-demil' },
+      { label: 'Depot MRO & Repair (PWS)', href: '/templates/depot-mro-sustainment' },
       { label: 'IT Managed Services & NOC/SOC (PWS)', href: '/templates/it-managed-services' },
       { label: 'Logistics, Warehousing & 3PL (PWS)', href: '/templates/logistics-3pl-supply-chain' },
       { label: 'Engineering & Advisory / SETA (SOW)', href: '/templates/engineering-advisory' },
@@ -121,9 +131,9 @@ const pathways = [
     dids: ['Tailored Commercial Artifacts + Open ICD (No Mandatory DD 1423 Bloat)'],
     guidance: 'OTAs are not subject to the FAR/DFARS, enabling rapid engagement with non-traditional defense tech startups. Keep the SOO under 4 pages, negotiate custom IP/MOSA open-interface terms directly in the agreement, and include the statutory 10 U.S.C. § 4022(f) follow-on production language upfront.',
     templates: [
+      { label: 'OTA Prototype Agreement (SOO · PWS)', href: '/templates/ota-prototype' },
+      { label: 'MTA Rapid Prototyping (SOO · PWS)', href: '/templates/mta-rapid-prototyping' },
       { label: 'R&D & Concept Exploration (SOO)', href: '/templates/rd-concept-exploration' },
-      { label: 'Agile Software & DevSecOps (SOO)', href: '/templates/agile-software-devsecops?format=soo' },
-      { label: 'Data & AI/ML Engineering (PWS)', href: '/templates/ai-ml-engineering' },
     ],
   },
 ];

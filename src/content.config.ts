@@ -30,6 +30,7 @@ const templates = defineCollection({
     hasWbs: z.boolean().default(true),
     hasDeliverables: z.boolean().default(true),
     hasPrs: z.boolean().default(false),
+    editionLabel: z.string().optional(),
     order: z.number().default(1),
   }),
 });

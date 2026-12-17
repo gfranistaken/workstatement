@@ -785,6 +785,62 @@ export interface NuancedCdrlTrigger {
  * for conditional requirements not included in the base workable download.
  */
 export const TEMPLATE_NUANCED_CDRLS: Record<string, NuancedCdrlTrigger[]> = {
+  'new-system-development': [
+    { when: 'MCA program exceeds $20M Cost-Reimbursable threshold requiring full EVMS alongside the native IMS', did: 'DI-MGMT-81861D' },
+    { when: 'Executing full MBSE / SysML Digital Thread from SRR onward under DoDI 5000.97', did: 'DI-SESS-82364' },
+    { when: 'Physics-based M&S or SIL/HIL models are credited for trade studies or verification', did: 'DI-MSSM-81752' },
+    { when: 'Exercising follow-on Initial Spares / Provisioning Option alongside LRIP transition', did: 'DI-PSSS-82301' },
+  ],
+  'mta-rapid-prototyping': [
+    { when: 'Prototype includes embedded software or firmware requiring EO 14028 SBOM & vulnerability tracking', did: 'DI-SCRE-82505' },
+    { when: 'Prototype connects to a DoD network or enclave requiring IATT / RMF artifacts', did: 'DI-MGMT-82001A' },
+    { when: 'Leave-behind Residual Operational Capability (ROC) units require structured operator training', did: 'DI-SESS-81521B' },
+  ],
+  'ota-prototype': [
+    { when: 'Government furnishes CUI requiring NIST SP 800-171 protection under an Agreement Article', did: 'DI-MGMT-82002B' },
+    { when: 'Prototype includes embedded software/firmware requiring commercial CycloneDX SBOM delivery', did: 'DI-SCRE-82505' },
+  ],
+  'rapid-fielding-urgent-capability': [
+    { when: 'Fielded units include embedded software/firmware requiring SBOM & continuous cyber patching', did: 'DI-SCRE-82505' },
+    { when: 'Urgent fielding connects to an operational DoD network requiring IATO / Rapid ATO evidence', did: 'DI-MGMT-82001A' },
+    { when: 'Exercising Interim Contractor Support (ICS) option with closed-loop field failure tracking', did: 'DI-SESS-80255B' },
+  ],
+  'platform-modification-integration': [
+    { when: 'Modifying manned aircraft requiring formal MIL-HDBK-516C Airworthiness & Flight Clearance', did: 'DI-SAFT-80102D' },
+    { when: 'Production retrofit kits include initial spares or peculiar support equipment provisioning', did: 'DI-PSSS-82301' },
+    { when: 'Mission B-Kit includes custom embedded software/firmware requiring SBOM & Cyber DT&E', did: 'DI-SCRE-82505' },
+  ],
+  'autonomous-unmanned-systems': [
+    { when: 'Toggling ACTIVE DoDD 3000.09 Autonomy in Weapon Systems or live-range safety clearance', did: 'DI-SAFT-80102D' },
+    { when: 'Crediting SIL/HIL digital twin simulations for ODD edge-case verification', did: 'DI-MSSM-81752' },
+    { when: 'Enforcing NDAA Section 848 / Blue UAS FOCI-free supply-chain illumination', did: 'DI-MGMT-82256A' },
+  ],
+  'cloud-migration-modernization': [
+    { when: 'Migrating into FedRAMP Moderate/High or DoD IL-4/5 requiring continuous OSCAL/eMASS ATO inheritance', did: 'DI-MGMT-82001A' },
+    { when: 'Containerizing/replatforming applications requiring CycloneDX SBOM & CVE gates', did: 'DI-SCRE-82505' },
+  ],
+  'cls-pbl-fleet-sustainment': [
+    { when: 'Contract includes Post-Deployment Software Support (PDSS) or OFP/MDF cyber patching', did: 'DI-SCRE-82505' },
+    { when: 'Fleet sustainment includes Contractor-Managed Inventory (CMI) & IUID spares reconciliation', did: 'DI-PSSS-82301' },
+    { when: 'Sustaining engineering requires formal Class I ECPs for reliability growth or DMSMS redesign', did: 'DI-SESS-80639E' },
+  ],
+  'product-capacity-as-a-service': [
+    { when: 'Service processes CUI or restricted mission tasking requiring DFARS 252.204-7012 / FedRAMP attestation', did: 'DI-MGMT-82002B' },
+    { when: 'Buyer requires automated API schema versioning & exit data portability documentation', did: 'DI-IPSC-81436A' },
+  ],
+  'tdp-reverse-engineering': [
+    { when: 'Target assembly is a Critical Safety Item (CSI) or flight-critical part requiring hazard equivalence', did: 'DI-SAFT-80101D' },
+    { when: 'Electronic assembly includes programmable firmware/FPGA requiring SBOM & clean-room verification', did: 'DI-SCRE-82505' },
+  ],
+  'space-systems-payload': [
+    { when: 'National Security Space Class A/B mission requiring full MBSE SysML digital thread', did: 'DI-SESS-82364' },
+    { when: 'Mission includes onboard flight software & SPD-5 command authentication requiring SBOM', did: 'DI-SCRE-82505' },
+    { when: 'Contract exceeds $20M Cost-Reimbursable threshold requiring full EVMS alongside launch-window IMS', did: 'DI-MGMT-81861D' },
+  ],
+  'remediation-decommissioning-demil': [
+    { when: 'Site includes explosives/UXO or DoDM 4145.26 ordnance disposal requiring formal SAR approval', did: 'DI-SAFT-80102D' },
+    { when: 'Multi-year CERCLA/PFAS PBR requires logic-linked Federal Facility Agreement (FFA) schedule tracking', did: 'DI-MGMT-81861D' },
+  ],
   'hardware-redesign': [
     { when: 'Contract is Cost-Reimbursable (CPIF/CPFF) > $20M requiring full EVMS alongside the native IMS', did: 'DI-MGMT-81861D' },
     { when: 'Executing full MBSE / SysML Digital Thread where the model replaces static Word specs', did: 'DI-SESS-82364' },
@@ -833,6 +889,120 @@ export const TEMPLATE_RECOMMENDED_CDRLS: Record<string, { label: string; cdrls: 
       { cdrlNo: 'A002', did: 'DI-ADMN-81373', tier: 'Strongly Consider', rationale: 'Concise trade-study & decision-gate briefings.' },
       { cdrlNo: 'A003', did: 'DI-SESS-81248B', tier: 'Consider', rationale: 'Draft Open ICD to preserve MOSA boundaries before EMD.' },
       { cdrlNo: 'A004', did: 'DI-NDTI-80809B', tier: 'Consider', rationale: 'Benchtop PoC empirical test data validating M&S models.' },
+    ],
+  },
+  'new-system-development': {
+    label: 'Clean-Sheet New System Development (SOO · SOW)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-IPSC-81431A', tier: 'Strongly Consider', rationale: 'System/Subsystem Specification Tree (SSS/HRS/SRS) locking the Functional Baseline at SFR.' },
+      { cdrlNo: 'A002', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'Net-new Unlimited-Rights MOSA System & Module ICDs (10 U.S.C. § 4401).' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-82099A', tier: 'Strongly Consider', rationale: 'Open Systems Management Plan (OSMP) partitioning modular KIPs from inception.' },
+      { cdrlNo: 'A004', did: 'DI-SESS-82364', tier: 'Consider', rationale: 'Living Digital System Model (SysML + STEP AP242) establishing ASoT from SRR.' },
+      { cdrlNo: 'A005', did: 'DI-SESS-82168', tier: 'Strongly Consider', rationale: 'TRPP governing SRR, SFR, PDR, PTA, and CDR with 3-tier RFA closure.' },
+      { cdrlNo: 'A006', did: 'DI-MGMT-82133A', tier: 'Strongly Consider', rationale: 'Bi-directional RTVM linking Mission Threads (MOS→MOE→MOP) to HWCI/CSCI.' },
+      { cdrlNo: 'A007', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Brassboard & EDM Developmental Test Reports with raw telemetry.' },
+      { cdrlNo: 'A008', did: 'DI-MGMT-81453C', tier: 'Strongly Consider', rationale: 'Data Accession List (DAL) indexing trade studies, FEA, and native CAD.' },
+    ],
+  },
+  'mta-rapid-prototyping': {
+    label: 'MTA Rapid Prototyping (SOO · PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'Unlimited-Rights External Open ICD enabling rapid payload/follow-on integration.' },
+      { cdrlNo: 'A002', did: 'DI-MGMT-81453C', tier: 'Strongly Consider', rationale: 'DAL-first posture replacing 15+ legacy MCA paper CDRLs.' },
+      { cdrlNo: 'A003', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Operational Utility Demo Telemetry Report & FRACAS-lite anomaly log.' },
+      { cdrlNo: 'A004', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'Tailored Pre-Demo Safety Release (Cat I/II) prior to live warfighter testing.' },
+      { cdrlNo: 'A005', did: 'DI-ADMN-81373', tier: 'Consider', rationale: '1-page monthly milestone burn, schedule & Top-5 risk tracker.' },
+    ],
+  },
+  'ota-prototype': {
+    label: 'OTA Prototype Agreement (§4022 · Non-FAR)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81248B', tier: 'Consider', rationale: 'Commercial-equivalent Open External Interface Spec (no mandatory DD 1423).' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Consider', rationale: 'Commercial Demo Test Cards & raw telemetry verifying § 4022(f) completion.' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-81453C', tier: 'Consider', rationale: 'Lightweight digital repo index replacing government monthly reporting.' },
+    ],
+  },
+  'rapid-fielding-urgent-capability': {
+    label: 'MTA Rapid Fielding & Urgent Capability (PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'Expedited Pre-Fielding Safety Release closing Cat I/II hazards.' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Military-delta verification & 100% unit ATP acceptance data.' },
+      { cdrlNo: 'A003', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'External Host / Network Open ICD for rapid platform integration.' },
+      { cdrlNo: 'A004', did: 'DI-SESS-81253E', tier: 'Strongly Consider', rationale: 'As-built configuration & serialized IUID ledger per fielded lot.' },
+      { cdrlNo: 'A005', did: 'DI-MGMT-81453C', tier: 'Strongly Consider', rationale: 'DAL capturing OEM test heritage, SBOM, and PoR transition artifacts.' },
+    ],
+  },
+  'platform-modification-integration': {
+    label: 'Platform Mod & A/B-Kit Integration (SOW)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81000F', tier: 'Strongly Consider', rationale: 'Unlimited-Rights A-Kit/B-Kit installation drawings verified via KITPROOF.' },
+      { cdrlNo: 'A002', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'Open A-Kit/B-Kit ICD enabling future B-Kit LRU swaps without host mods.' },
+      { cdrlNo: 'A003', did: 'DI-SESS-81253E', tier: 'Strongly Consider', rationale: 'Serialized Tail/Hull/VIN Configuration Status Accounting (CSA) ledger.' },
+      { cdrlNo: 'A004', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'Airworthiness / Platform Safety Release (MIL-HDBK-516C / ShipAlt).' },
+      { cdrlNo: 'A005', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Ground/Flight integration, MIL-STD-464D E3 & post-mod ATP report.' },
+    ],
+  },
+  'autonomous-unmanned-systems': {
+    label: 'Autonomous / Unmanned Systems UxS (SOO · PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'Unlimited-Rights Vehicle/Payload/GCS Open ICD (OMS/STANAG 4586/ROS 2).' },
+      { cdrlNo: 'A002', did: 'DI-IPSC-81442A', tier: 'Strongly Consider', rationale: 'Automated CI/CD Autonomy Software Version Description (SVD) per drop.' },
+      { cdrlNo: 'A003', did: 'DI-MSSM-81752', tier: 'Strongly Consider', rationale: 'SIL/HIL Digital Twin M&S V&V correlation report (DoDI 5000.61).' },
+      { cdrlNo: 'A004', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'STPA / Runtime Assurance (RTA) & Pre-Flight Range Safety Release.' },
+      { cdrlNo: 'A005', did: 'DI-SCRE-82505', tier: 'Strongly Consider', rationale: 'NDAA §848 FOCI-free BOM, CycloneDX SBOM & AIBOM per release.' },
+    ],
+  },
+  'cloud-migration-modernization': {
+    label: 'Cloud Migration & Modernization (PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-IPSC-81431A', tier: 'Strongly Consider', rationale: 'IaC Cloud Landing Zone modules & ADRs in Buyer-owned Git.' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Wave mock-cutover checksum reconciliation, load & DR verification report.' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-81991', tier: 'Strongly Consider', rationale: 'Monthly Wave Velocity, Risk & FinOps cloud spend-variance scorecard.' },
+      { cdrlNo: 'A004', did: 'DI-MGMT-82001A', tier: 'Strongly Consider', rationale: 'FedRAMP / Zero Trust OSCAL Control Inheritance & POA&M package.' },
+    ],
+  },
+  'cls-pbl-fleet-sustainment': {
+    label: 'CLS & Fleet Availability PBL (PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-MGMT-81991', tier: 'Strongly Consider', rationale: 'Monthly Fleet Ao/FMC, LRT, CMI Fill Rate & FSR readiness scorecard.' },
+      { cdrlNo: 'A002', did: 'DI-SESS-80255B', tier: 'Strongly Consider', rationale: 'Closed-loop FRACAS reliability growth & 90-day RCCA triggers.' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-82273', tier: 'Strongly Consider', rationale: 'Quarterly DMSMS obsolescence health & sustaining ECP log.' },
+      { cdrlNo: 'A004', did: 'DI-PSSS-82301', tier: 'Strongly Consider', rationale: 'Reconciled PBL spares & IUID provisioning baseline for phase-out.' },
+    ],
+  },
+  'product-capacity-as-a-service': {
+    label: 'Product / Capacity-as-a-Service XaaS (PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-MGMT-81991', tier: 'Strongly Consider', rationale: 'Monthly capacity utilization, availability/latency SLA & credit report.' },
+      { cdrlNo: 'A002', did: 'DI-IPSC-81436A', tier: 'Consider', rationale: 'Open Tasking & Telemetry Delivery API specification (OpenAPI 3.x).' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-82002B', tier: 'Consider', rationale: 'Annual FedRAMP / SOC 2 Type II security attestation & exit purge cert.' },
+    ],
+  },
+  'tdp-reverse-engineering': {
+    label: 'TDP Reverse Engineering & Second-Source (SOW)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81000F', tier: 'Strongly Consider', rationale: 'Unlimited-Rights MIL-STD-31000C Level-3 Product TDP verified via prove-out build.' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-82326', tier: 'Strongly Consider', rationale: 'Prove-Out First Article AS9102C FAI confirming TDP build-to-print completeness.' },
+      { cdrlNo: 'A003', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'ISO 17025 accredited back-to-back F3I equivalence test report vs. Golden Sample.' },
+      { cdrlNo: 'A004', did: 'DI-SESS-81022E', tier: 'Strongly Consider', rationale: 'Physical Configuration Audit (PCA) certification locking the breakout baseline.' },
+    ],
+  },
+  'space-systems-payload': {
+    label: 'Space Systems & Payload Integration (SOW · PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-SESS-81248B', tier: 'Strongly Consider', rationale: 'Unlimited-Rights Payload, Launch Vehicle (CLA) & Ground TT&C / Optical ICDs.' },
+      { cdrlNo: 'A002', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'MIL-STD-1540E TVAC/Vib acceptance, DITL & On-Orbit Checkout (OOC) report.' },
+      { cdrlNo: 'A003', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'Launch Range Safety (AFSPCMAN 91-710) & DoDI 3100.12 Orbital Debris (ODAR).' },
+      { cdrlNo: 'A004', did: 'DI-MGMT-82001A', tier: 'Strongly Consider', rationale: 'SPD-5 Space Cyber, TRANSEC/COMSEC command auth & CycloneDX SBOM.' },
+    ],
+  },
+  'remediation-decommissioning-demil': {
+    label: 'Remediation, D&D & Demilitarization (SOW · PWS)',
+    cdrls: [
+      { cdrlNo: 'A001', did: 'DI-NDTI-80809B', tier: 'Strongly Consider', rationale: 'Signed Certificates of Demil/COMSEC Destruction or validated ELAP NFA closure report.' },
+      { cdrlNo: 'A002', did: 'DI-SAFT-80102D', tier: 'Strongly Consider', rationale: 'CIH-signed HAZWOPER / EM 385-1-1 HASP & DoDM 4145.26 Explosives Safety Plan.' },
+      { cdrlNo: 'A003', did: 'DI-MGMT-81991', tier: 'Strongly Consider', rationale: 'Serialized chain-of-custody, EPA 8700-22 manifest ledger & PBR plume tracker.' },
+      { cdrlNo: 'A004', did: 'DI-MGMT-81453C', tier: 'Consider', rationale: 'DAL archiving Administrative Record, TSDF permits, GIS plumes & lab packages.' },
     ],
   },
   'hardware-redesign': {

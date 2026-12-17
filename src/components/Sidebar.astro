@@ -32,7 +32,7 @@ function isGroupOpenByDefault(groupTitle: string, items: { href: string }[]) {
   // Keep Core, Guides, and Tools open; collapse extra Template domain groups unless active or on /templates
   if (!groupTitle.startsWith('Templates')) return true;
   if (normCurrent === '/templates') return true;
-  return groupTitle === 'Templates · Hardware & Systems';
+  return groupTitle === 'Templates · Hardware & Rapid Acq';
 }
 ---
 

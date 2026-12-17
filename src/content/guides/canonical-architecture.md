@@ -33,7 +33,7 @@ When you download any Word (`.docx`) template from WorkStatement.com, every core
 | **`Appendix A`** | **Aligned Product-Oriented WBS (`MIL-STD-881F`)** | Extract to Section J Attachment in formal UCF solicitations |
 | **`Appendix B`** | **Master Data Requirements List (`CDRL / SDRL`)** | Formalized on DD Form 1423 in Exhibit A in formal UCF solicitations |
 
-> **Why QASP Is NOT Section 6.0:** Under `FAR 37.604`, the **Quality Assurance Surveillance Plan (QASP)** is a unilateral Government surveillance document (Section E / Section J companion—exported separately by our [Golden-Thread Builder](/builder)). Embedding the QASP inside Section C bilaterally freezes Government inspection methods.
+> **Why QASP Is NOT Section 6.0:** Under `FAR 37.604`, the **Quality Assurance Surveillance Plan (QASP)** is a unilateral Government surveillance document (Section E / Section J companion). Embedding the QASP inside Section C bilaterally freezes Government inspection methods.
 >
 > **How SOOs Connect to This Spine:** Statements of Objectives (SOOs) remain lean 2–4 page Section J solicitation documents (`1.0 Purpose & Vision`, `2.0 Scope`, `3.0 Core Objectives`, `4.0 Constraints & Proposal Instructions`). In Section 4.0, instruct offerors to submit their proposed SOW/PWS structured to this exact **`1.0–5.0` / `3.1–3.10` Canonical Skeleton** for instant apples-to-apples evaluation.
 

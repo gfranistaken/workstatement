@@ -9,8 +9,6 @@ nextTitle: "Browse Template Library"
 nextHref: "/templates"
 ---
 
-> **Want to run these checks automatically?** Paste your draft into our [Interactive Red-Team Draft Linter](/builder#linter) to flag weasel words, format violations, orphan deliverable IDs, and CUI/OPSEC leaks in seconds.
-
 ## The 6-Point Red-Team Audit Framework
 
 Before releasing a solicitation package or executing a commercial Master Services Agreement (MSA) Statement of Work, subject your draft to an independent Red-Team review across six failure domains.

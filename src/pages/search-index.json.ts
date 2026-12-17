@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SIDEBAR_NAV } from '../data/navigation';
 import { ROSETTA_TERMS } from '../data/rosetta';
 import { TAXONOMY } from '../data/taxonomy';
 import { DID_REGISTRY } from '../data/dids';
@@ -101,16 +100,6 @@ export const GET: APIRoute = async () => {
         badge: a.bestFormats.join(' · '),
         snippet: `${a.govContext} | ${a.commercialContext}`,
         keywords: `${a.name} ${a.govContext} ${a.commercialContext} ${cat.title} ${a.bestFormats.join(' ')}`.toLowerCase(),
-      }))
-    ),
-    ...SIDEBAR_NAV.filter((g) => g.title === 'Interactive Tools' || g.title === 'Getting Started').flatMap((group) =>
-      group.items.map((item) => ({
-        title: item.title,
-        href: item.href,
-        category: group.title,
-        badge: item.badge || '',
-        snippet: '',
-        keywords: `${item.title} ${group.title} ${item.badge || ''}`.toLowerCase(),
       }))
     ),
   ];

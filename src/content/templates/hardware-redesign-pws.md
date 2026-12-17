@@ -15,7 +15,7 @@ order: 3
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and synchronized 1:1 with the SOW's WBS and `DLV-01`–`DLV-24` CDRLs. Grants the Contractor full autonomy over internal engineering processes while binding outcomes to Section 4.0 PRS thresholds. *(Keep the Government's QASP as a separate Section E/J companion artifact—exported standalone via `/builder`—so surveillance methods never freeze bilaterally inside Section C).*
+> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and synchronized 1:1 with the SOW's WBS and `DLV-01`–`DLV-24` CDRLs. Grants the Contractor full autonomy over internal engineering processes while binding outcomes to Section 4.0 PRS thresholds. *(Keep the Government's QASP as a separate Section E/J companion artifact so surveillance methods never freeze bilaterally inside Section C).*
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

@@ -15,7 +15,7 @@ order: 5
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and aligned to `DoDI 5000.87`, the July 2025 *DoD Software Engineering Guidebook*, Jan 2025 *SW DT&E in DevSecOps*, and June 2025 *Cyber DT&E V3*. Keep the Government's QASP as a separate Section E/J companion artifact (exported via `/builder`).
+> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and aligned to `DoDI 5000.87`, the July 2025 *DoD Software Engineering Guidebook*, Jan 2025 *SW DT&E in DevSecOps*, and June 2025 *Cyber DT&E V3*. Keep the Government's QASP as a separate Section E/J companion artifact.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)
