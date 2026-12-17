@@ -21,7 +21,7 @@ import {
   BorderStyle,
   ShadingType,
 } from 'docx';
-import { PATHWAY_ENABLED_GROUPS, composeTemplateForPathway } from '../src/lib/pathway-composer.mjs';
+import { getPathwaysForGroup, getDefaultPathwayForGroup, composeTemplateForPathway } from '../src/lib/pathway-composer.mjs';
 
 const TEMPLATES_DIR = path.resolve('src/content/templates');
 const OUT_DIR = path.resolve('public/downloads');
@@ -1103,23 +1103,25 @@ async function main() {
       }
     }
 
-    // 2b. Pathway-Specific Variants (MTA & OTA) for Composable Pathway-Enabled Groups
-    if (PATHWAY_ENABLED_GROUPS.has(meta.groupSlug)) {
-      for (const pw of ['mta', 'ota']) {
-        const composed = composeTemplateForPathway(cleanBody, meta, pw);
-        const pwMeta = { ...meta, contractTypes: composed.contractTypes };
-        const pwMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: ${composed.editionLabel} | Contract Types: ${composed.contractTypes} | Source: WorkStatement.com\n\n${composed.body}\n`;
-        fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}.md`), pwMd, 'utf-8');
+    // 2b. Pathway-Specific Variants (MCA / MTA / OTA / SWP / DBS / FAR12) for Multi-Pathway Groups
+    const groupPathways = getPathwaysForGroup(meta.groupSlug);
+    const defaultPw = getDefaultPathwayForGroup(meta.groupSlug);
+    for (const pwObj of groupPathways) {
+      const pw = pwObj.id;
+      if (pw === defaultPw) continue;
+      const composed = composeTemplateForPathway(cleanBody, meta, pw);
+      const pwMeta = { ...meta, contractTypes: composed.contractTypes };
+      const pwMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: ${composed.editionLabel} | Contract Types: ${composed.contractTypes} | Source: WorkStatement.com\n\n${composed.body}\n`;
+      fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}.md`), pwMd, 'utf-8');
 
-        const pwDoc = buildDocxFromMarkdown(title, pwMeta, composed.body, composed.editionLabel);
-        fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}.docx`), await Packer.toBuffer(pwDoc.doc));
+      const pwDoc = buildDocxFromMarkdown(title, pwMeta, composed.body, composed.editionLabel);
+      fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}.docx`), await Packer.toBuffer(pwDoc.doc));
 
-        if (meta.hasWbs === 'true') {
-          const pwWbs = buildWbsDocxFromMarkdown(title, pwMeta, composed.body, composed.editionLabel);
-          if (pwWbs) {
-            fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}-wbs.docx`), await Packer.toBuffer(pwWbs));
-            wbsCount++;
-          }
+      if (meta.hasWbs === 'true') {
+        const pwWbs = buildWbsDocxFromMarkdown(title, pwMeta, composed.body, composed.editionLabel);
+        if (pwWbs) {
+          fs.writeFileSync(path.join(OUT_DIR, `${id}-${pw}-wbs.docx`), await Packer.toBuffer(pwWbs));
+          wbsCount++;
         }
       }
     }
