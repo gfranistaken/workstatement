@@ -2,11 +2,11 @@
 title: "Red-Team Anti-Patterns & Pre-Solicitation Audit Checklist"
 description: "Run every draft SOO, SOW, or PWS through this adversarial 6-point Red-Team checklist before RFP release or contract signature to eliminate scope creep, orphan deliverables, and IP lock-in."
 eyebrow: "Practitioner Guide · Red-Team Audit"
-order: 4
+order: 5
 prevTitle: "Data Requirements & IP Rights"
 prevHref: "/guides/data-ip-rights"
-nextTitle: "Browse Template Library"
-nextHref: "/templates"
+nextTitle: "MIL-HDBK-245E Playbook"
+nextHref: "/guides/mil-hdbk-245-playbook"
 ---
 
 ## The 6-Point Red-Team Audit Framework

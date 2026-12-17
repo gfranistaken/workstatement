@@ -2,7 +2,7 @@
 title: "Mastering the Work Breakdown Structure (WBS) & The Golden Thread"
 description: "How to architect product-oriented WBS hierarchies using MIL-STD-881F and PMI standards, enforce the 100% Rule, and maintain an unbroken Golden Thread across SOW/PWS, WBS, IMS, and CDRLs."
 eyebrow: "Practitioner Guide · Volume 2"
-order: 2
+order: 3
 prevTitle: "SOO vs. SOW vs. PWS"
 prevHref: "/guides/soo-vs-sow-vs-pws"
 nextTitle: "Data Requirements & IP Rights"

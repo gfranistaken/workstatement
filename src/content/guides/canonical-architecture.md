@@ -3,6 +3,10 @@ title: "Canonical Section Architecture (Fixed 3.1–3.10 Spine)"
 description: "Why every SOW and PWS template on WorkStatement.com uses the exact same unchanging 1.0–5.0 and 3.1–3.10 numbering skeleton—and how protest-proof [RESERVED] sections work."
 eyebrow: "Standard Architecture"
 order: 1
+prevTitle: "All Guides & Playbooks"
+prevHref: "/guides"
+nextTitle: "SOO vs. SOW vs. PWS"
+nextHref: "/guides/soo-vs-sow-vs-pws"
 readTime: "6 min read"
 ---
 

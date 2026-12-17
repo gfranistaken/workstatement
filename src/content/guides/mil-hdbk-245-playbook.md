@@ -2,7 +2,7 @@
 title: "MIL-HDBK-245E SOW Authoring Playbook & DID Tailoring Reference"
 description: "Distilled from the official DoD Handbook for Preparation of Statement of Work (MIL-HDBK-245E): Uniform Contract Format (UCF) boundaries, enforceable verb discipline, and Block 16 DID tailoring recipes."
 eyebrow: "Standards Reference · MIL-HDBK-245E"
-order: 5
+order: 6
 prevTitle: "Red-Team Anti-Patterns"
 prevHref: "/guides/red-team-checklist"
 nextTitle: "Atomic Clause Library"
@@ -50,7 +50,7 @@ Ordering a Data Item Description (DID) **"untailored"** forces the contractor to
 | DID Code | Deliverable Title | Common Bloat Trap | Copy-Paste Block 16 Tailoring Script |
 | --- | --- | --- | --- |
 | **`DI-MGMT-81334D`** | Contract Work Breakdown Structure (CWBS) | Static Word tables that drift from IMS. | *"Deliver in Contractor native Excel/XML format aligned to MIL-STD-881F Level 3; WBS Dictionary required for Level 3+ only."* |
-| **`DI-MGMT-81861C`** | Integrated Program Management Data & Analysis (IPMDAR) | Full EVMS imposed on small FFP/prototyping contracts. | *"Tailor to Schedule Submittal (IMS in native MS Project .mpp/.xml) and monthly Variance Narrative only; full ANSI/EIA-748 EVMS certification waived."* |
+| **`DI-MGMT-81861D`** | Integrated Program Management Data & Analysis (IPMDAR) | Full EVMS imposed on small FFP/prototyping contracts. | *"Tailor to Schedule Submittal (IMS in native MS Project .mpp/.xml) and monthly Variance Narrative only; full ANSI/EIA-748 EVMS certification waived."* |
 | **`DI-SESS-81000F`** | Product Engineering Design Data & TDP | Vendor delivers flattened PDFs instead of native CAD. | *"Deliver Level 2/3 Developmental TDP in native editable 3D CAD (STEP AP242 + native) and native schematic/BOM files; PDF-only submittals rejected."* |
 | **`DI-MGMT-81453C`** | Data Accession List (DAL) | Ordering 30 separate monthly status CDRLs. | *"Contractor internal working artifacts shall be indexed monthly in the DAL and made available via live digital repository within 5 business days of request."* |
 | **`DI-NDTI-80566A`** | Test Plan / Test Procedure | Unbounded review cycles delaying test readiness. | *"Contractor format acceptable provided 100% requirements-to-test traceability matrix is included; Buyer approval clock is 10 business days."* |

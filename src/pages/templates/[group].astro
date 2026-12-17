@@ -185,7 +185,12 @@ const templateJsonLd = items.map((it) => ({
             </div>
             <div>
               <span class="text-slate-400">Best Pricing:</span>{' '}
-              <strong class="text-slate-800 dark:text-slate-200">{item.data.contractTypes}</strong>
+              <strong
+                class="pathway-pricing-text text-slate-800 dark:text-slate-200"
+                data-default-pricing={item.data.contractTypes}
+              >
+                {item.data.contractTypes}
+              </strong>
             </div>
             <div>
               <span class="text-slate-400">CDRLs / DIDs:</span>{' '}
@@ -205,6 +210,15 @@ const templateJsonLd = items.map((it) => ({
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               <span>Download Word (.docx)</span>
+            </a>
+
+            <a
+              href={`/downloads/${item.id}-commercial.docx`}
+              download
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+              title="Commercial B2B / MSA edition with Rosetta Stone terminology"
+            >
+              <span>Commercial (.docx)</span>
             </a>
 
             <a
@@ -444,6 +458,24 @@ const templateJsonLd = items.map((it) => ({
         document.querySelectorAll('.copy-md-btn[data-copy-base]').forEach((btn) => {
           const base = btn.getAttribute('data-copy-base');
           if (base) btn.setAttribute('data-copy-url', `/downloads/${base}${suffix}.md`);
+        });
+        const pricingByPw = {
+          mca: 'CPIF, FPIF, Phased MCA Milestones (DoDI 5000.85)',
+          mta: 'FPIF, FFP PM Decision Gates, MTA (DoDI 5000.80)',
+          ota: 'Fixed-Price Payable Milestones, Non-FAR OTA (§ 4022)',
+          swp: 'FFP Agile Capacity Pods, Modular SWP Orders (DoDI 5000.87)',
+          dbs: 'FFP Business Wave Milestones, DoDI 5000.75 DBS',
+          far12: 'FAR Part 12 Commercial Services (FFP / Subscription)',
+          pbsa: 'FFP Performance-Based Services (DoDI 5000.74 / FAR 37.6)',
+          cato: 'FFP Agile SecOps & Continuous ATO (DoDI 5000.87)',
+          cso: 'CSO / OTA Operational Capacity Pilot (§ 3458 / § 4022)',
+          idiq: 'Multi-Award IDIQ Task Order (FAR Subpart 16.5)',
+        };
+        document.querySelectorAll('.pathway-pricing-text').forEach((el) => {
+          el.textContent =
+            pwId === defaultPathway
+              ? el.getAttribute('data-default-pricing') || ''
+              : pricingByPw[pwId] || el.getAttribute('data-default-pricing') || '';
         });
         if (updateUrl) {
           const url = new URL(window.location.href);

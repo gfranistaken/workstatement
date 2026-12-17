@@ -7,15 +7,8 @@ interface Props {
 
 const { currentPath } = Astro.props;
 
-function isTabActive(prefixes: string[], label: string) {
+function isTabActive(prefixes: string[]) {
   if (currentPath === '/') return false;
-  // Avoid double-highlighting "Guides" when inside "WBS & Data" specific guides
-  if (
-    label === 'Guides' &&
-    (currentPath.startsWith('/guides/wbs-golden-thread') || currentPath.startsWith('/guides/data-ip-rights'))
-  ) {
-    return false;
-  }
   return prefixes.some((p) => currentPath === p || currentPath.startsWith(p + '/'));
 }
 ---
@@ -112,7 +105,7 @@ function isTabActive(prefixes: string[], label: string) {
   <div class="border-t border-slate-200/70 dark:border-slate-800/70">
     <nav aria-label="Primary sections" class="mx-auto flex max-w-[1440px] items-center gap-6 overflow-x-auto px-4 sm:px-6 lg:px-8 text-[13.5px] font-medium">
       {TOP_TABS.map((tab) => {
-        const active = isTabActive(tab.matchPrefix, tab.label);
+        const active = isTabActive(tab.matchPrefix);
         return (
           <a
             href={tab.href}

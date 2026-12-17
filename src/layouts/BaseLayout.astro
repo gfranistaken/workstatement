@@ -190,8 +190,6 @@ const jsonLdGraph = {
         if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
           document.documentElement.classList.add('dark');
         }
-        const storedSector = localStorage.getItem('ws-sector') || 'gov';
-        document.documentElement.dataset.sector = storedSector;
       })();
     </script>
   </head>
@@ -207,93 +205,6 @@ const jsonLdGraph = {
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem('ws-theme', isDark ? 'dark' : 'light');
-      });
-
-      // Global Rosetta Stone DOM translator for template & guide prose
-      const COMM_RULES = [
-        [/Contracting Officer's Representative \(COR\)/g, 'Technical Project Monitor (TPM)'],
-        [/Contracting Officer \(CO\s*\/\s*KO\)/g, 'Procurement Lead'],
-        [/Contracting Officer \(CO\)/g, 'Procurement Lead'],
-        [/Government Program Team \(GPT\)/g, 'Customer Core Team'],
-        [/Contract Data Requirements List \(CDRL\)/g, 'Supplier Data Requirements List (SDRL)'],
-        [/Performance Requirements Summary \(PRS\)/g, 'Service Level Agreement (SLA) Matrix'],
-        [/Quality Assurance Surveillance Plan \(QASP\)/g, 'Buyer Governance & Acceptance Audit Plan'],
-        [/Government Rights in Data \(GRID\)/g, 'Background & Foreground IP Rights Schedule'],
-        [/Government Furnished Property \(GFP\)/g, 'Customer Furnished Property (CFP)'],
-        [/Government Furnished Equipment \(GFE\)/g, 'Customer Furnished Equipment (CFE)'],
-        [/Government Furnished Information \(GFI\)/g, 'Customer Furnished Information (CFI)'],
-        [/\bCDRL\s*\/\s*SDRL\b/g, 'SDRL'],
-        [/\bCDRLs\b/g, 'SDRLs'],
-        [/\bCDRL\b/g, 'SDRL'],
-        [/\bCLINs\b/g, 'Stage-Gate Milestones'],
-        [/\bCLIN\b/g, 'Stage-Gate Milestone'],
-        [/\bCOR\b/g, 'TPM'],
-        [/\bQASP\b/g, 'Buyer Audit Plan'],
-        [/\bGFP\/GFE\/GFI\b/g, 'CFP/CFE/CFI'],
-        [/\bGRID\b/g, 'IP Rights Schedule'],
-      ];
-
-      // Cache original text nodes inside .ws-sector-translate containers so toggling back to Gov is lossless
-      const originalNodeText = new WeakMap();
-
-      function applySectorToDom(sector) {
-        // 1. Dual-sector download links & badges
-        document.querySelectorAll('[data-gov-href][data-comm-href]').forEach((el) => {
-          el.setAttribute('href', sector === 'comm' ? el.getAttribute('data-comm-href') : el.getAttribute('data-gov-href'));
-        });
-        document.querySelectorAll('[data-gov-copy][data-comm-copy]').forEach((el) => {
-          el.setAttribute('data-copy-url', sector === 'comm' ? el.getAttribute('data-comm-copy') : el.getAttribute('data-gov-copy'));
-        });
-        document.querySelectorAll('[data-gov-text][data-comm-text]').forEach((el) => {
-          el.textContent = sector === 'comm' ? el.getAttribute('data-comm-text') : el.getAttribute('data-gov-text');
-        });
-
-        // 2. Live prose translation inside template articles
-        document.querySelectorAll('.ws-sector-translate').forEach((container) => {
-          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-          let node;
-          while ((node = walker.nextNode())) {
-            if (!originalNodeText.has(node)) {
-              originalNodeText.set(node, node.nodeValue || '');
-            }
-            const orig = originalNodeText.get(node);
-            if (sector === 'gov') {
-              if (node.nodeValue !== orig) node.nodeValue = orig;
-            } else {
-              let translated = orig;
-              for (const [re, rep] of COMM_RULES) {
-                translated = translated.replace(re, rep);
-              }
-              if (node.nodeValue !== translated) node.nodeValue = translated;
-            }
-          }
-        });
-      }
-
-      function syncSectorButtons(sector) {
-        document.documentElement.dataset.sector = sector;
-        document.querySelectorAll('.sector-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-sector') === sector;
-          if (active) {
-            btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs', 'dark:bg-slate-800', 'dark:text-white');
-            btn.classList.remove('text-slate-500', 'dark:text-slate-400');
-          } else {
-            btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs', 'dark:bg-slate-800', 'dark:text-white');
-            btn.classList.add('text-slate-500', 'dark:text-slate-400');
-          }
-        });
-        applySectorToDom(sector);
-        window.dispatchEvent(new CustomEvent('ws:sector-change', { detail: { sector } }));
-      }
-
-      syncSectorButtons(localStorage.getItem('ws-sector') || 'gov');
-
-      document.querySelectorAll('.sector-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sector = btn.getAttribute('data-sector') || 'gov';
-          localStorage.setItem('ws-sector', sector);
-          syncSectorButtons(sector);
-        });
       });
 
       // Mobile sidebar drawer

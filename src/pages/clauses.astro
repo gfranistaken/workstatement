@@ -1,151 +1,93 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
-
-const clauses = [
-  {
-    id: 'review-clock',
-    title: 'Bilateral Buyer Deliverable Review Clock (Anti-Delay Shield)',
-    category: 'Governance & Schedule',
-    formats: ['SOW', 'PWS'],
-    why: 'Prevents Buyer-Caused Delay & Unabsorbed Overhead claims when an engineering review stalls silently in a COR/TPM inbox.',
-    gov: `For all Deliverables designated Approval ("A") in Exhibit A (CDRL), the Government Program Team shall provide consolidated written approval or specific defect comments within ten (10) business days of receipt. Where Buyer review delay beyond ten (10) business days demonstrably impacts the IMS critical path (exhausting total float), the Contracting Officer (CO) will execute a bilateral schedule modification (FAR 43.103) extending impacted milestones day-for-day.`,
-    comm: `For all Deliverables designated Formal Approval in the Supplier Data Requirements List (SDRL), the Customer Core Team shall provide consolidated written sign-off or actionable defect notes within ten (10) business days of receipt. Any Buyer review overrun beyond ten (10) business days automatically extends dependent downstream milestone dates day-for-day without penalty to Supplier.`,
-  },
-  {
-    id: 'mosa-icd',
-    title: 'MOSA Open-ICD & Anti-IP-Lock-In Boundary',
-    category: 'IP & Data Rights',
-    formats: ['SOO', 'SOW', 'PWS'],
-    why: 'Separates vendor proprietary internals ("secret sauce") from open Form-Fit-Function interfaces so the Buyer can re-compete sustainment in Year 3.',
-    gov: `The Contractor shall segregate proprietary Background/Limited Rights designs at the lowest practicable subassembly level and deliver all external mechanical, electrical, thermal, and diagnostic Interface Control Documents (ICDs) with Unlimited Rights (DFARS 252.227-7013). Pre-award Government Rights in Data (GRID) assertions shall be submitted per DFARS 252.227-7017 in Section H/K prior to award; any post-award additions require written CO approval for inadvertent omissions prior to delivery per DFARS 252.227-7013(e).`,
-    comm: `Supplier retains ownership of pre-existing Background IP isolated at the internal module level, provided that all external Form-Fit-Function mechanical, electrical, and API Interface Specifications are delivered as Buyer-owned Foreground IP (or perpetual, royalty-free, transferable license) sufficient to enable third-party integration and competitive follow-on procurement.`,
-  },
-  {
-    id: 'ai-zero-training',
-    title: 'AI / LLM Data Sovereignty & Zero-External-Training Mandate',
-    category: 'AI / ML & Cyber',
-    formats: ['PWS', 'SOW'],
-    why: 'Blocks vendors from leaking proprietary/mission prompts, fine-tuning weights, or RAG corpora into commercial foundation model training pools.',
-    gov: `Zero-External-Training Mandate: All Government Furnished Information (GFI), operational prompts, telemetry logs, embeddings, and fine-tuned model weights produced under this contract remain the exclusive property of the Government. The Contractor shall enforce technical tenant isolation prohibiting any ingestion, caching, or secondary training of external commercial foundation models.`,
-    comm: `Data Sovereignty & Zero-Training Clause: All Customer datasets, prompts, RAG indices, and fine-tuned weights remain Customer Confidential Property. Supplier shall guarantee zero-data-retention API endpoints and contractual/technical isolation prohibiting use of Customer inputs or outputs to train or improve any shared or third-party AI model.`,
-  },
-  {
-    id: 'agile-dod',
-    title: 'Contractual Agile Definition of Done (DoD)',
-    category: 'Software & DevSecOps',
-    formats: ['PWS'],
-    why: 'Stops "90% done" sprint theater by tying acceptance and invoicing to automated CI/CD gates rather than subjective PowerPoint demos.',
-    gov: `A User Story or software increment is contractually accepted ("Done") only when: (1) source code is merged to the Government-owned Git repository; (2) automated unit/integration test coverage is ≥80% with 100% passing; (3) SAST/DAST and container scans show zero (0) unresolved Critical or High vulnerabilities; (4) CycloneDX SBOM is published; and (5) the increment is deployed to the staging/production environment with COR acceptance.`,
-    comm: `A Sprint Increment achieves Contractual Acceptance only when: (1) code and IaC are committed to Customer's Git repository; (2) automated test suite passes at ≥80% coverage; (3) automated security scanning reports zero (0) Critical/High CVEs; (4) updated API documentation and SBOM are generated in CI/CD; and (5) Customer Product Owner verifies acceptance criteria in staging.`,
-  },
-  {
-    id: 'living-repo',
-    title: 'Living Repository Deliverables (Replacing Paper CDRL Bloat)',
-    category: 'Data & Deliverables',
-    formats: ['PWS', 'SOW'],
-    why: 'Eliminates 20–40% vendor bid inflation spent formatting static monthly PDF reports that nobody reads.',
-    gov: `In lieu of static monthly PDF reports, the Contractor shall provide continuous, read-only Government access to live project repositories (Git, Jira/Azure DevOps, CI/CD telemetry, and Data Accession List per DI-MGMT-81453C). Formal CDRL submittals shall be limited to milestone baseline snapshots and statutory financial/safety artifacts explicitly listed in Exhibit A.`,
-    comm: `To eliminate administrative overhead, Supplier shall provide Customer Core Team continuous direct access to live delivery tooling (Git, Jira/Linear, CI/CD dashboards, and automated test telemetry) as the authoritative source of status truth, replacing static weekly/monthly PDF status decks.`,
-  },
-  {
-    id: 'anti-kitchen-sink',
-    title: 'Anti-"Kitchen Sink" Section 2.0 Standards Precedence Clause',
-    category: 'Standards & Compliance',
-    formats: ['SOW', 'PWS'],
-    why: 'Prevents vendors from pricing compliance with 5,000 pages of irrelevant MIL-STD/ISO clauses accidentally dumped into Section 2.0.',
-    gov: `Documents listed in Section 2.0 are mandatory ONLY to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements.`,
-    comm: `Industry standards listed in Section 2.0 apply solely to the specific sections and compliance controls explicitly referenced in Section 3.0. General reference to a standard does not obligate Supplier to certify against unreferenced clauses.`,
-  },
-  {
-    id: 'ber-oa',
-    title: 'Depot MRO Beyond Economical Repair (BER) & Over-and-Above Gate',
-    category: 'Sustainment & MRO',
-    formats: ['PWS', 'SOW'],
-    why: 'Prevents runaway T&M repair bills on damaged inductions by enforcing a hard 65% BER threshold and Contracting Officer authorization gate.',
-    gov: `If incoming teardown reveals damage exceeding 65% of current replacement value (Beyond Economical Repair) or non-standard Over-and-Above (O&A) effort, the Contractor shall halt work within five (5) business days of induction and submit a Firm-Fixed-Price O&A / BER Disposition Report (DLV-02). No O&A work shall proceed without written Contracting Officer (CO) authorization.`,
-    comm: `If diagnostic teardown identifies repair costs exceeding 65% of replacement unit value (BER) or out-of-scope damage, Supplier shall pause repair within five (5) business days and submit an itemized Over-and-Above quote for Procurement Lead approval. Unapproved out-of-scope repairs are performed at Supplier's sole expense.`,
-  },
-  {
-    id: 'non-personal-oci',
-    title: 'Non-Personal Services & Organizational Conflict of Interest (OCI) Firewall',
-    category: 'Advisory & SETA',
-    formats: ['SOW'],
-    why: 'Protects advisory contracts from illegal personal-services conversion and disqualifies advisory firms from unfairly bidding prime hardware/software work.',
-    gov: `This effort is strictly a Non-Personal Services contract (FAR 37.104). Contractor personnel shall not perform inherently governmental functions, direct Government employees, or obligate funds. The Contractor and its affiliates shall execute an Organizational Conflict of Interest (OCI) firewall (FAR Subpart 9.5) barring participation as a prime or subcontractor on hardware/software competitions supported under this SOW through contract award of those follow-on acquisitions.`,
-    comm: `Consultant operates strictly as an independent advisor without authority to bind Customer, direct Customer employees, or approve vendor invoices. Consultant shall maintain an ethical firewall and disclose any commercial partnerships or reseller incentives with vendors evaluated under this engagement.`,
-  },
-  {
-    id: 'fms-security-cooperation',
-    title: 'Foreign Military Sales (FMS) & Export-Releasable Baseline Overlay',
-    category: 'Special Vehicles & Overlays',
-    formats: ['SOW', 'PWS'],
-    why: 'Prevents export-license schedule blowups and accidental release of U.S.-only crypto, EW, or Anti-Tamper baselines on allied/international programs.',
-    gov: `Foreign Military Sales (FMS) Overlay: All tasks, WBS elements, and CDRLs under this effort shall trace directly to DSCA Letter of Offer and Acceptance (LOA) Case [Case-ID]. The Contractor shall segregate U.S.-only classified/COMSEC/EW baselines from Foreign-Releasable configurations in accordance with DoDI 5200.39 (Anti-Tamper) and the Program Security Classification Guide. Export licensing (ITAR 22 CFR 120–130 / TAA / DSP-5 or EAR) shall be submitted ≥120 days prior to foreign-national technical exchange; Government/State Dept license delays beyond standard processing clocks adjust affected milestones day-for-day. Pricing and non-recurring cost recoupment follow DFARS Subpart 225.73.`,
-    comm: `International Export & Localization Overlay: Supplier shall segregate restricted domestic-only encryption/export-controlled modules from international-releasable product configurations prior to shipment. Supplier shall file required export licenses (ITAR/EAR/dual-use) at least ninety (90) days prior to cross-border data or hardware transfer; documented government export-licensing delays outside Supplier's control adjust affected delivery dates day-for-day.`,
-  },
-  {
-    id: 'sbir-phase-iii',
-    title: 'SBIR / STTR Phase III Sole-Source Transition & 20-Year Data Rights',
-    category: 'Special Vehicles & Overlays',
-    formats: ['SOW', 'PWS'],
-    why: 'Preserves statutory 20-year SBIR Data Rights (DFARS 252.227-7018) instead of accidentally overwriting them with standard Unlimited-Rights GRID boilerplate.',
-    gov: `SBIR / STTR Phase III Transition (15 U.S.C. § 638(r)): This contract is awarded as a Phase III follow-on deriving from, extending, or completing technology developed under competitive SBIR/STTR Phase I/II Award [Contract #], satisfying statutory competition requirements without further solicitation. Technical data and computer software generated under this Phase III effort are governed by DFARS 252.227-7018 (20-year SBIR Data Rights Protection Period from award) rather than standard DFARS 252.227-7013/-7014 Unlimited Rights defaults; external host-platform Open Interface Control Documents (ICDs) remain deliverable with Government Purpose / Unlimited Rights solely to the extent required for Program-of-Record integration.`,
-    comm: `Commercial Spin-Out / Venture IP Transition Overlay: Pre-existing startup/innovator technology matured during prior seed or pilot phases remains Supplier Background IP under a 20-year commercial exclusivity / non-disclosure protection window. Customer receives a perpetual internal-use license to deployed deliverables plus open external integration APIs without acquiring rights to transfer Supplier's core algorithms to competing vendors.`,
-  },
-  {
-    id: 'subcontractor-flowdown',
-    title: 'Prime-to-Subcontractor Flow-Down & Buffered SDRL Overlay',
-    category: 'Special Vehicles & Overlays',
-    formats: ['SOW', 'PWS'],
-    why: 'Adapts any Prime Government work statement into a clean Tier-1 Subcontract SOW—fixing privity errors, filtering unnecessary FAR flow-downs, and buffering SDRL dates.',
-    gov: `Subcontract Privity & Flow-Down Overlay: All references to "Contracting Officer (CO)" and "Government" in flowed-down technical specifications mean Prime Contractor's Subcontract Manager and Technical Lead; Subcontractor shall not take technical or scope direction directly from the U.S. Government customer. Mandatory statutory flow-downs apply strictly per Section H (incorporating FAR 52.244-6 commercial-item exemptions where Subcontractor delivers a Commercial Product/Service). All Subcontractor Data Requirements List (SDRL) due dates are buffered five (5) business days ahead of Prime's upstream Government CDRL dates (T-15d vs. T-10d). Subcontractor may submit proprietary Background IP assertions directly to the Government CO in sealed form per DFARS 252.227-7017 to protect trade secrets from the Prime.`,
-    comm: `Tier-1 Supplier Flow-Down Overlay: Supplier takes contractual direction exclusively from Prime Buyer's Procurement Lead and shall not accept scope changes directly from the End Customer. All Supplier Deliverable (SDRL) due dates are scheduled five (5) business days ahead of Prime Buyer's End-Customer milestones to allow integration review. End-Customer witness access and warranty remedies flow down back-to-back solely for Supplier's delivered subsystem.`,
-  },
-  {
-    id: 'idiq-cso-wrapper',
-    title: 'Multi-Award IDIQ Base SOW + Task Order PWS & CSO Ordering Wrapper',
-    category: 'Special Vehicles & Overlays',
-    formats: ['SOO', 'SOW', 'PWS'],
-    why: 'Eliminates redundant boilerplate across Multi-Award IDIQs and Commercial Solutions Openings (CSOs) by separating Base-level governance from Task-Order PRS metrics.',
-    gov: `IDIQ / CSO Ordering Architecture: This Base IDIQ Statement of Work establishes ceiling scope domains, security/CUI baselines, labor/rate ceilings, and overarching program governance. Specific technical deliverables, WBS elements, Performance Requirements Summary (PRS) AQLs, and Period of Performance are defined strictly at the individual Task Order (TO) PWS level; in the event of conflict, the Task Order PWS governs mission scope while the Base IDIQ governs overarching terms. (For 10 U.S.C. § 3458 / DFARS 212.70 Commercial Solutions Openings [CSOs], competitively selected Solution Briefs award directly as FAR Part 12 commercial-item Task Orders or OTAs).`,
-    comm: `MSA / Framework Ordering Architecture: This Master Statement of Work establishes overarching engineering standards, security controls, IP terms, and rate caps. Specific project milestones, acceptance criteria, SLA credits, and pricing are governed by individual signed Project Orders (SOW Exhibits) referencing this Framework; Project Orders take precedence for project-specific deliverables and schedules.`,
-  },
-];
+import { ATOMIC_CLAUSES, CLAUSE_CATEGORIES } from '../data/clauses';
 ---
 
 <DocsLayout
   title="Atomic Clause Library: Battle-Tested Clauses to Steal"
-  description="Copy-paste, litigation-hardened clauses for Buyer review clocks, MOSA IP boundaries, AI data sovereignty, Agile DoD, and anti-bloat governance. Toggle Gov FAR ↔ Commercial in the top bar to switch editions live."
-  eyebrow="Steal This Clause · Gov FAR & Commercial B2B"
+  description={`${ATOMIC_CLAUSES.length} copy-paste, litigation-hardened clauses covering MTA Decision Gates, OTA § 4022(f) follow-on production, MOSA IP boundaries, AI/XaaS data sovereignty, NDAA § 848 FOCI bans, FMS, SBIR Phase III, and Subcontractor Flow-Downs—in both Gov (FAR/OTA) and Commercial B2B editions.`}
+  eyebrow="Steal This Clause · Gov FAR/OTA & Commercial B2B"
+  schemaType="CollectionPage"
   wide={true}
-  prev={{ title: 'Red-Team Checklist', href: '/guides/red-team-checklist' }}
+  prev={{ title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook' }}
   next={{ title: 'Template Library', href: '/templates' }}
 >
+  <!-- Inline Edition Toggle + Category Filter Bar -->
+  <div class="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Edition:</span>
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900" role="group" aria-label="Clause edition">
+          <button
+            type="button"
+            data-clause-edition="gov"
+            aria-pressed="true"
+            class="clause-edition-btn rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+          >
+            Gov (FAR / DoD / OTA)
+          </button>
+          <button
+            type="button"
+            data-clause-edition="comm"
+            aria-pressed="false"
+            class="clause-edition-btn rounded-md px-3 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
+          >
+            Commercial (B2B / MSA)
+          </button>
+        </div>
+      </div>
+      <span id="clause-count" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+        Showing {ATOMIC_CLAUSES.length} of {ATOMIC_CLAUSES.length} clauses
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter clauses by category">
+      {CLAUSE_CATEGORIES.map((cat, idx) => (
+        <button
+          type="button"
+          data-clause-cat={cat}
+          class:list={[
+            'clause-cat-btn rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-emerald-500/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </div>
+
   <div class="space-y-4">
-    {clauses.map((c) => (
+    {ATOMIC_CLAUSES.map((c) => (
       <section
         id={c.id}
-        class="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
+        data-clause-card
+        data-cat={c.category}
+        class="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 {c.category}
               </span>
               {c.formats.map((f) => (
-                <span class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                   {f}
                 </span>
               ))}
             </div>
-            <h2 class="mt-1 text-base font-bold text-slate-900 dark:text-white">{c.title}</h2>
+            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{c.title}</h2>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-300">Why it matters:</strong> {c.why}
+            </p>
           </div>
-
           <button
             type="button"
-            data-clause-id={c.id}
-            class="copy-clause-btn shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+            data-copy-clause={c.id}
+            class="copy-clause-btn shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           >
             Copy Clause
           </button>
@@ -155,29 +97,78 @@ const clauses = [
           id={`clause-text-${c.id}`}
           data-gov-text={c.gov}
           data-comm-text={c.comm}
-          class="mt-3 rounded-lg border-l-2 border-emerald-500 bg-slate-50/80 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:bg-[#0b0f14] dark:text-slate-200"
+          class="mt-4 rounded-xl border-l-3 border-emerald-500 bg-slate-50/90 px-4 py-3 text-[13px] leading-relaxed text-slate-800 dark:bg-slate-950/70 dark:text-slate-200"
         >
           {c.gov}
         </blockquote>
-
-        <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
-          <strong class="text-slate-700 dark:text-slate-300">Why it holds up:</strong> {c.why}
-        </p>
       </section>
     ))}
   </div>
 
   <script is:inline>
-    document.querySelectorAll('.copy-clause-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const id = btn.getAttribute('data-clause-id');
-        const el = document.getElementById(`clause-text-${id}`);
-        if (!el) return;
-        await navigator.clipboard.writeText(el.textContent.trim());
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => (btn.textContent = orig), 1600);
+    (() => {
+      const editionBtns = Array.from(document.querySelectorAll('.clause-edition-btn'));
+      const catBtns = Array.from(document.querySelectorAll('.clause-cat-btn'));
+      const cards = Array.from(document.querySelectorAll('[data-clause-card]'));
+      const countEl = document.getElementById('clause-count');
+
+      function setEdition(ed) {
+        editionBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-clause-edition') === ed;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-emerald-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-xs', active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('dark:text-slate-400', !active);
+        });
+        document.querySelectorAll('blockquote[data-gov-text][data-comm-text]').forEach((bq) => {
+          bq.textContent = ed === 'comm' ? bq.getAttribute('data-comm-text') : bq.getAttribute('data-gov-text');
+        });
+      }
+
+      editionBtns.forEach((btn) =>
+        btn.addEventListener('click', () => setEdition(btn.getAttribute('data-clause-edition') || 'gov'))
+      );
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-clause-cat') || 'All';
+          catBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-emerald-500/60', active);
+            b.classList.toggle('bg-emerald-50', active);
+            b.classList.toggle('text-emerald-700', active);
+            b.classList.toggle('dark:bg-emerald-950/60', active);
+            b.classList.toggle('dark:text-emerald-300', active);
+            b.classList.toggle('border-slate-200', !active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('dark:border-slate-800', !active);
+            b.classList.toggle('dark:bg-slate-900', !active);
+            b.classList.toggle('dark:text-slate-400', !active);
+          });
+          let visible = 0;
+          cards.forEach((c) => {
+            const show = cat === 'All' || c.getAttribute('data-cat') === cat;
+            c.classList.toggle('hidden', !show);
+            if (show) visible++;
+          });
+          if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} clauses`;
+        });
       });
-    });
+
+      document.querySelectorAll('.copy-clause-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-copy-clause');
+          const el = document.getElementById(`clause-text-${id}`);
+          if (!el) return;
+          await navigator.clipboard.writeText((el.textContent || '').trim());
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = orig), 1500);
+        });
+      });
+    })();
   </script>
 </DocsLayout>

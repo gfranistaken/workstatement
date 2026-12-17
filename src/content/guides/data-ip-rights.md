@@ -2,7 +2,7 @@
 title: "Data Requirements & IP Rights Demystified (CDRLs, SDRLs, DIDs & GRID)"
 description: "Prevent data bloat, silent IP lock-in, and orphan deliverables. Learn how to structure bulletproof CDRLs/SDRLs, tailor DIDs, and enforce Modular Open Systems Approach (MOSA) boundaries."
 eyebrow: "Practitioner Guide · Volume 3"
-order: 3
+order: 4
 prevTitle: "WBS & The Golden Thread"
 prevHref: "/guides/wbs-golden-thread"
 nextTitle: "Red-Team Anti-Patterns"

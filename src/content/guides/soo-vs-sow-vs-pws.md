@@ -2,9 +2,9 @@
 title: "The Definitive Guide to Work Statements: SOO vs. SOW vs. PWS"
 description: "Master the spectrum of prescription across Statements of Objectives (SOO), Statements of Work (SOW), and Performance Work Statements (PWS)—with live clause comparisons, contract pricing alignment, and Red-Team anti-patterns."
 eyebrow: "Practitioner Guide · Volume 1"
-order: 1
-prevTitle: "60-Second Format Selector"
-prevHref: "/guides/format-selector"
+order: 2
+prevTitle: "Canonical Architecture"
+prevHref: "/guides/canonical-architecture"
 nextTitle: "WBS & The Golden Thread"
 nextHref: "/guides/wbs-golden-thread"
 ---

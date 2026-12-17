@@ -1,8 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getPathwaysForGroup, PATHWAY_META } from '../../lib/pathway-composer.mjs';
 
 const allTemplates = await getCollection('templates');
+
+function parseCode(code: string): [number, number] {
+  const parts = String(code || '99.99').split('.');
+  return [parseInt(parts[0], 10) || 99, parseInt(parts[1], 10) || 99];
+}
 
 // Group by groupSlug so multi-format archetypes (e.g., Hardware Redesign SOO/SOW/PWS) appear as unified cards
 const groupedMap = new Map<string, typeof allTemplates>();
@@ -12,25 +18,38 @@ for (const t of allTemplates.sort((a, b) => a.data.order - b.data.order)) {
   groupedMap.set(t.data.groupSlug, list);
 }
 
-const groups = Array.from(groupedMap.entries()).map(([slug, items]) => {
-  const primary = items[0];
-  const formats = items.map((i) => i.data.format);
-  return {
-    slug,
-    archetypeCode: primary.data.archetypeCode,
-    category: primary.data.category,
-    title: primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, ''),
-    description: primary.data.description,
-    formats,
-    items,
-    hasWbs: items.some((i) => i.data.hasWbs),
-    hasDeliverables: items.some((i) => i.data.hasDeliverables),
-    hasPrs: items.some((i) => i.data.hasPrs),
-  };
-});
+const groups = Array.from(groupedMap.entries())
+  .map(([slug, items]) => {
+    const primary = items[0];
+    const formats = items.map((i) => i.data.format);
+    const pathways = getPathwaysForGroup(slug);
+    return {
+      slug,
+      archetypeCode: primary.data.archetypeCode,
+      category: primary.data.category,
+      title: primary.data.shortTitle.replace(/^\d+\.\d+\s+/, '').replace(/\s*\((SOO|SOW|PWS)\)$/, ''),
+      description: primary.data.description,
+      formats,
+      pathways,
+      items,
+      hasWbs: items.some((i) => i.data.hasWbs),
+      hasDeliverables: items.some((i) => i.data.hasDeliverables),
+      hasPrs: items.some((i) => i.data.hasPrs),
+    };
+  })
+  .sort((a, b) => {
+    const [aMaj, aMin] = parseCode(a.archetypeCode);
+    const [bMaj, bMin] = parseCode(b.archetypeCode);
+    return aMaj !== bMaj ? aMaj - bMaj : aMin - bMin;
+  });
 
 const categories = ['All', ...Array.from(new Set(groups.map((g) => g.category)))];
 const formatsList = ['All', 'SOO', 'SOW', 'PWS'];
+const pathwayOrder = ['mca', 'mta', 'ota', 'swp', 'dbs', 'pbsa', 'far12', 'cato', 'cso', 'idiq'] as const;
+const pathwaysList = [
+  { id: 'All', shortLabel: 'All' },
+  ...pathwayOrder.map((id) => ({ id, shortLabel: PATHWAY_META[id].shortLabel })),
+];
 
 function fmtBadge(fmt: string) {
   if (fmt === 'SOO') return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800';
@@ -41,7 +60,7 @@ function fmtBadge(fmt: string) {
 
 <DocsLayout
   title="Sanitized Template Library"
-  description="Complete, practitioner-ready SOO, SOW, and PWS templates across hardware, software, AI/ML, sustainment, advisory, and facilities—each with synchronized WBS, deliverables matrices, and one-click Word (.docx), Markdown (.md), and CSV downloads."
+  description="Complete, practitioner-ready SOO, SOW, and PWS templates across hardware, software, AI/ML, sustainment, advisory, and facilities—each with synchronized WBS, deliverables matrices, and one-click Word (.docx), Markdown (.md), and standalone WBS & Dictionary (.docx) downloads."
   eyebrow={`Template Library · ${groups.length} Lifecycle Archetypes · ${allTemplates.length} Full Documents`}
   wide={true}
   prev={{ title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist' }}
@@ -71,7 +90,7 @@ function fmtBadge(fmt: string) {
       <input
         id="tpl-search"
         type="text"
-        placeholder="Search templates (e.g., Agile, AI, MRO, Manufacturing)…"
+        placeholder="Search templates (e.g., MTA, OTA, Agile, AI, MRO)…"
         class="w-full sm:w-72 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
       />
     </div>
@@ -93,6 +112,24 @@ function fmtBadge(fmt: string) {
         </button>
       ))}
     </div>
+
+    <div class="flex flex-wrap items-center gap-1.5" id="pathway-filters">
+      <span class="mr-1 text-xs font-semibold text-slate-500">Pathway:</span>
+      {pathwaysList.map((p, idx) => (
+        <button
+          type="button"
+          data-pathway={p.id}
+          class:list={[
+            'tpl-pathway-btn rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400',
+          ]}
+        >
+          {p.shortLabel}
+        </button>
+      ))}
+    </div>
   </div>
 
   <!-- Template Grid -->
@@ -101,12 +138,14 @@ function fmtBadge(fmt: string) {
       <div
         data-formats={g.formats.join(',')}
         data-category={g.category}
-        data-search={`${g.title} ${g.description} ${g.category} ${g.archetypeCode} ${g.formats.join(' ')}`.toLowerCase()}
+        data-pathways={g.pathways.map((p) => p.id).join(',')}
+        data-search={`${g.title} ${g.description} ${g.category} ${g.archetypeCode} ${g.formats.join(' ')} ${g.pathways.map((p) => `${p.id} ${p.shortLabel} ${p.label}`).join(' ')}`.toLowerCase()}
         class="tpl-card group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 hover:border-emerald-500/60 dark:border-slate-800 dark:bg-slate-900/40 transition-all"
       >
         <div>
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-medium text-slate-400">
+              <span class="font-mono text-slate-500 dark:text-slate-500 mr-1">{g.archetypeCode}</span>
               {g.category}
             </span>
             <div class="flex items-center gap-1">
@@ -118,7 +157,7 @@ function fmtBadge(fmt: string) {
             </div>
           </div>
 
-          <a href={`/templates/${g.slug}`} class="mt-2.5 block">
+          <a href={`/templates/${g.slug}`} data-base-href={`/templates/${g.slug}`} class="tpl-card-link mt-2.5 block">
             <h2 class="text-base font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400 transition-colors">
               {g.title}
             </h2>
@@ -129,6 +168,11 @@ function fmtBadge(fmt: string) {
           </p>
 
           <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            {g.pathways.length > 0 && (
+              <span class="rounded border border-indigo-200/80 bg-indigo-50/70 px-1.5 py-0.5 text-indigo-700 dark:border-indigo-900/70 dark:bg-indigo-950/40 dark:text-indigo-300">
+                {g.pathways.map((p) => p.shortLabel).join(' · ')}
+              </span>
+            )}
             {g.hasWbs && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">WBS Included</span>}
             {g.hasDeliverables && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">CDRL / SDRL</span>}
             {g.hasPrs && <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">PRS / SLA Matrix</span>}
@@ -138,7 +182,8 @@ function fmtBadge(fmt: string) {
         <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <a
             href={`/templates/${g.slug}`}
-            class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+            data-base-href={`/templates/${g.slug}`}
+            class="tpl-card-link inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
           >
             <span>Open Template</span>
             <span>→</span>
@@ -154,6 +199,15 @@ function fmtBadge(fmt: string) {
                 >
                   .docx
                 </a>
+                {g.hasWbs && (
+                  <a
+                    href={`/downloads/${g.items[0].id}-wbs.docx`}
+                    download
+                    class="rounded-md border border-emerald-200/80 bg-emerald-50/70 px-2 py-1 text-[11px] font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+                  >
+                    WBS .docx
+                  </a>
+                )}
                 <a
                   href={`/downloads/${g.items[0].id}.md`}
                   download
@@ -175,20 +229,39 @@ function fmtBadge(fmt: string) {
     const cards = Array.from(document.querySelectorAll('.tpl-card'));
     const fmtBtns = Array.from(document.querySelectorAll('.tpl-fmt-btn'));
     const catBtns = Array.from(document.querySelectorAll('.tpl-cat-btn'));
+    const pathwayBtns = Array.from(document.querySelectorAll('.tpl-pathway-btn'));
     const searchEl = document.getElementById('tpl-search');
     let activeFmt = 'All';
     let activeCat = 'All';
+    let activePathway = 'All';
 
     function filterCards() {
       const q = (searchEl?.value || '').trim().toLowerCase();
       cards.forEach((c) => {
         const fmts = (c.getAttribute('data-formats') || '').split(',');
         const cat = c.getAttribute('data-category') || '';
+        const pathways = (c.getAttribute('data-pathways') || '').split(',').filter(Boolean);
         const text = c.getAttribute('data-search') || '';
         const okFmt = activeFmt === 'All' || fmts.includes(activeFmt);
         const okCat = activeCat === 'All' || cat === activeCat;
+        const okPathway = activePathway === 'All' || pathways.includes(activePathway);
         const okQ = !q || text.includes(q);
-        c.classList.toggle('hidden', !(okFmt && okCat && okQ));
+        c.classList.toggle('hidden', !(okFmt && okCat && okPathway && okQ));
+
+        // Update card links with ?pathway=<id> (and ?format=<fmt>) when active
+        c.querySelectorAll('.tpl-card-link').forEach((link) => {
+          const base = link.getAttribute('data-base-href');
+          if (!base) return;
+          const params = new URLSearchParams();
+          if (activeFmt !== 'All' && fmts.includes(activeFmt)) {
+            params.set('format', activeFmt.toLowerCase());
+          }
+          if (activePathway !== 'All' && pathways.includes(activePathway)) {
+            params.set('pathway', activePathway);
+          }
+          const qs = params.toString();
+          link.setAttribute('href', qs ? `${base}?${qs}` : base);
+        });
       });
     }
 
@@ -220,6 +293,13 @@ function fmtBadge(fmt: string) {
       b.addEventListener('click', () => {
         activeCat = b.getAttribute('data-cat') || 'All';
         setActiveBtn(catBtns, b);
+        filterCards();
+      })
+    );
+    pathwayBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        activePathway = b.getAttribute('data-pathway') || 'All';
+        setActiveBtn(pathwayBtns, b);
         filterCards();
       })
     );
