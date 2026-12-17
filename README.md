@@ -5,7 +5,7 @@ The definitive practitioner handbook and template library for writing **Statemen
 ## Stack
 
 - **Astro 5 (Static Output)** + **Tailwind CSS v4** + **MDX**
-- **Build-time `.docx`, `.md`, and `.csv` generator** (`scripts/generate-downloads.mjs`)
+- **Build-time `.docx`, standalone WBS `.docx`, and `.md` generator** (`scripts/generate-downloads.mjs`)
 - **Zero-backend client-side reference tools**: 60-Second Format Selector, MIL-STD-881F WBS × DID Overlay, Searchable Rosetta Stone, and `⌘K` instant search.
 - **Hosted on Cloudflare** (Cloudflare Pages or Workers Static Assets via `wrangler.jsonc`).
 
@@ -23,7 +23,7 @@ npm run dev
 npm run build
 ```
 
-This runs `scripts/generate-downloads.mjs` (generating `.docx`, `.md`, and `-tables.csv` downloads into `public/downloads/`) and outputs the static site to `dist/`.
+This runs `scripts/generate-downloads.mjs` (generating `.docx`, standalone `-wbs.docx`, and `.md` downloads into `public/downloads/`) and outputs the static site to `dist/`.
 
 ## Automatic Deployment to Cloudflare
 
@@ -34,7 +34,7 @@ This runs `scripts/generate-downloads.mjs` (generating `.docx`, `.md`, and `-tab
    - **Production branch:** `main`
    - **Build command:** `npm run build`
    - **Deploy command (Workers Builds):** `npx wrangler deploy` *(or for Cloudflare Pages, set **Build output directory** to `dist`)*
-4. Every push to `main` automatically rebuilds the `.docx`/`.md`/`.csv` downloads, compiles Astro, and deploys to Cloudflare (plus automatic preview URLs on PRs).
+4. Every push to `main` automatically rebuilds the `.docx`/WBS/`.md` downloads, compiles Astro, and deploys to Cloudflare (plus automatic preview URLs on PRs).
 
 *(If you use Option 1, you can delete `.github/workflows/deploy.yml` so it doesn't deploy twice.)*
 

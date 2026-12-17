@@ -727,23 +727,356 @@ function buildDocxFromMarkdown(title, meta, body, sectorLabel) {
   return { doc, csvRows };
 }
 
-function toCsv(rows) {
-  return rows
-    .map((r) =>
-      r
-        .map((cell) => {
-          let s = String(cell ?? '');
-          if (/^[=+\-@]/.test(s)) s = `'${s}`;
-          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-        })
-        .join(',')
+/**
+ * Extract the Appendix A WBS table and section 3.x summaries to build a clean,
+ * standalone WBS & WBS Dictionary Word document (.docx).
+ */
+function extractWbsAndSections(body) {
+  const lines = body.split(/\r?\n/);
+
+  // 1. Collect section 3.x / 3.x.y prose summaries keyed by section number (e.g., "3.1", "3.1.1")
+  const sectionText = new Map();
+  let curSec = null;
+  let curLines = [];
+  const flushSec = () => {
+    if (curSec && curLines.length > 0) {
+      const joined = curLines
+        .map((l) => l.replace(/^[-*]\s+/, '').trim())
+        .filter(Boolean)
+        .join(' ');
+      sectionText.set(curSec, joined.length > 520 ? joined.slice(0, 517).replace(/\s+\S*$/, '') + '…' : joined);
+    }
+    curLines = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const h = line.match(/^#{3,5}\s+(\d+(?:\.\d+)*)\b/);
+    if (h) {
+      flushSec();
+      curSec = h[1];
+      continue;
+    }
+    if (/^#{3,5}\s+Appendix/i.test(line)) {
+      flushSec();
+      curSec = null;
+      continue;
+    }
+    if (curSec && line && !line.startsWith('|') && !/^---+$/.test(line)) {
+      curLines.push(line);
+    }
+  }
+  flushSec();
+
+  // 2. Extract Appendix A WBS table
+  let inAppendixA = false;
+  let wbsHeader = null;
+  const wbsRows = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (/^###\s+Appendix\s+A\b/i.test(line)) {
+      inAppendixA = true;
+      continue;
+    }
+    if (inAppendixA && /^###\s+Appendix\s+B\b/i.test(line)) {
+      break;
+    }
+    if (inAppendixA && line.startsWith('|')) {
+      const tableLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        tableLines.push(lines[i].trim());
+        i++;
+      }
+      const parsed = parseTableBlock(tableLines).filter(
+        (r) => !r.every((c) => /^:?-+:?$/.test(c.trim()))
+      );
+      if (parsed.length > 1) {
+        wbsHeader = parsed[0];
+        wbsRows.push(...parsed.slice(1));
+      }
+      break;
+    }
+  }
+
+  return { wbsHeader, wbsRows, sectionText };
+}
+
+function buildWbsDocxFromMarkdown(title, meta, body, sectorLabel) {
+  const { wbsHeader, wbsRows, sectionText } = extractWbsAndSections(body);
+  if (!wbsHeader || wbsRows.length === 0) return null;
+
+  const cleanTitle =
+    title
+      .replace(/\s*—\s*(Statement of Objectives|Statement of Work|Performance Work Statement|Milestone PWS|SOW|PWS|SOO).*$/i, '')
+      .trim() || title;
+
+  const children = [
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: `WORK BREAKDOWN STRUCTURE (WBS) & DICTIONARY  ·  ${sectorLabel.toUpperCase()}`,
+          font: THEME.font,
+          bold: true,
+          size: 17,
+          color: THEME.emerald,
+        }),
+      ],
+      spacing: { before: 0, after: 50 },
+    }),
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: `${cleanTitle} — Work Breakdown Structure`,
+          font: THEME.font,
+          bold: true,
+          size: 34, // 17pt
+          color: THEME.navy,
+        }),
+      ],
+      spacing: { before: 0, after: 60, line: 255, lineRule: LineRuleType.AUTO },
+    }),
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: 'Standalone Section J Attachment & Starter WBS Dictionary (Aligned 1:1 to Work Statement Scope)',
+          font: THEME.font,
+          size: 21,
+          color: THEME.slateMuted,
+        }),
+      ],
+      spacing: { before: 0, after: 140, line: 260, lineRule: LineRuleType.AUTO },
+      border: {
+        bottom: { style: BorderStyle.SINGLE, size: 12, color: THEME.navy, space: 6 },
+      },
+    }),
+    createMetadataTable([
+      ['Parent Work Statement', `${cleanTitle} (${meta.format || ''})`],
+      ['Edition', sectorLabel],
+      ['WBS Reference Standard', 'MIL-STD-881F (Product-Oriented Decomposition) / DI-MGMT-81334D'],
+      ['Solicitation / Contract #', '[Contract-XXXX-XXXX]'],
+      ['Date / Prepared By', '[Date]  ·  [Sponsoring Organization / Program Office]'],
+    ]),
+    new Paragraph({ text: '', spacing: { after: 120 } }),
+
+    // Section 1: WBS Hierarchy Table
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: '1.0 Product-Oriented Work Breakdown Structure (WBS)',
+          font: THEME.font,
+          bold: true,
+          size: 25,
+          color: THEME.navy,
+        }),
+      ],
+      heading: HeadingLevel.HEADING_1,
+      keepNext: true,
+      spacing: { before: 160, after: 90 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: THEME.border, space: 4 } },
+    }),
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: 'This Work Breakdown Structure establishes a 100% product-oriented hierarchy synchronized 1:1 with Section 3.0 scope paragraphs and Appendix B deliverables. Indentation reflects WBS decomposition level.',
+          font: THEME.font,
+          size: 20,
+          color: THEME.slateDark,
+        }),
+      ],
+      spacing: { after: 100, line: 270, lineRule: LineRuleType.AUTO },
+    }),
+  ];
+
+  // Format WBS rows with visual indentation by level
+  const minLevel = Math.min(
+    ...wbsRows.map((r) => parseInt(stripMarkdown(r[1] || '2'), 10) || 2)
+  );
+  const formattedWbsRows = wbsRows.map((row) => {
+    const code = stripMarkdown(row[0] || '');
+    const levelNum = parseInt(stripMarkdown(row[1] || String(minLevel)), 10) || minLevel;
+    const depth = Math.max(0, levelNum - minLevel);
+    const rawTitle = stripMarkdown(row[2] || '');
+    const indentPrefix = depth === 0 ? '' : `${'    '.repeat(depth)}↳ `;
+    const displayTitle = depth === 0 ? `**${rawTitle}**` : `${indentPrefix}${rawTitle}`;
+    const ref = stripMarkdown(row[3] || '');
+    const dlv = stripMarkdown(row[4] || '');
+    return [depth === 0 ? `**${code}**` : code, String(levelNum), displayTitle, ref, dlv];
+  });
+
+  children.push(
+    createStyledTable(
+      wbsHeader.map((h) => stripMarkdown(h)),
+      formattedWbsRows,
+      [11, 7, 42, 14, 26]
     )
-    .join('\n');
+  );
+  children.push(new Paragraph({ text: '', spacing: { after: 140 } }));
+
+  // Section 2: Starter WBS Dictionary
+  children.push(
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: '2.0 Starter WBS Dictionary (Scope & Deliverable Definitions)',
+          font: THEME.font,
+          bold: true,
+          size: 25,
+          color: THEME.navy,
+        }),
+      ],
+      heading: HeadingLevel.HEADING_1,
+      keepNext: true,
+      spacing: { before: 220, after: 90 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: THEME.border, space: 4 } },
+    }),
+    new Paragraph({
+      children: [
+        new TextRun({
+          text: 'Each WBS Dictionary entry below maps directly to its governing Section 3.0 scope element and associated deliverables. Tailor effort boundaries, cost-account owners, and exclusions prior to contract award or Integrated Baseline Review (IBR).',
+          font: THEME.font,
+          size: 20,
+          color: THEME.slateDark,
+        }),
+      ],
+      spacing: { after: 120, line: 270, lineRule: LineRuleType.AUTO },
+    })
+  );
+
+  for (const row of wbsRows) {
+    const code = stripMarkdown(row[0] || '');
+    const level = stripMarkdown(row[1] || '');
+    const elTitle = stripMarkdown(row[2] || '');
+    const refRaw = stripMarkdown(row[3] || '');
+    const dlvRaw = stripMarkdown(row[4] || '');
+
+    // Pull aligned Section 3.x text for this WBS element
+    const refNums = [...refRaw.matchAll(/\b\d+\.\d+(?:\.\d+)?\b/g)].map((m) => m[0]);
+    const matchedProse = refNums
+      .map((n) => sectionText.get(n))
+      .filter(Boolean)
+      .join(' ');
+
+    const scopeSummary =
+      matchedProse ||
+      `Encompasses all technical, engineering, and management effort required to execute ${elTitle} in accordance with Section ${refRaw || '3.0'} of the governing Work Statement.`;
+
+    children.push(
+      new Paragraph({
+        children: [
+          new TextRun({
+            text: `WBS ${code} — ${elTitle}`,
+            font: THEME.font,
+            bold: true,
+            size: 21,
+            color: THEME.navyMid,
+          }),
+        ],
+        heading: HeadingLevel.HEADING_2,
+        keepNext: true,
+        spacing: { before: 160, after: 40 },
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: 'Level: ', font: THEME.font, bold: true, size: 18, color: THEME.slateMuted }),
+          new TextRun({ text: `${level}    |    `, font: THEME.font, size: 18, color: THEME.slateDark }),
+          new TextRun({ text: 'Scope Reference: ', font: THEME.font, bold: true, size: 18, color: THEME.slateMuted }),
+          new TextRun({ text: `§${refRaw || '3.0'}    |    `, font: THEME.font, size: 18, color: THEME.slateDark }),
+          new TextRun({ text: 'Linked Deliverables: ', font: THEME.font, bold: true, size: 18, color: THEME.slateMuted }),
+          new TextRun({ text: dlvRaw || 'None', font: THEME.font, size: 18, color: THEME.slateDark }),
+        ],
+        shading: { type: ShadingType.CLEAR, fill: THEME.tint },
+        spacing: { before: 20, after: 60 },
+        indent: { left: 80, right: 80 },
+      }),
+      new Paragraph({
+        children: parseInlineRuns(scopeSummary, { size: 19, color: THEME.slateDark }),
+        spacing: { after: 100, line: 270, lineRule: LineRuleType.AUTO },
+      })
+    );
+  }
+
+  const headerShort = cleanTitle.length > 48 ? cleanTitle.slice(0, 45) + '…' : cleanTitle;
+  const runningHeader = new Header({
+    children: [
+      new Paragraph({
+        tabStops: [{ type: TabStopType.RIGHT, position: 9792 }],
+        border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: THEME.border, space: 4 } },
+        children: [
+          new TextRun({ text: `${headerShort} — WBS & Dictionary`, font: THEME.font, size: 17, color: THEME.slateMuted }),
+          new TextRun({ text: `\t${sectorLabel}`, font: THEME.font, size: 17, color: THEME.slateMuted }),
+        ],
+      }),
+    ],
+  });
+
+  const runningFooter = new Footer({
+    children: [
+      new Paragraph({
+        tabStops: [{ type: TabStopType.RIGHT, position: 9792 }],
+        border: { top: { style: BorderStyle.SINGLE, size: 4, color: THEME.border, space: 4 } },
+        children: [
+          new TextRun({ text: 'WorkStatement.com  ·  Standalone WBS & Dictionary', font: THEME.font, size: 17, color: THEME.slateMuted }),
+          new TextRun({ text: '\tPage ', font: THEME.font, size: 17, color: THEME.slateMuted }),
+          new TextRun({ children: [PageNumber.CURRENT], font: THEME.font, size: 17, color: THEME.slateMuted }),
+          new TextRun({ text: ' of ', font: THEME.font, size: 17, color: THEME.slateMuted }),
+          new TextRun({ children: [PageNumber.TOTAL_PAGES], font: THEME.font, size: 17, color: THEME.slateMuted }),
+        ],
+      }),
+    ],
+  });
+
+  return new Document({
+    styles: {
+      default: {
+        document: {
+          run: { font: THEME.font, size: 20, color: THEME.slateDark },
+          paragraph: { spacing: { line: 276, lineRule: LineRuleType.AUTO, after: 100 } },
+        },
+        heading1: {
+          run: { font: THEME.font, size: 25, bold: true, color: THEME.navy },
+          paragraph: { spacing: { before: 220, after: 90 }, keepNext: true },
+        },
+        heading2: {
+          run: { font: THEME.font, size: 21, bold: true, color: THEME.navyMid },
+          paragraph: { spacing: { before: 160, after: 40 }, keepNext: true },
+        },
+      },
+    },
+    sections: [
+      {
+        properties: {
+          titlePage: true,
+          page: {
+            size: { width: 12240, height: 15840 },
+            margin: { top: 1224, right: 1224, bottom: 1224, left: 1224 },
+          },
+        },
+        headers: {
+          default: runningHeader,
+          first: new Header({ children: [] }),
+        },
+        footers: {
+          default: runningFooter,
+          first: runningFooter,
+        },
+        children,
+      },
+    ],
+  });
 }
 
 async function main() {
+  // Clean up any legacy -tables.csv files
+  for (const oldFile of fs.readdirSync(OUT_DIR)) {
+    if (oldFile.endsWith('-tables.csv')) {
+      fs.unlinkSync(path.join(OUT_DIR, oldFile));
+    }
+  }
+
   const files = fs.readdirSync(TEMPLATES_DIR).filter((f) => f.endsWith('.md')).sort();
   let count = 0;
+  let wbsCount = 0;
 
   for (const file of files) {
     const id = file.replace(/\.md$/, '');
@@ -752,18 +1085,24 @@ async function main() {
     const cleanBody = stripWebsiteMeta(body);
     const title = meta.title || id;
 
-    // 1. Gov Edition (.md, .docx, -tables.csv)
+    // 1. Gov Edition (.md, .docx)
     const govEdition = meta.editionLabel || 'Government (FAR / DoD)';
     const govMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: ${govEdition} | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${cleanBody}\n`;
     fs.writeFileSync(path.join(OUT_DIR, `${id}.md`), govMd, 'utf-8');
 
     const govRes = buildDocxFromMarkdown(title, meta, cleanBody, govEdition);
     fs.writeFileSync(path.join(OUT_DIR, `${id}.docx`), await Packer.toBuffer(govRes.doc));
-    if (govRes.csvRows.length > 0) {
-      fs.writeFileSync(path.join(OUT_DIR, `${id}-tables.csv`), toCsv(govRes.csvRows), 'utf-8');
+
+    // 2. Standalone WBS & Dictionary (.docx) when template has a WBS
+    if (meta.hasWbs === 'true') {
+      const wbsDoc = buildWbsDocxFromMarkdown(title, meta, cleanBody, govEdition);
+      if (wbsDoc) {
+        fs.writeFileSync(path.join(OUT_DIR, `${id}-wbs.docx`), await Packer.toBuffer(wbsDoc));
+        wbsCount++;
+      }
     }
 
-    // 2. Commercial B2B Edition (-commercial.md, -commercial.docx)
+    // 3. Commercial B2B Edition (-commercial.md, -commercial.docx)
     const commBody = toCommercial(cleanBody);
     const commMd = `# ${title}\n\n> Format: ${meta.format || ''} | Edition: Commercial (B2B / MSA) | Contract Types: ${meta.contractTypes || ''} | Source: WorkStatement.com\n\n${commBody}\n`;
     fs.writeFileSync(path.join(OUT_DIR, `${id}-commercial.md`), commMd, 'utf-8');
@@ -774,7 +1113,7 @@ async function main() {
     count++;
   }
 
-  console.log(`Generated clean Gov + Commercial downloadable packs for ${count} templates in public/downloads/`);
+  console.log(`Generated clean Gov + Commercial downloadable packs for ${count} templates (${wbsCount} standalone WBS & Dictionary .docx files) in public/downloads/`);
 }
 
 main().catch((err) => {
