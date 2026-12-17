@@ -9,7 +9,8 @@
     "build": "node scripts/generate-downloads.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "generate:downloads": "node scripts/generate-downloads.mjs"
+    "generate:downloads": "node scripts/generate-downloads.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

@@ -11,6 +11,10 @@ interface NavLink {
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
+  schemaType?: 'WebSite' | 'TechArticle' | 'CollectionPage' | 'WebPage';
+  extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
   eyebrow?: string;
   headings?: HeadingItem[];
   prev?: NavLink;
@@ -21,6 +25,10 @@ interface Props {
 const {
   title,
   description,
+  keywords,
+  schemaType,
+  extraJsonLd,
+  noindex,
   eyebrow,
   headings = [],
   prev,
@@ -31,7 +39,14 @@ const {
 const currentPath = Astro.url.pathname;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  schemaType={schemaType}
+  extraJsonLd={extraJsonLd}
+  noindex={noindex}
+>
   <div class="mx-auto flex w-full max-w-[1440px] gap-8 px-4 sm:px-6 lg:px-8">
     <Sidebar currentPath={currentPath} />
 

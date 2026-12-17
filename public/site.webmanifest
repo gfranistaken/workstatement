@@ -1,0 +1,16 @@
+{
+  "name": "WorkStatement.com — SOO, SOW, PWS & WBS Handbook",
+  "short_name": "WorkStatement",
+  "description": "Free practitioner handbook and downloadable Word (.docx) template library for Statements of Objectives (SOO), Statements of Work (SOW), Performance Work Statements (PWS), and MIL-STD-881F Work Breakdown Structures (WBS).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/workstatement-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

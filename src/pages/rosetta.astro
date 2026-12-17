@@ -3,12 +3,26 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 import { ROSETTA_TERMS } from '../data/rosetta';
 
 const categories = ['All', 'Work Statements', 'Governance & Roles', 'WBS & Deliverables', 'Pricing & Structure', 'IP & Security'];
+
+const rosettaJsonLd = {
+  '@type': 'DefinedTermSet',
+  name: 'Government (FAR/DoD) to Commercial (B2B/MSA) Work Statement Rosetta Stone',
+  url: 'https://workstatement.com/rosetta',
+  hasDefinedTerm: ROSETTA_TERMS.map((t) => ({
+    '@type': 'DefinedTerm',
+    name: `${t.govTerm} / ${t.commercialTerm}`,
+    description: `${t.concept}: ${t.notes}`,
+    inDefinedTermSet: 'https://workstatement.com/rosetta',
+  })),
+};
 ---
 
 <DocsLayout
   title="Government ↔ Commercial Rosetta Stone"
   description="Searchable crosswalk translating federal/defense acquisition terminology (FAR, DFARS, MIL-STD-881F) into commercial enterprise B2B equivalents (MSA, SLA, PMI)."
   eyebrow="Dual-Sector Crosswalk Dictionary"
+  schemaType="CollectionPage"
+  extraJsonLd={rosettaJsonLd}
   wide={true}
   prev={{ title: 'Master Project Taxonomy', href: '/taxonomy' }}
   next={{ title: 'SOO vs. SOW vs. PWS', href: '/guides/soo-vs-sow-vs-pws' }}

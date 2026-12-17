@@ -6,29 +6,133 @@ import SearchModal from '../components/SearchModal.astro';
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
+  schemaType?: 'WebSite' | 'TechArticle' | 'CollectionPage' | 'WebPage';
+  extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'The definitive practitioner handbook and template library for writing Statements of Objectives (SOO), Statements of Work (SOW), Performance Work Statements (PWS), and Work Breakdown Structures (WBS).',
+  keywords = 'Statement of Work, SOW template, Performance Work Statement, PWS template, Statement of Objectives, SOO template, MIL-STD-881F WBS, MIL-HDBK-245E, CDRL, DID, FAR, DFARS, DoD acquisition, MTA Rapid Prototyping, OTA 10 U.S.C. 4022, MOSA',
+  schemaType,
+  extraJsonLd,
+  noindex = false,
 } = Astro.props;
 
+const siteOrigin = (Astro.site || new URL('https://workstatement.com')).toString().replace(/\/$/, '');
 const fullTitle = title === 'WorkStatement.com' ? title : `${title} · WorkStatement.com`;
 const currentPath = Astro.url.pathname;
-const canonicalUrl = new URL(currentPath, Astro.site || 'https://workstatement.com').toString();
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const ogImageAlt = `${title} — WorkStatement.com Practitioner Guide & Templates`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': currentPath === '/' ? 'WebSite' : 'TechArticle',
+// Build BreadcrumbList for all non-home pages
+const pathSegments = normalizedPath.split('/').filter(Boolean);
+const segmentLabels: Record<string, string> = {
+  templates: 'Templates',
+  guides: 'Guides',
+  pathways: 'AAF Pathways',
+  dids: 'DID & CDRL Library',
+  engineering: 'DoW Engineering Hub',
+  'wbs-881f': 'MIL-STD-881F WBS',
+  rosetta: 'Rosetta Stone',
+  taxonomy: 'Project Domain Map',
+  clauses: 'Atomic Clause Library',
+  teardowns: 'Red-Team Teardowns',
+  'format-selector': 'Format Selector',
+};
+
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+  ...pathSegments.map((seg, idx) => {
+    const isLast = idx === pathSegments.length - 1;
+    const label = isLast
+      ? title
+      : segmentLabels[seg] || seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const itemUrl = `${siteOrigin}/${pathSegments.slice(0, idx + 1).join('/')}`;
+    return {
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: label,
+      item: itemUrl,
+    };
+  }),
+];
+
+const orgNode = {
+  '@type': 'Organization',
+  '@id': `${siteOrigin}/#organization`,
+  name: 'WorkStatement.com',
+  url: `${siteOrigin}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteOrigin}/workstatement-icon.svg`,
+  },
+  description:
+    'Independent practitioner handbook and free downloadable Word (.docx) template library for SOO, SOW, PWS, MIL-STD-881F WBS, and CDRL/DID acquisition engineering.',
+  knowsAbout: [
+    'Statement of Work (SOW)',
+    'Performance Work Statement (PWS)',
+    'Statement of Objectives (SOO)',
+    'Work Breakdown Structure (MIL-STD-881F)',
+    'MIL-HDBK-245E',
+    'DoDI 5000.02 Adaptive Acquisition Framework',
+    'Middle Tier of Acquisition (MTA)',
+    'Other Transaction Authority (10 U.S.C. 4022)',
+    'Contract Data Requirements List (CDRL)',
+    'Data Item Description (DID)',
+    'Modular Open Systems Approach (MOSA)',
+    'FAR / DFARS Acquisition',
+  ],
+};
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  name: 'WorkStatement.com',
+  url: `${siteOrigin}/`,
+  publisher: { '@id': `${siteOrigin}/#organization` },
+  inLanguage: 'en-US',
+};
+
+const resolvedType = schemaType || (normalizedPath === '/' ? 'WebPage' : 'TechArticle');
+const pageNode: Record<string, unknown> = {
+  '@type': resolvedType,
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
   name: fullTitle,
   headline: title,
   description,
-  url: canonicalUrl,
-  publisher: {
-    '@type': 'Organization',
-    name: 'WorkStatement.com',
-    url: 'https://workstatement.com',
-  },
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${siteOrigin}/#website` },
+  publisher: { '@id': `${siteOrigin}/#organization` },
+  author: { '@id': `${siteOrigin}/#organization` },
+  image: ogImageUrl,
+  isAccessibleForFree: true,
+};
+
+const extraNodes = extraJsonLd ? (Array.isArray(extraJsonLd) ? extraJsonLd : [extraJsonLd]) : [];
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    orgNode,
+    websiteNode,
+    pageNode,
+    ...(pathSegments.length > 0
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            itemListElement: breadcrumbItems,
+          },
+        ]
+      : []),
+    ...extraNodes,
+  ],
 };
 ---
 
@@ -38,21 +142,40 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="WorkStatement.com" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/workstatement-favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="WorkStatement.com LLM Index" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="WorkStatement.com Full AI Corpus" />
     <title>{fullTitle}</title>
 
     <!-- OpenGraph & Twitter -->
-    <meta property="og:type" content={currentPath === '/' ? 'website' : 'article'} />
+    <meta property="og:type" content={normalizedPath === '/' ? 'website' : 'article'} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="WorkStatement.com" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

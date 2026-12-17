@@ -5,12 +5,24 @@ import { DID_REGISTRY, TEMPLATE_RECOMMENDED_CDRLS } from '../data/dids';
 const categories = ['All', ...Array.from(new Set(DID_REGISTRY.map((d) => d.category)))];
 const templateEntries = Object.entries(TEMPLATE_RECOMMENDED_CDRLS);
 const didByCode = new Map(DID_REGISTRY.map((d) => [d.did, d]));
+
+const didsDatasetJsonLd = {
+  '@type': 'Dataset',
+  name: 'DoW / DoD ASSIST Data Item Descriptions (DIDs) & CDRL Block 16 Tailoring Library',
+  description: `${DID_REGISTRY.length} verified active DoD ASSIST Data Item Descriptions mapped to ${templateEntries.length} work statement templates with DD Form 1423 Block 16 tailoring scripts and DFARS 252.227 data rights guidance.`,
+  url: 'https://workstatement.com/dids',
+  isAccessibleForFree: true,
+  creator: { '@type': 'Organization', name: 'WorkStatement.com', url: 'https://workstatement.com/' },
+  keywords: ['DID', 'Data Item Description', 'CDRL', 'DD Form 1423', 'ASSIST', 'DIDFinder', 'DFARS 252.227'],
+};
 ---
 
 <DocsLayout
   title="Data Item Descriptions (DIDs) & Recommended CDRLs by Template"
-  description={`${DID_REGISTRY.length} verified DoW / DoD ASSIST Data Item Descriptions synced directly to DIDFinder.com—filterable by domain or by any of our 16 work statement templates with DD Form 1423 Block 16 tailoring scripts.`}
+  description={`${DID_REGISTRY.length} verified DoW / DoD ASSIST Data Item Descriptions synced directly to DIDFinder.com—filterable by domain or by any of our ${templateEntries.length} work statement templates with DD Form 1423 Block 16 tailoring scripts.`}
   eyebrow="CDRL & DID Engineering · Synced Directly to DIDFinder.com"
+  schemaType="CollectionPage"
+  extraJsonLd={didsDatasetJsonLd}
   wide={true}
   prev={{ title: 'AAF Acquisition Pathways', href: '/pathways' }}
   next={{ title: 'MIL-STD-881F WBS × DID Overlay', href: '/wbs-881f' }}

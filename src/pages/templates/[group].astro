@@ -49,11 +49,44 @@ const nuancedCdrls = hasNonSoo
       }))
       .filter((x): x is { when: string; entry: NonNullable<typeof x.entry> } => Boolean(x.entry))
   : [];
+const templateKeywords = [
+  displayTitle,
+  ...items.map((it) => `${displayTitle} ${it.data.format} template`),
+  primary.data.category,
+  primary.data.contractTypes,
+  'Word docx template',
+  'MIL-STD-881F WBS',
+  'CDRL',
+  'FAR DFARS',
+].join(', ');
+
+const templateJsonLd = items.map((it) => ({
+  '@type': 'DigitalDocument',
+  name: it.data.title,
+  description: it.data.description,
+  url: `https://workstatement.com/templates/${group}?format=${it.data.format.toLowerCase()}`,
+  encodingFormat: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  contentUrl: `https://workstatement.com/downloads/${it.id}.docx`,
+  isAccessibleForFree: true,
+  inLanguage: 'en-US',
+  ...(it.data.hasWbs
+    ? {
+        hasPart: {
+          '@type': 'DigitalDocument',
+          name: `${displayTitle} — Standalone WBS & Dictionary (.docx)`,
+          encodingFormat: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          contentUrl: `https://workstatement.com/downloads/${it.id}-wbs.docx`,
+        },
+      }
+    : {}),
+}));
 ---
 
 <DocsLayout
   title={displayTitle}
   description={primary.data.description}
+  keywords={templateKeywords}
+  extraJsonLd={templateJsonLd}
   eyebrow={`Template · ${primary.data.category}`}
   headings={defaultHeadings}
   prev={{ title: 'Template Library', href: '/templates' }}

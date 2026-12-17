@@ -52,12 +52,60 @@ function fmtClass(fmt: string) {
   if (fmt === 'SOW') return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
   return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
 }
+
+const homeFaqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the difference between a SOO, SOW, and PWS?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A Statement of Objectives (SOO) is a brief 2–5 page solicitation document stating high-level goals so competing vendors propose the technical approach and work statement. A Performance Work Statement (PWS) defines required outcomes paired with measurable Acceptable Quality Levels (AQLs) in a PRS and a separate Government QASP. A Statement of Work (SOW) prescribes specific tasks, reviews, and standards when strict process or design control is required (such as build-to-print manufacturing or complex engineering development).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is a MIL-STD-881F Work Breakdown Structure (WBS)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'MIL-STD-881F is the U.S. Department of Defense standard for product-oriented Work Breakdown Structures. It decomposes a defense or complex engineering program into hardware, software, systems engineering, test, and management elements obeying the 100% Rule, creating 1:1 traceability across the SOW/PWS, Integrated Master Schedule (IMS), cost reporting, and CDRLs.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'When should I use an MTA Rapid Prototyping PWS vs. an OTA Prototype Agreement?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Use a Middle Tier of Acquisition (MTA) Rapid Prototyping PWS (DoDI 5000.80) when executing a streamlined FAR-based prototype aimed at fielding a Residual Operational Capability within 2–5 years. Use a non-FAR Other Transaction Agreement (OTA, 10 U.S.C. § 4022) when partnering with startups or Non-Traditional Defense Contractors (NTDCs) using fixed-price payable milestones, custom IP terms, and upfront § 4022(f) follow-on production eligibility.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is a CDRL and Data Item Description (DID)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A Contract Data Requirements List (CDRL, DD Form 1423) is the contract exhibit listing every formal deliverable a contractor must submit. Each CDRL references a Data Item Description (DID) from DoD ASSIST defining the content and format—which should be tailored in Block 16 (and paired with a Data Accession List, DI-MGMT-81453C) to avoid paper deliverable bloat.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Are WorkStatement.com SOO, SOW, PWS, and WBS templates free to download in Word (.docx)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. All 41 sanitized SOO, SOW, and PWS templates—plus 32 standalone WBS & Dictionary Word (.docx) attachments—are completely free to download in both Government (FAR/DFARS/OTA) and Commercial B2B editions with no account required.',
+      },
+    },
+  ],
+};
 ---
 
 <DocsLayout
   title="The Definitive DoW / DoD & Federal Guide to Work Statements"
   description="Practitioner-grade outlines, downloadable templates (.docx, .md, and standalone WBS & Dictionary .docx), Adaptive Acquisition Framework pathways (MCA, MTA, SWP, Urgent, OTA), MIL-STD-881F WBS architecture, and DIDFinder-linked CDRL tailoring for SOO, SOW, and PWS authoring."
   eyebrow="DoW / DoD & Federal Acquisition Engineering · SOO · SOW · PWS · WBS · CDRL"
+  schemaType="WebPage"
+  extraJsonLd={homeFaqJsonLd}
   wide={true}
 >
   <!-- Primary Action Strip -->
