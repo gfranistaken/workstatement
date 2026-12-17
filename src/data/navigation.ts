@@ -54,7 +54,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
     title: 'Templates · Hardware & Rapid Acq',
     items: [
       { title: 'Browse All 28 Templates', href: '/templates' },
-      { title: 'R&D & Concept Exploration', href: '/templates/rd-concept-exploration', badge: 'SOO' },
+      { title: 'R&D & Concept Exploration', href: '/templates/rd-concept-exploration', badge: 'SOO · PWS' },
       { title: 'Clean-Sheet System Development', href: '/templates/new-system-development', badge: 'SOO · SOW' },
       { title: 'Hardware Subsystem Redesign', href: '/templates/hardware-redesign', badge: 'SOO · SOW · PWS' },
       { title: 'MTA Rapid Prototyping (5000.80)', href: '/templates/mta-rapid-prototyping', badge: 'SOO · PWS' },
@@ -72,8 +72,8 @@ export const SIDEBAR_NAV: NavGroup[] = [
     title: 'Templates · Software, AI & Cyber',
     items: [
       { title: 'Agile Software & DevSecOps', href: '/templates/agile-software-devsecops', badge: 'SOO · PWS' },
-      { title: 'Enterprise COTS / DBS Integration', href: '/templates/cots-saas-integration', badge: 'SOW' },
-      { title: 'Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'PWS' },
+      { title: 'Enterprise COTS / DBS Integration', href: '/templates/cots-saas-integration', badge: 'SOW · PWS' },
+      { title: 'Data & AI/ML Engineering', href: '/templates/ai-ml-engineering', badge: 'SOO · PWS' },
       { title: 'Cybersecurity, RMF ATO & SOC', href: '/templates/cybersecurity-rmf-ato', badge: 'PWS' },
       { title: 'Cloud Migration & Modernization', href: '/templates/cloud-migration-modernization', badge: 'PWS' },
     ],
@@ -95,7 +95,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
       { title: 'Independent V&V & Certification', href: '/templates/independent-vv-testing', badge: 'SOW' },
       { title: 'Training Curriculum & Delivery', href: '/templates/training-curriculum-delivery', badge: 'PWS' },
       { title: 'A-E Design & Environmental', href: '/templates/ae-design-environmental', badge: 'SOW' },
-      { title: 'Design-Build Facility (MILCON)', href: '/templates/design-build-facility', badge: 'SOW' },
+      { title: 'Design-Build Facility (MILCON)', href: '/templates/design-build-facility', badge: 'SOO · SOW' },
       { title: 'Remediation, D&D & Demil', href: '/templates/remediation-decommissioning-demil', badge: 'SOW · PWS' },
     ],
   },
