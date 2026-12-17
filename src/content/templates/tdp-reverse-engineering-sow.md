@@ -44,7 +44,7 @@ The Contractor shall inspect and characterize Government-furnished Golden Sample
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Part & ESA Baselines (Sec. J):** `[PART-BASELINE-001]` (NSN/PN, Criticality/CSI Code & Host Interface Envelope), `[ESA-SAR-GUIDE-002]` (Cognizant ESA Source Approval Request Checklist).
 - **2.2 Mandatory Tailored Standards:** `MIL-STD-31000C` (Level-3 Product TDP + Option Selection Worksheet), `ASME Y14.5` / `ASME Y14.41` (GD&T & Digital Product Definition), `ISO 10303 STEP AP242`, `AS9100D` / `AS9102C` (FAI), `ISO/IEC 17025` (Accredited Metrology & Metallurgical Testing Labs), `ASTM E112` / `ASTM E415` (Metallography & Chemical Assay, as applicable), `SAE AS5553E` / `AS6174A`, `DFARS 252.227-7013` / `10 U.S.C. § 3771` (Reverse Engineering Data Rights), `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

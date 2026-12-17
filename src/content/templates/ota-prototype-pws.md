@@ -51,7 +51,7 @@ Payment is tied strictly to objective completion of **four (4) Fixed-Price Payab
 
 ### 2.0 Applicable Documents & Commercial Baselines
 
-**FAR and DFARS clauses do not apply** unless explicitly negotiated into an Agreement Article. Order of precedence is governed by **Agreement Article [X] (Order of Precedence)** (Agreement Articles → Attachment 1 Capability Thresholds → This Milestone PWS).
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. **FAR and DFARS clauses do not apply** unless explicitly negotiated into an Agreement Article. Order of precedence is governed by **Agreement Article [X] (Order of Precedence)** (Agreement Articles → Attachment 1 Capability Thresholds → This Milestone PWS).
 
 - **2.1 Governing Operational Baselines:** Attachment 1 (`[Capability Thresholds & Demo Scenarios]`), Attachment 2 (`[External Host / Network Interface Envelope]`).
 - **2.2 Accepted Commercial & Statutory Baselines:** Commercial OEM engineering and quality standards (`ISO 9001`, `ASME Y14.100`, `UL/CE/FCC`, `RTCA DO-160` as applicable) serve as primary baselines. Statutory non-FAR mandates apply where triggered: **Section 889 / FOCI** telecommunications prohibitions, `OSHA`/hazmat safety, and `NIST SP 800-171` *only* if CUI is furnished by the Government.

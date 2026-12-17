@@ -43,7 +43,7 @@ The Contractor shall execute quantitative architecture trade studies, physics-ba
 
 ### 2.0 Applicable Documents & Tailored Baselines
 
-Documents below apply **solely to the boundaries invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`. Heavyweight production standards (`MIL-STD-31000C` Level 3, `EIA-649C`, `IPMDAR`, `AS9102C`) are **excluded**.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`. Heavyweight production standards (`MIL-STD-31000C` Level 3, `EIA-649C`, `IPMDAR`, `AS9102C`) are **excluded**.
 
 - **2.1 Governing Technical Envelope (Sec. J):** `[CNS-RD-001]` (Preliminary Operational & SWaP-C Envelope).
 - **2.2 Tailored Standards:** `OSHA` / laboratory safety standards, `NIST SP 800-171` / `DFARS 252.204-7012` (only if CUI furnished), and `FAR 31.205-46`.

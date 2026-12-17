@@ -42,7 +42,7 @@ Structured as an initial RMF Authorization Milestone paired with recurring month
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Baselines apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Enclave Baselines (Sec. J):** Enclave Boundary Diagram (`[NET-ID]`), Designated CSSP Service Level Agreement.
 - **2.2 Mandatory Tailored Standards:** `DoDI 8510.01` (RMF/cATO), `DoDI 8531.01` & `CISA KEV` (Timed Vulnerability Remediation), `NIST SP 800-53 Rev 5` / `NIST SP 800-171` / `CMMC 2.0`, `NIST SP 800-161r1` (C-SCRM), `DoDD 8140` / DCWF, `DFARS 252.204-7012` (72h Reporting), and `MIL-STD-881F` (App J).

@@ -43,7 +43,7 @@ This Statement of Work (SOW) defines the host-platform survey, **Group A (`A-Kit
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections and tailoring invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Platform Baselines (Sec. J):** `[HOST-SPEC-001]` (Host Platform SWaP-C, Power & Structural Envelope), `[ICD-MISSION-002]` (Mission Bus / Open Architecture ICD — e.g., `SOSA` / `CMOSS` / `FACE` / `OMS`).
 - **2.2 Mandatory Tailored Standards:** `10 U.S.C. § 4401` (MOSA Open A/B-Kit Interfaces), `MIL-STD-881F` (Host Commodity Appendix + `WBS 1.9` Platform Activation), `MIL-HDBK-516C` (Airworthiness — *or `NAVSEA` ShipAlt / `MIL-DTL-901E` / Ground Vehicle Safety as applicable*), `MIL-STD-464D` (Platform E3 / HERO / HERF / EMP), `MIL-STD-810H` / `MIL-STD-461G`, `MIL-STD-882E`, `MIL-STD-31000C` / `EIA-649C` (Kit TDP & CM), `AS9100D` / `AS9102C`, `DFARS 252.228-7001` (Ground and Flight Risk Clause, if aircraft), `NIST SP 800-171` / `DFARS 252.204-7012`, `MIL-STD-130N` (IUID), and `FAR 31.205-46`.

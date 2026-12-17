@@ -44,7 +44,7 @@ The Contractor shall own, insure, operate, maintain, and continuously technology
 
 ### 2.0 Applicable Documents & Tailored Commercial Baselines
 
-Documents below apply **solely to the exact service and data boundaries invoked in Section 3.0**. Order of precedence follows `FAR 52.212-4` (Commercial Products and Commercial Services).
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.212-4` (Commercial Products and Commercial Services).
 
 - **2.1 Governing Service Baselines (Sec. J):** `[XAAS-SLA-001]` (Service Coverage Map, Throughput Specs & Priority Tasking Rules), `[API-SPEC-002]` (Open Tasking & Telemetry Delivery API Standard).
 - **2.2 Mandatory Tailored Standards:** `FAR Part 12` / `FAR 52.212-4`, `FedRAMP` Moderate/High or `SOC 2 Type II` / `ISO 27001` (per enclave sensitivity), `NIST SP 800-171` / `DFARS 252.204-7012` (if CUI tasking/outputs), `Section 889` / FOCI prohibitions, and Sovereign / U.S.-Person hosting boundaries where required in Section J.

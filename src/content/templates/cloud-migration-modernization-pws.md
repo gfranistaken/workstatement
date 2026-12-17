@@ -44,7 +44,7 @@ The Contractor shall execute automated portfolio discovery and **6R disposition*
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Enterprise Baselines (Sec. J):** `[PORTFOLIO-INV-001]` (Target Application Inventory & Downtime Windows), `[CLOUD-ARCH-002]` (Target CSP — AWS/Azure/GCP/GovCloud — & Enterprise Identity Standards).
 - **2.2 Mandatory Tailored Standards:** `NIST SP 800-53 Rev 5` / `FedRAMP` Moderate/High (or `DoD Cloud Computing SRG IL-2/4/5`), `OMB M-22-09` / `NIST SP 800-207` (Zero Trust Architecture), `CISA TIC 3.0`, `Section 508 / WCAG 2.1 AA` (for refactored UIs), `NIST SP 800-88 Rev 1` (Media Sanitization for legacy retirement), `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

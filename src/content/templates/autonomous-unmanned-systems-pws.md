@@ -43,7 +43,7 @@ The Contractor shall design, build, test, and deliver **[Qty: X]** unmanned vehi
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Operational Baselines (Sec. J):** `[ODD-SPEC-001]` (Operational Design Domain, Mission Threads & APUC Ceiling), `[ICD-UXS-002]` (Open Autonomy, Payload & GCS Interface Profile).
 - **2.2 Mandatory Tailored Standards:** `MIL-STD-881F Appendix G` (Unmanned Systems WBS), `10 U.S.C. § 4401` (MOSA — `OMS/UCI`, `STANAG 4586`, `SOSA/CMOSS`, `ROS 2`/`DDS` profiles), `DoW Manual 5000.103` (Cyber-EMSO & Non-IP Bus DT&E), `DoDI 5000.61` (HIL/SIL M&S VV&A), `MIL-STD-882E` / `STPA` + `RCC 319` / tailored `MIL-HDBK-516C` *(or `ISO 10218` / `UL 3100` for commercial AMRs)*, `DoDD 3000.09` *(toggle ACTIVE if lethal/weaponized autonomy; otherwise commercial/ISR safety)*, `NDAA Section 848` / `Section 889` (FOCI-free UxS parts), `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

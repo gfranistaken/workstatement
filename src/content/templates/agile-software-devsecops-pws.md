@@ -43,7 +43,7 @@ Under Firm-Fixed-Price (FFP) Pod CLINs, the Contractor provides dedicated cross-
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-The following baselines apply strictly to the extent invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Mission & Interface Specs (Sec. J):** Capability Needs Statement (`[CNS-ID]`), Enterprise Cloud/API Baseline (`[ARCH-ID]`).
 - **2.2 Mandatory Tailored Standards:** `DoDI 5000.87` (SWP), `10 U.S.C. § 4401` / `DoDI 5000.88` (MOSA & SRDR), `DoDI 5000.97` (Digital Engineering ASoT), `DoW Manual 5000.103` (Continuous DT&E & Cyber DT&E), `DoDI 8510.01` / `NIST SP 800-53 Rev 5` / `NIST SP 800-207` (cATO/OSCAL & Zero Trust), `DoD CC SRG (IL-[4/5/6])` / `DoDI 8531.01` (Timed CVE SLAs), `NIST SP 800-218` (SSDF) / `NIST SP 800-161r1` (C-SCRM), `Section 508` / `W3C WCAG 2.1 AA`, and `MIL-STD-881F` (App J).

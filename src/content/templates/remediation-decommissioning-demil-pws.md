@@ -46,7 +46,7 @@ Payments are earned exclusively upon achieving objective regulatory milestones p
 
 ### 2.0 Applicable Documents & Tailored Regulatory Baselines
 
-Documents below apply **solely to the exact regulatory and quality boundaries invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Site Baselines (Sec. J):** `[SITE-CSM-001]` (Conceptual Site Model, Historical Plume Data & Target Cleanup Levels / MCLs), `[FFA-ORDER-002]` (Federal Facility Agreement / State Consent Order Schedule).
 - **2.2 Mandatory Regulatory & Quality Standards:** `CERCLA` / `NCP (40 CFR 300)` or `RCRA (40 CFR 260–279)` / `TSCA`, `UFP-QAPP` (Uniform Federal Policy for Quality Assurance Project Plans) & `DoD QSM` / `NELAP` Lab Accreditation, `OSHA 29 CFR 1910.120` (HAZWOPER) & `USACE EM 385-1-1`, `49 CFR` (DOT Hazmat), `NIST SP 800-171` (if CUI), and `FAR 31.205-46`.

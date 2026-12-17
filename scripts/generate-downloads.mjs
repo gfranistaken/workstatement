@@ -117,6 +117,7 @@ const COMMERCIAL_REPLACEMENTS = [
   [/\bGFE\b/g, 'CFE'],
   [/\bGFI\b/g, 'CFI'],
   [/\bGRID\b/g, 'IP Rights Schedule'],
+  [/MIL-STDs, handbooks, and industry standards/g, 'industry standards, technical specifications, and handbooks'],
 ];
 
 function toCommercial(text) {

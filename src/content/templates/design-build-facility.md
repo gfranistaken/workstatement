@@ -42,7 +42,7 @@ Zero permanent construction or irreversible demolition shall proceed prior to wr
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Facility Criteria (Sec. J):** Facility Performance Criteria & Legacy As-Builts (`GFI`).
 - **2.2 Mandatory Tailored Standards:** `IBC`, `NFPA 70/101`, `ASHRAE 90.1` & `Guideline 0` (Commissioning), `ISO 14644-1` (Cleanroom, as applicable), `UFC 4-010-01` (Antiterrorism), **`UFC 4-010-06` & `DoDI 8510.01` (FRCS Cybersecurity / RMF ATO)**, `OSHA 29 CFR 1926` & `EM 385-1-1` (Construction Safety), `CSI MasterFormat` & `BIM LOD 300–500` / `COBie`, `FAR 52.227-17` (Special Works), and `MIL-STD-881F`.

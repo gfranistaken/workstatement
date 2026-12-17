@@ -46,7 +46,7 @@ Execution proceeds through three sequential phases governed by formal technical 
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents listed below apply **solely to the exact sections and tailoring explicitly invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Capability & External Baselines (Sec. J):** `[CDD / CNS-001]` (Capability Needs Statement), `[ICD-EXT-001]` (External System-of-Systems Interface Control Document).
 - **2.2 Mandatory Tailored Standards:** `10 U.S.C. § 4401` / `DoDI 5000.88` (MOSA & SE), `DoDI 5000.97` (Digital Engineering ASoT), `DoW Manual 5000.103` (DT&E & Cyber DT&E), `DoDI 5000.61` (M&S VV&A), `MIL-STD-881F` (WBS), `MIL-STD-31000C` / `EIA-649C` (TDP & CM), `MIL-STD-810H` / `MIL-STD-461G` (Tailored Developmental Env/EMI), `MIL-STD-882E` / `MIL-STD-1472H` (Safety & HSI), `AS9100D` / `SAE AS6500A` / `AS9145` (QMS & Producibility), `SAE AS5553E` / `AS6174A` / `DFARS 252.246-7007/-7008`, `NIST SP 800-171` / `DFARS 252.204-7012`, `MIL-STD-2073-1E`, and `FAR 31.205-46`.

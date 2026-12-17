@@ -46,7 +46,7 @@ Performance is structured around **three (3) outcome-based Payable Milestone Gat
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the tailored boundaries explicitly invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`. Heavyweight MCA standards (`EIA-649C` full CMP, `SAE AS6500A`, `MIL-STD-31000C` Level 3) are **intentionally excluded**.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`. Heavyweight MCA standards (`EIA-649C` full CMP, `SAE AS6500A`, `MIL-STD-31000C` Level 3) are **intentionally excluded**.
 
 - **2.1 Governing Operational & External Baselines (Sec. J):** `[CNS-001]` (Capability Needs Statement / Operational Thresholds), `[ICD-EXT-001]` (External Host / Network Interface Envelope).
 - **2.2 Mandatory Tailored Standards:** `DoDI 5000.80` (MTA), `10 U.S.C. § 4401` (MOSA Open Interfaces), `MIL-STD-881F` (Tailored Level 2–3 WBS), `MIL-STD-31000C` (Level-2 Developmental TDP *only*), `MIL-STD-882E` (Cat I/II Pre-Demo Safety Release *only*), `NIST SP 800-171` / `DFARS 252.204-7012`, `SAE AS5553E` / `AS6174A` (flight/safety-critical parts), and `FAR 31.205-46`.

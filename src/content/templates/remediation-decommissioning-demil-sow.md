@@ -44,7 +44,7 @@ The Contractor shall execute pre-demil characterization and hazard planning (`WB
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Site & Asset Baselines (Sec. J):** `[DEMIL-INV-001]` (Serialized Asset / NSN / Demil Code Inventory or Facility D&D Survey), `[EPA-GEN-ID-002]` (Government EPA Hazardous Waste Generator ID & Permitted TSDF Rules).
 - **2.2 Mandatory Tailored Standards:** `DoDM 4160.28` (Defense Demilitarization Manual — Demil Codes A–Q), `NSA/CSS Policy Manual 9-12` & `NIST SP 800-88 Rev 1` (COMSEC/Classified/CUI Media Sanitization), `DoDM 4145.26` (Contractor's Safety Manual for Ammunition & Explosives, if energetics/UXO), `40 CFR Parts 260–279` (`RCRA` incl. Subpart X) / `TSCA` / `CERCLA`, `49 CFR Parts 171–180` (DOT Hazmat Transport), `OSHA 29 CFR 1910.120` (HAZWOPER) & `USACE EM 385-1-1`, `DD Form 254` (if classified), and `FAR 31.205-46`.

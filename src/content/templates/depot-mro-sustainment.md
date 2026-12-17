@@ -42,7 +42,7 @@ Base Year plus Option Years structured as FFP per-unit standard overhaul CLINs p
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Technical Manuals (Sec. J):** `[OEM Maintenance Manual / Technical Order Series XX-XX-XXX]`.
 - **2.2 Mandatory Tailored Standards:** `AS9110C` (Aerospace MRO QMS), `ISO/IEC 17025` / `ANSI Z540.3` (Calibration), `SAE AS5553E` & `AS6174A` (`DFARS 252.246-7007/-7008` Counterfeit), `NIST SP 800-171` / `DFARS 252.204-7012` (CUI Technical Orders), `MIL-STD-2073-1E` / `ASTM D3951` (PHS&T), `MIL-STD-130N` (IUID), `OSHA 29 CFR 1910` / `49 CFR` (Hazmat), `FAR 52.245-1` (GFP), and `MIL-STD-881F`.

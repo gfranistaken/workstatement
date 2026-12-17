@@ -46,7 +46,7 @@ Execution of this contract is structured into three sequential phases governed b
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-The following documents form a part of this SOW **solely to the extent specifically invoked in Section 3.0**. DoW/DoD handbooks and engineering guidebooks are listed for non-binding practitioner guidance unless explicitly invoked below. Order of precedence follows `FAR 52.215-8` (Contract Clauses > Section C SOW > System Specifications > Cited Standards).
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8` (Contract Clauses > Section C SOW > System Specifications > Cited Standards).
 
 #### 2.1 System & Interface Specifications *(Section J Attachments)*
 

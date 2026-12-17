@@ -42,7 +42,7 @@ Execution progresses through: (1) **30-Day Post-Award TDP Verification Gate**, (
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents listed below apply **solely to the extent explicitly invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Baseline (Sec. J):** `MIL-STD-31000C` Product-Level TDP `[TDP-ID, Rev X]`, Indented BOM `[BOM-ID]`, Acceptance Test Specification `[ATS-ID]`.
 - **2.2 Mandatory Tailored Standards:** `AS9100D` (Prime) / `AS9003` (Sub-Tier Build-to-Print), `AS9102C` & `FAR 52.209-3`, `MIL-STD-1916` & `SAE AS9138`, `AS9103B` & `SAE AS13003` / `ASME B89.7.3.1`, `SAE AS6500A` & `AS9145`, `ISO/IEC 17025` / `ANSI Z540.3` & `MIL-A-70625A`, `SAE AS5553E` & `SAE AS6174A` (`DFARS 252.246-7007/-7008`), `IPC-A-610` / `J-STD-001 Class 3`, `NIST SP 800-171` / `DFARS 252.204-7012`, `MIL-STD-130N` & `MIL-STD-2073-1E`, `OSHA 29 CFR 1910`, and `MIL-STD-881F` (App B & K).

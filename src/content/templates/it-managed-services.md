@@ -42,7 +42,7 @@ Base Year (including 30–60 day Phase-In) plus Option Years on an FFP Monthly R
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Enterprise Baselines (Sec. J):** Buyer ITSM Platform (`[ServiceNow / Jira SM]`), Enterprise Network Topology (`[NET-ID]`).
 - **2.2 Mandatory Tailored Standards:** `ISO/IEC 20000-1` & `ITIL v4`, `NIST SP 800-53 Rev 5` / `DISA STIGs` / `CMMC 2.0`, `CISA KEV`, `DoDD 8140` / DCWF, `Section 508 / WCAG 2.1 AA`, `FAR 52.237-3` (Continuity of Services), `FAR 52.245-1` (GFP), and `MIL-STD-881F`.

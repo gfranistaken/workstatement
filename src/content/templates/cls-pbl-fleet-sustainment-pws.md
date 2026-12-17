@@ -43,7 +43,7 @@ The Contractor shall deliver end-to-end weapon-system availability covering Orga
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Fleet Baselines (Sec. J):** `[FLEET-OPTEMPO-001]` (Fleet Laydown, Operating Sites & Banded Annual Operating Hours), `[PBL-CONFIG-002]` (Covered LRU/WRA Configuration Baseline & Organic Depot Partnering Split).
 - **2.2 Mandatory Tailored Standards:** `DoDI 5000.74` (PBSA), `10 U.S.C. § 2464` (Core Logistics) & `§ 2466` (50/50 Depot Maintenance Rule), `DFARS 252.225-7040` (*Contractor Personnel Supporting U.S. Armed Forces Deployed Outside the U.S.* — SPOT/LOA/SOFA), `SAE GEIA-STD-0007C` (Logistics Product Data), `AS9110C` / `AS9100D`, `SAE AS5553E` / `AS6174A` (`DFARS 252.246-7007/-7008`), `DoDI 8531.01` (Vulnerability Management / PDSS), `NIST SP 800-171` / `DFARS 252.204-7012`, `MIL-STD-130N` (IUID), `MIL-STD-2073-1E`, and `FAR 31.205-46`.

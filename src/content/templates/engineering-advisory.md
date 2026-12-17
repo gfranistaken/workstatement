@@ -42,7 +42,7 @@ Base Year plus Option Years structured as FFP-LOE or Labor-Hour/T&M ceiling CLIN
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Portfolio Baselines (Sec. J):** Program Acquisition Strategy, Portfolio Master Schedule (`[IMS-ID]`).
 - **2.2 Mandatory Tailored Standards:** `FAR 37.104` / `FAR 7.5` (Non-Personal Services & Inherently Governmental Boundaries), `FAR Subpart 9.5` (OCI), `DFARS 252.227-7025` (Third-Party Data Protection), `DFARS 211.106` (Contractor Identification), `NIST SP 800-171` / `DFARS 252.204-7012` (CUI), `MIL-STD-881F`, and `FAR 31.205-46` (Travel).

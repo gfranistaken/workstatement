@@ -45,7 +45,7 @@ The Contractor shall perform bounded military-delta adaptation/ruggedization of 
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact delta baselines invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`. Heavyweight clean-sheet MCA documents (`SEMP`, `DEMP`, `IPMDAR`, `MRL 8` binders, `MIL-STD-31000C` Level-3 TDP) are **excluded**.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`. Heavyweight clean-sheet MCA documents (`SEMP`, `DEMP`, `IPMDAR`, `MRL 8` binders, `MIL-STD-31000C` Level-3 TDP) are **excluded**.
 
 - **2.1 Governing Operational Baselines (Sec. J):** `[JUON / JEON / Rapid Fielding ORD ID]`, `[ICD-HOST-001]` (Host / Network Interface Envelope).
 - **2.2 Mandatory Tailored Standards:** `DoDI 5000.80` / `DoDI 5000.81`, `10 U.S.C. § 4401` (Open External ICD), `MIL-STD-882E` (Cat I/II Pre-Fielding Safety Release), `MIL-STD-810H` / `MIL-STD-461G` (military-delta environments *only* where OEM heritage does not cover), `SAE AS5553E` / `AS6174A` (`DFARS 252.246-7007/-7008` counterfeit prevention — **non-waivable** on fielded gear), `NIST SP 800-171` / `DFARS 252.204-7012`, `MIL-STD-130N` (IUID), `MIL-STD-2073-1E` / `ASTM D3951` (PHS&T), and `FAR 31.205-46`.

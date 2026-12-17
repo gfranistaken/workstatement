@@ -44,7 +44,7 @@ This Statement of Work (SOW) defines the systems engineering, Space Vehicle / Pa
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Mission Baselines (Sec. J):** `[SPACE-SPEC-001]` (Mission Performance, Orbit & Design Life Spec), `[LV-ICD-002]` (Launch Vehicle / Dispenser Interface Control Document), `[GND-ICD-003]` (Ground TT&C & Mission Data Interface Spec).
 - **2.2 Mandatory Tailored Standards:** `MIL-STD-881F Appendix F` (Space Systems WBS), `MIL-STD-1540E` (Test Requirements for Launch, Upper-Stage & Space Vehicles), `EEE-INST-002` / `TOR-2006(8583)-5236` (Tailored PMP & Radiation Assurance — `TID`/`SEE`), `IEST-STD-CC1246E` (Cleanroom & Molecular/Particulate Contamination Control), `DoDI 3100.12` / `NASA-STD-8719.14` (Orbital Debris Mitigation & End-of-Life Disposal), `Space Policy Directive 5 (SPD-5)` / `CNSSP 12` (Space Cyber & `TRANSEC`/`COMSEC`), `10 U.S.C. § 4401` (MOSA), `DoDI 5000.97` (ASoT), `AS9100D`, `SAE AS5553E` / `AS6174A`, `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

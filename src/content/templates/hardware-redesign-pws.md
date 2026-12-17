@@ -46,7 +46,7 @@ Performance is structured across three outcome-gated phases. Progression into ea
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-While the Contractor retains flexibility over internal engineering processes, delivered designs, digital artifacts, test evidence, and data rights shall satisfy the external boundary specifications and statutory/safety baselines strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Specifications (Sec. J):** [SPEC-SYS-001] (Host Spec), [SPEC-SUB-002] (Prime Item Performance Spec), [ICD-SUB-003] (External ICD).
 - **2.2 Mandatory Tailored Standards:** `10 U.S.C. § 4401` (MOSA), `DoDI 5000.97` (Digital Engineering ASoT), `DoW Manual 5000.103` (DT&E), `MIL-STD-881F` (WBS), `MIL-STD-31000C` (TDP), `MIL-STD-882E` / `MIL-STD-1472H` (Safety & HSI), `MIL-STD-810H` / `MIL-STD-461G` (Qual), `AS9100D`, `SAE AS5553E` / `AS6174A`, `NIST SP 800-171` / `DFARS 252.204-7012`, `ASTM D3951`, and `FAR 31.205-46`. Where commercial equivalents are proposed, demonstrate equivalency at Kickoff.

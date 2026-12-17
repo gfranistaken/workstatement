@@ -42,7 +42,7 @@ FFP Milestone CLIN for Curriculum Development & Pilot Validation, paired with FF
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Technical Baselines (Sec. J):** System Operator/Maintainer Technical Manuals (`[TM-ID]`), Target Buyer LMS Spec.
 - **2.2 Mandatory Tailored Standards:** `MIL-HDBK-29612` / `ADDIE` (ISD), `SCORM 2004 / xAPI` (LMS Interoperability), `Section 508` / `W3C WCAG 2.1 Level AA` (Accessibility), `Privacy Act` / `NIST SP 800-171` (Student PII & CUI), `FAR 31.205-46` (MTT Travel), and `MIL-STD-881F`.

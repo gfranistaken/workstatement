@@ -42,7 +42,7 @@ Progression from 35% Schematic → 65% Design Development → 95% Pre-Final → 
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Site Criteria (Sec. J):** Facility Functional Requirements Program (`[FRP-ID]`), Installation Master Plan & Legacy Site Drawings (`GFI`).
 - **2.2 Mandatory Tailored Standards:** `IBC`, `NFPA 70/101`, `ASHRAE 90.1`, `UFC` (Unified Facilities Criteria incl. `UFC 4-010-01` Antiterrorism & `UFC 4-010-06` FRCS Cybersecurity), `CSI MasterFormat`, `BIM LOD 300/350` & `COBie`, `NEPA` / `EPA`, `FAR 52.236-22` (*Design Within Funding Limitations*), `FAR 52.236-23` (*Responsibility of the A-E Contractor*), `FAR 52.227-17` (*Rights in Data — Special Works*), and `NIST SP 800-171`.

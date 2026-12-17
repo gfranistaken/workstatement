@@ -45,7 +45,7 @@ The Contractor shall execute Business Process Reengineering (BPR) and Fit-Gap co
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Business Baselines (Sec. J):** `[BPR-REQ-001]` (Target Business Process Flows & Legacy Source Schema Inventory), `[INT-REG-002]` (Authorized External Integration Endpoints).
 - **2.2 Mandatory Tailored Standards:** `DoDI 5000.75` (DBS), `FedRAMP` Moderate/High / `DoD SRG` (`NIST SP 800-53 Rev 5`), `Section 508 / WCAG 2.1 AA`, `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

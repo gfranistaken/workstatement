@@ -46,7 +46,7 @@ The Contractor shall design, manufacture, acceptance-test, integrate with the de
 
 ### 2.0 Applicable Documents & Tailored Commercial-Space Baselines
 
-Documents below apply **solely to the exact sections invoked in Section 3.0**. Order of precedence follows `FAR 52.215-8`. Heavyweight Class-A `TOR`/`EEE-INST-002` part-by-part screening is **waived** in favor of Contractor-assumed commercial heritage backed by the **MS 5 On-Orbit Holdback**.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`. Heavyweight Class-A `TOR`/`EEE-INST-002` part-by-part screening is **waived** in favor of Contractor-assumed commercial heritage backed by the **MS 5 On-Orbit Holdback**.
 
 - **2.1 Governing Mission Baselines (Sec. J):** `[PLEO-SPEC-001]` (Orbit, Link Budget, Latency & Design Life Thresholds), `[OPT-RF-ICD-002]` (Open Optical Inter-Satellite Link / RF Ground Standard), `[LV-ICD-003]` (Launch Dispenser ICD).
 - **2.2 Mandatory Tailored Standards:** `MIL-STD-881F Appendix F` (Tailored Level 2–3), `10 U.S.C. § 4401` (Open Optical/RF/Ground ICDs), `DoDI 3100.12` (≤5-Yr LEO De-Orbit & Debris Mitigation), `SPD-5` (Space Cyber & Command Auth), `SAE AS5553E` / `Section 889` (FOCI/Counterfeit), `NIST SP 800-171` / `DFARS 252.204-7012`, and `FAR 31.205-46`.

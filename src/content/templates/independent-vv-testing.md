@@ -42,7 +42,7 @@ Structured as an FFP Per-Test-Campaign base with an optional T&M Anomaly Re-Test
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing DUT Specifications (Sec. J):** System Performance Spec (`[SPEC-ID]`), Interface Control Document (`[ICD-ID]`).
 - **2.2 Mandatory Tailored Standards:** `ISO/IEC 17025:2017` (Accredited Lab Competence), `MIL-STD-810H` / `MIL-STD-461G` / `UL` / `CE` / `FCC` / `DO-178C` (as invoked in §3.1), `DoW Manual 5000.103` (DT&E & Cyber DT&E), `NIST SP 800-171` / `DFARS 252.204-7012` (CUI DUT & Telemetry Protection), `OSHA 29 CFR 1910`, `FAR 52.245-1` (GFP Test Articles), and `MIL-STD-881F`.

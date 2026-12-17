@@ -42,7 +42,7 @@ Base Year plus Option Years combining FFP monthly storage CLINs with per-transac
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-Standards apply strictly as invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Catalogs (Sec. J):** Master Spares Catalog & Shelf-Life Matrix (`[CAT-ID]`).
 - **2.2 Mandatory Tailored Standards:** `AS9120B` / `ISO 9001:2015` (Warehousing QMS), `MIL-STD-2073-1E` / `ASTM D3951` (PHS&T), `MIL-STD-130N` (IUID), `49 CFR` / `IATA` / `IMDG` (Hazmat), `OSHA 29 CFR 1910`, `NIST SP 800-171` / `DFARS 252.204-7012` (WMS/EDI Security), `ITAR / EAR` (Export Controls), `FAR 52.245-1` (GFP Custody), and `MIL-STD-881F`.

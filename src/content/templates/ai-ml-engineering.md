@@ -42,7 +42,7 @@ Performance proceeds through outcome-gated milestones: (1) **ODD & Data VV&A Gat
 
 ### 2.0 Applicable Documents & Tailored Compliance Baselines
 
-The following baselines apply strictly to the extent invoked in Section 3.0. Order of precedence follows `FAR 52.215-8`.
+Documents listed in Section 2.0 are mandatory **ONLY** to the exact section, method, or tailoring explicitly invoked in Section 3.0. All other portions of referenced MIL-STDs, handbooks, and industry standards are provided for engineering guidance only and shall not be construed as binding contractual requirements. Order of precedence follows `FAR 52.215-8`.
 
 - **2.1 Governing Mission & ODD Baselines (Sec. J):** Mission ODD/CONEMP Spec (`[ODD-ID]`), Enterprise Enclave Architecture (`[ARCH-ID]`).
 - **2.2 Mandatory Tailored Standards:** `DoW Manual 5000.103` / `DoDI 5000.87` (Continuous DT&E & Cyber DT&E), `DoDI 5000.61` / `MIL-STD-3022` (TVT & M&S VV&A), `DoD AI Ethical Principles` / `NIST AI RMF 1.0`, `10 U.S.C. § 4401` / `DoDI 5000.97` (MOSA & Digital Engineering ASoT), `MIL-STD-882E` + `STPA` (Safety & RTA), `DoDD 3000.09` *(Optional Toggle — §3.4)*, `DoDI 8510.01` / `DoDI 8531.01` / `MITRE ATLAS`, `Section 508 / WCAG 2.1 AA`, and `MIL-STD-881F` (App J + K.3/K.6).
