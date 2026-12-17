@@ -50,6 +50,34 @@ export const PATHWAY_META = {
     hint: 'Commercial Products & Services (FAR 52.212-4) — streamlined commercial terms, commercial IP licenses & minimal DFARS overhead',
     editionLabel: 'Government (FAR Part 12 Commercial)',
   },
+  pbsa: {
+    id: 'pbsa',
+    label: 'Services PBSA (DoDI 5000.74)',
+    shortLabel: 'PBSA',
+    hint: 'Performance-Based Services Acquisition (FAR 37.6) — measurable PRS/AQLs, standalone QASP, CPARS & Base + Option Years',
+    editionLabel: 'Government (DoDI 5000.74 · PBSA)',
+  },
+  cato: {
+    id: 'cato',
+    label: 'SWP / cATO (DoDI 5000.87)',
+    shortLabel: 'cATO',
+    hint: 'Continuous ATO under SWP — automated DevSecOps pipeline gates, live OSCAL compliance-as-code & active cyber ConMon',
+    editionLabel: 'Government (DoDI 5000.87 · cATO)',
+  },
+  cso: {
+    id: 'cso',
+    label: 'CSO / OTA Pilot (§3458 / §4022)',
+    shortLabel: 'CSO / OTA',
+    hint: 'Commercial Solutions Opening / OTA Capacity Pilot — rapid 6–12 mo operational pilot with follow-on enterprise subscription hook',
+    editionLabel: 'Government (CSO / OTA Capacity Pilot)',
+  },
+  idiq: {
+    id: 'idiq',
+    label: 'IDIQ Task Order (FAR 16.5)',
+    shortLabel: 'IDIQ TO',
+    hint: 'Task Order under Multi-Award IDIQ (OASIS+ / SeaPort NxG) — inherits Base IDIQ labor/OCI/security terms and focuses on TO deliverables',
+    editionLabel: 'Government (FAR 16.5 · IDIQ Task Order)',
+  },
 };
 
 /**
@@ -57,14 +85,28 @@ export const PATHWAY_META = {
  * The FIRST item in each array is the template's native default (rendered from its .md file).
  */
 export const GROUP_PATHWAYS = {
+  // Hardware & Systems
   'hardware-redesign': ['mca', 'mta', 'ota'],
   'new-system-development': ['mca', 'mta', 'ota'],
   'platform-modification-integration': ['mca', 'mta', 'ota'],
   'autonomous-unmanned-systems': ['mta', 'mca', 'ota'],
   'space-systems-payload': ['mca', 'mta', 'ota'],
+  // Software, AI & Cyber
   'agile-software-devsecops': ['swp', 'ota', 'far12'],
+  'cots-saas-integration': ['dbs', 'swp', 'far12'],
   'ai-ml-engineering': ['swp', 'ota', 'far12'],
+  'cybersecurity-rmf-ato': ['pbsa', 'cato', 'far12'],
   'cloud-migration-modernization': ['swp', 'dbs', 'far12'],
+  // Sustainment & Operations
+  'depot-mro-sustainment': ['pbsa', 'far12'],
+  'it-managed-services': ['pbsa', 'far12'],
+  'logistics-3pl-supply-chain': ['pbsa', 'far12'],
+  'cls-pbl-fleet-sustainment': ['pbsa', 'far12'],
+  'product-capacity-as-a-service': ['far12', 'cso'],
+  // Advisory, V&V & Training
+  'engineering-advisory': ['pbsa', 'idiq'],
+  'independent-vv-testing': ['pbsa', 'far12'],
+  'training-curriculum-delivery': ['pbsa', 'idiq', 'far12'],
 };
 
 export function getPathwaysForGroup(groupSlug) {
@@ -451,6 +493,119 @@ Aligned to **\`DoDI 5000.75\` (Defense Business Systems)** Capability Planning �
 }
 
 /* ============================================================================
+ * 7. COTS/SaaS (SWP), CYBER (cATO), SERVICES (FAR 12), XaaS (CSO/OTA), ADVISORY (IDIQ)
+ * ========================================================================== */
+function composeCotsSwp(body) {
+  let out = body;
+  out = replaceSection(
+    out,
+    /^####\s+1\.3\s+/i,
+    `#### 1.3 Software Acquisition Pathway (\`DoDI 5000.87\`) Continuous Release Structure
+
+Executed under **\`DoDI 5000.87\` (SWP)** rather than a single big-bang ERP cutover:
+- **Minimum Viable Product (\`MVP\`, ≤6 Months):** Stand up accredited SaaS/low-code tenant, configure core workflow slice (≥85% out-of-the-box), and deploy to pilot users for early Value Assessment.
+- **Minimum Viable Capability Release (\`MVCR\`, ≤12 Months):** Complete automated API integrations, reconciled incremental data migrations, and full production release with automated regression pipelines.
+- **Continuous Value Drops (Quarterly):** Deliver iterative configuration enhancements, automated SaaS upgrade validation, and quarterly Value Assessments tracked via DORA/flow metrics.`
+  );
+  out = replaceSection(
+    out,
+    /^####\s+3\.5\s+/i,
+    `#### 3.5 SWP Value Assessments, Flow Metrics & 5-Day Review Clock (WBS 1.5)
+
+Replace legacy waterfall status decks with living backlog visibility, automated CI/CD release telemetry, and quarterly **SWP Value Assessments (\`DoDI 5000.87\`)**. Buyer reviews Approval (\`A\`) artifacts within **five (5) business days**.`
+  );
+  return out;
+}
+
+function composeCyberCato(body) {
+  let out = body;
+  out = replaceSection(
+    out,
+    /^####\s+1\.3\s+/i,
+    `#### 1.3 Continuous ATO (\`cATO\`) & DevSecOps Security Cadence (\`DoDI 5000.87\`)
+
+Replaces static 3-year RMF snapshot binders with **Continuous Authority to Operate (\`cATO\`)**:
+- **Phase 1 — Pipeline Accreditation & \`OSCAL\` Automation (60–90 Days):** Embed automated SAST/DAST, container/SBOM scanning, and Infrastructure-as-Code compliance checks directly into the CI/CD pipeline, publishing living \`OSCAL\` evidence to \`eMASS\`.
+- **Ongoing Operations — Active ConMon & Purple-Teaming:** Operate continuous vulnerability management (\`CISA KEV\` ≤48h–14d), automated drift detection, runtime behavioral telemetry, and semi-annual adversarial purple-team exercises sustaining continuous \`cATO\` authorization.`
+  );
+  out = replaceSection(
+    out,
+    /^####\s+3\.5\s+/i,
+    `#### 3.5 Continuous Compliance Telemetry & 5-Day Review Clock (WBS 1.5)
+
+Deliver continuous machine-readable **\`OSCAL\` Control & POA&M feeds** and monthly CISA KEV / MTTR / purple-team scorecards in lieu of static quarterly security binders. Buyer ISSO/AO reviews exceptions within **five (5) business days**.`
+  );
+  return out;
+}
+
+function composeServicesFar12(body) {
+  let out = body;
+  out = replaceSection(
+    out,
+    /^###\s+2\.0\s+Applicable Documents/i,
+    `### 2.0 Applicable Commercial Service Baselines (\`FAR Part 12\` / \`FAR 52.212-4\`)
+
+Executed as a **Commercial Service under \`FAR Part 12\`** (compatible with GSA MAS / Federal Civilian / commercial-item DoD orders). Order of precedence follows **\`FAR 52.212-4(s)\`**; non-commercial defense cost-accounting, CAS, and heavyweight DoDI reporting clauses are **excluded**.
+
+- **2.1 Governing Operational Envelope:** Section J Service Level Agreement (SLA) Matrix, Site/Asset Inventory, and Commercial Warranty Terms.
+- **2.2 Commercial Quality, Safety & Cyber Baselines:** Industry-standard quality systems (\`ISO 9001\` / \`AS9110C\` / \`ISO 17025\` / \`ITIL v4\` as applicable), \`OSHA\`/environmental safety, \`Section 508\` (where user-facing), and \`FedRAMP\` / \`SOC 2 Type II\` / \`NIST SP 800-171\` solely where Buyer CUI is accessed.`
+  );
+  out = replaceSection(
+    out,
+    /^####\s+3\.6\s+/i,
+    `#### 3.6 Commercial Data Rights & Operational Records (\`FAR 12.211\` / \`12.212\`)
+
+Contractor retains ownership of pre-existing commercial tooling, SOPs, and platform software under standard commercial license terms (\`FAR 12.211\` / \`12.212\`). Buyer retains **100% ownership and exportability** of all Buyer operational records, maintenance/incident histories, test datasets, and training materials generated under this contract.`
+  );
+  return out;
+}
+
+function composeXaasCsoOta(body) {
+  let out = body;
+  out = out
+    .replace(/^##\s+PERFORMANCE WORK STATEMENT \(PWS\)/m, '## COMMERCIAL CAPACITY PILOT — CSO / OTA AGREEMENT STATEMENT (10 U.S.C. § 3458 / § 4022)')
+    .replace(
+      /^- \*\*Solicitation \/ Contract Number:\*\*.*$/m,
+      '- **Agreement / CSO Order Number:** [CSO-OTA-XXXX-XXXX]\n- **Authority:** `10 U.S.C. § 3458` (CSO) / `10 U.S.C. § 4022` (Prototype OTA)'
+    );
+  out = replaceSection(
+    out,
+    /^####\s+1\.3\s+/i,
+    `#### 1.3 Operational Capacity Pilot & Follow-On Enterprise Scale Hook (\`§ 4022(f)\` / \`FAR Part 12\`)
+
+Executed as a rapid **6–12 Month Operational Capacity Pilot** under \`10 U.S.C. § 3458\` (CSO) or \`10 U.S.C. § 4022\` (Non-FAR OTA) to evaluate commercial capacity in live mission workflows before committing to an enterprise subscription:
+- **Pilot Milestone 1 (Onboarding, Day 15):** Provision Buyer API credentials, sovereign tenant isolation, and sandbox verification.
+- **Pilot Milestone 2 (Live Operational Trial, Months 2–6):** Deliver committed pilot capacity + metered surge tests against Section 4.0 Availability and Latency thresholds.
+- **Enterprise Scale Trigger:** Successful completion of Pilot Milestone 2 establishes competitive eligibility for a **Follow-On Production / Enterprise Subscription** (\`10 U.S.C. § 4022(f)\` or \`FAR Part 12\` award) without re-competing.`
+  );
+  return out;
+}
+
+function composeIdiqTaskOrder(body, groupSlug) {
+  let out = body;
+  const label = groupSlug === 'engineering-advisory' ? 'Advisory & SETA' : 'Training & Enablement';
+  out = out.replace(
+    /^- \*\*Solicitation \/ Contract Number:\*\*.*$/m,
+    '- **Master IDIQ Contract Number:** [IDIQ-XXXX-XXXX] (e.g., OASIS+ / SeaPort NxG / ASTRO)\n- **Task Order Number:** [TO-XXXX-XXXX] (`FAR Subpart 16.5`)'
+  );
+  out = replaceSection(
+    out,
+    /^####\s+1\.3\s+/i,
+    `#### 1.3 Multi-Award IDIQ Task Order Structure (\`FAR Subpart 16.5\`)
+
+This ${label} **Task Order** is issued under Master IDIQ **[IDIQ-XXXX-XXXX]**. Overarching labor categories, ceiling rates, \`DD Form 254\` facility clearances, \`FAR 9.5\` Organizational Conflict of Interest (OCI) firewalls, and general clauses are **incorporated by reference from the Base IDIQ** and are not duplicated here. This Task Order governs solely the order-specific deliverables, key personnel, Period of Performance (Base + Option Periods), and acceptance criteria below.`
+  );
+  out = replaceSection(
+    out,
+    /^####\s+3\.10\s+/i,
+    `#### 3.10 Task Order Governance, COR Authority & Base IDIQ Inheritance
+
+All Master IDIQ terms (Non-Personal Services \`FAR 37.104\`, \`DFARS 211.106\` identification, \`FAR 9.5\` OCI firewall, and labor-rate ceilings) apply in full. Only the **Task Order Contracting Officer (TO-CO)** may modify Task Order scope, ceiling, or period of performance; the **Task Order COR** provides technical oversight and deliverable acceptance within **five (5) business days**.`
+  );
+  return out;
+}
+
+/* ============================================================================
  * Shared Helpers for Standard MTA & Non-FAR OTA Governance Blocks
  * ========================================================================== */
 function applyStandardMtaGovernance(md, isPws, domainLabel) {
@@ -661,6 +816,25 @@ export function composeTemplateForPathway(body, meta, pathway) {
   } else if (groupSlug === 'cloud-migration-modernization') {
     if (pathway === 'dbs') composedBody = composeCloudDbs(body);
     else if (pathway === 'far12') composedBody = composeFar12Commercial(body);
+  } else if (groupSlug === 'cots-saas-integration') {
+    if (pathway === 'swp') composedBody = composeCotsSwp(body);
+    else if (pathway === 'far12') composedBody = composeFar12Commercial(body);
+  } else if (groupSlug === 'cybersecurity-rmf-ato') {
+    if (pathway === 'cato') composedBody = composeCyberCato(body);
+    else if (pathway === 'far12') composedBody = composeFar12Commercial(body);
+  } else if (
+    groupSlug === 'depot-mro-sustainment' ||
+    groupSlug === 'it-managed-services' ||
+    groupSlug === 'logistics-3pl-supply-chain' ||
+    groupSlug === 'cls-pbl-fleet-sustainment' ||
+    groupSlug === 'independent-vv-testing'
+  ) {
+    if (pathway === 'far12') composedBody = composeServicesFar12(body);
+  } else if (groupSlug === 'product-capacity-as-a-service') {
+    if (pathway === 'cso') composedBody = composeXaasCsoOta(body);
+  } else if (groupSlug === 'engineering-advisory' || groupSlug === 'training-curriculum-delivery') {
+    if (pathway === 'idiq') composedBody = composeIdiqTaskOrder(body, groupSlug);
+    else if (pathway === 'far12') composedBody = composeServicesFar12(body);
   }
 
   const contractTypesByPathway = {
@@ -670,6 +844,10 @@ export function composeTemplateForPathway(body, meta, pathway) {
     swp: 'FFP Agile Capacity Pods, Modular SWP Orders (DoDI 5000.87)',
     dbs: 'FFP Business Wave Milestones, DoDI 5000.75 DBS',
     far12: 'FAR Part 12 Commercial Services (FFP / Subscription)',
+    pbsa: 'FFP Performance-Based Services (DoDI 5000.74 / FAR 37.6)',
+    cato: 'FFP Agile SecOps & Continuous ATO (DoDI 5000.87)',
+    cso: 'CSO / OTA Operational Capacity Pilot (10 U.S.C. § 3458 / § 4022)',
+    idiq: 'Multi-Award IDIQ Task Order (FAR Subpart 16.5)',
   };
 
   return {
