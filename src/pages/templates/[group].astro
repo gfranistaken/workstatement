@@ -2,6 +2,12 @@
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { DID_REGISTRY, TEMPLATE_NUANCED_CDRLS, DEFAULT_NUANCED_CDRLS } from '../../data/dids';
+import {
+  PATHWAY_ENABLED_GROUPS,
+  PATHWAY_OPTIONS,
+  composeTemplateForPathway,
+  renderMarkdownToHtml,
+} from '../../lib/pathway-composer.mjs';
 
 export async function getStaticPaths() {
   const allTemplates = await getCollection('templates');
@@ -19,10 +25,19 @@ export async function getStaticPaths() {
 }
 
 const { group, items } = Astro.props;
+const supportsPathways = PATHWAY_ENABLED_GROUPS.has(group);
 const renderedItems = await Promise.all(
   items.map(async (item) => {
     const { Content, headings } = await render(item);
-    return { item, Content, headings };
+    let mtaHtml = '';
+    let otaHtml = '';
+    if (supportsPathways && item.body) {
+      const mta = composeTemplateForPathway(item.body, item.data, 'mta');
+      const ota = composeTemplateForPathway(item.body, item.data, 'ota');
+      mtaHtml = renderMarkdownToHtml(mta.body);
+      otaHtml = renderMarkdownToHtml(ota.body);
+    }
+    return { item, Content, headings, mtaHtml, otaHtml };
   })
 );
 
@@ -117,7 +132,42 @@ const templateJsonLd = items.map((it) => ({
     </div>
   )}
 
-  {renderedItems.map(({ item, Content }, idx) => (
+  <!-- Pathway Switcher (MCA / MTA / OTA Composable Modules) -->
+  {supportsPathways && (
+    <div class="not-prose mb-6 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Acquisition Pathway:
+          </span>
+          {PATHWAY_OPTIONS.map((pw, idx) => (
+            <button
+              type="button"
+              data-pathway-btn={pw.id}
+              data-pathway-hint={pw.hint}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'pathway-btn rounded-lg border px-3 py-1 text-xs font-semibold transition-all cursor-pointer',
+                idx === 0
+                  ? 'border-emerald-500/60 bg-emerald-600 text-white shadow-xs'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+              ]}
+            >
+              {pw.label}
+            </button>
+          ))}
+        </div>
+        <span class="font-mono text-[10.5px] text-emerald-700 dark:text-emerald-400">
+          Live prose &amp; .docx download adapt automatically
+        </span>
+      </div>
+      <p id="pathway-hint-text" class="mt-2 text-xs text-slate-600 dark:text-slate-400">
+        {PATHWAY_OPTIONS[0].hint}
+      </p>
+    </div>
+  )}
+
+  {renderedItems.map(({ item, Content, mtaHtml, otaHtml }, idx) => (
     <div
       id={`panel-${item.id}`}
       data-tab-panel={item.id}
@@ -144,8 +194,10 @@ const templateJsonLd = items.map((it) => ({
           <div class="flex flex-wrap items-center gap-2">
             <a
               href={`/downloads/${item.id}.docx`}
+              data-dl-base={item.id}
+              data-dl-ext=".docx"
               download
-              class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+              class="pathway-dl-link inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
             >
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -155,8 +207,10 @@ const templateJsonLd = items.map((it) => ({
 
             <a
               href={`/downloads/${item.id}.md`}
+              data-dl-base={item.id}
+              data-dl-ext=".md"
               download
-              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+              class="pathway-dl-link inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
             >
               <span>Markdown (.md)</span>
             </a>
@@ -164,8 +218,10 @@ const templateJsonLd = items.map((it) => ({
             {item.data.hasWbs && (
               <a
                 href={`/downloads/${item.id}-wbs.docx`}
+                data-dl-base={item.id}
+                data-dl-ext="-wbs.docx"
                 download
-                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+                class="pathway-dl-link inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
                 <span>WBS &amp; Dictionary (.docx)</span>
               </a>
@@ -174,6 +230,7 @@ const templateJsonLd = items.map((it) => ({
             <button
               type="button"
               data-copy-url={`/downloads/${item.id}.md`}
+              data-copy-base={item.id}
               class="copy-md-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             >
               <span>Copy Text</span>
@@ -183,9 +240,15 @@ const templateJsonLd = items.map((it) => ({
       </div>
 
       <!-- Full Template Prose (workable out-of-the-box; DID codes auto-link to DIDFinder.com) -->
-      <article class="ws-prose ws-template-prose">
+      <article class="ws-prose ws-template-prose" data-pathway-view="mca">
         <Content />
       </article>
+      {supportsPathways && (
+        <>
+          <article class="ws-prose ws-template-prose hidden" data-pathway-view="mta" set:html={mtaHtml} />
+          <article class="ws-prose ws-template-prose hidden" data-pathway-view="ota" set:html={otaHtml} />
+        </>
+      )}
     </div>
   ))}
 
@@ -344,6 +407,60 @@ const templateJsonLd = items.map((it) => ({
       if (urlFmt) {
         const matchTab = tabs.find((t) => t.getAttribute('data-format-key') === urlFmt.toLowerCase());
         if (matchTab) activateTab(matchTab, false);
+      }
+
+      // Acquisition Pathway Switcher (MCA / MTA / OTA) with URL ?pathway= sync
+      const pwBtns = Array.from(document.querySelectorAll('.pathway-btn'));
+      const pwHint = document.getElementById('pathway-hint-text');
+
+      function activatePathway(pwId, updateUrl = true) {
+        const suffix = pwId === 'mca' ? '' : `-${pwId}`;
+        pwBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-pathway-btn') === pwId;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('border-emerald-500/60', active);
+          btn.classList.toggle('bg-emerald-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-xs', active);
+          btn.classList.toggle('border-slate-200', !active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('dark:border-slate-700', !active);
+          btn.classList.toggle('dark:bg-slate-800', !active);
+          btn.classList.toggle('dark:text-slate-300', !active);
+          if (active && pwHint) {
+            pwHint.textContent = btn.getAttribute('data-pathway-hint') || '';
+          }
+        });
+        document.querySelectorAll('[data-pathway-view]').forEach((el) => {
+          const show = el.getAttribute('data-pathway-view') === pwId;
+          el.classList.toggle('hidden', !show);
+        });
+        document.querySelectorAll('.pathway-dl-link').forEach((a) => {
+          const base = a.getAttribute('data-dl-base');
+          const ext = a.getAttribute('data-dl-ext');
+          if (base && ext) a.setAttribute('href', `/downloads/${base}${suffix}${ext}`);
+        });
+        document.querySelectorAll('.copy-md-btn[data-copy-base]').forEach((btn) => {
+          const base = btn.getAttribute('data-copy-base');
+          if (base) btn.setAttribute('data-copy-url', `/downloads/${base}${suffix}.md`);
+        });
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          if (pwId === 'mca') url.searchParams.delete('pathway');
+          else url.searchParams.set('pathway', pwId);
+          window.history.replaceState({}, '', url);
+        }
+      }
+
+      if (pwBtns.length > 0) {
+        pwBtns.forEach((btn) =>
+          btn.addEventListener('click', () => activatePathway(btn.getAttribute('data-pathway-btn') || 'mca', true))
+        );
+        const urlPw = new URLSearchParams(window.location.search).get('pathway');
+        if (urlPw && ['mca', 'mta', 'ota'].includes(urlPw.toLowerCase())) {
+          activatePathway(urlPw.toLowerCase(), false);
+        }
       }
 
       document.querySelectorAll('.copy-md-btn').forEach((btn) => {
