@@ -1,7 +1,7 @@
 ---
 title: "Depot Maintenance, Repair & Overhaul (MRO) — Performance Work Statement (PWS)"
 shortTitle: "3.1 Depot MRO & Sustainment (PWS)"
-description: "Canonical 3.1–3.10 PBL & Depot MRO PWS covering asset induction, BER / Over-and-Above governance, DMSMS spares buffering, FRACAS, FAR 52.245-1 GFP custody, and TAT SLAs."
+description: "Performance Work Statement for depot-level maintenance, repair, and overhaul—covering unit intake, turnaround-time SLAs, repair-cost caps, obsolescence tracking, and failure analysis."
 archetypeCode: "3.1"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 6
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Builds clean Over-and-Above (O&A) (`DFARS 252.217-7028`) and BER controls alongside `FAR 52.245-1` reparable custody, `AS5553E`/`AS6174A` counterfeit prevention, `MIL-STD-2073-1E` PHS&T, and `DI-SESS-80255B` FRACAS. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template for off-site repair and refurbishment of returned hardware units, with built-in cost caps for heavily damaged items. For fleet-wide uptime guarantees with field technicians, use the CLS & Fleet Availability PBL template instead.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

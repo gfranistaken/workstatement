@@ -1,7 +1,7 @@
 ---
 title: "Technical Training Curriculum Development & Delivery — Performance Work Statement (PWS)"
 shortTitle: "4.3 Training Curriculum & Delivery (PWS)"
-description: "Canonical 3.1–3.10 ISD/ADDIE training PWS covering Job Task Analysis, SCORM/xAPI native editable courseware, Train-the-Trainer (T3), Section 508, Student PII, and competency certification."
+description: "Performance Work Statement for designing and delivering technical or operator training—covering task analysis, editable course materials, train-the-trainer handoff, and student competency testing."
 archetypeCode: "4.3"
 category: "Professional, Advisory & Technical Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 13
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Adds Train-the-Trainer (`T3`), cohort rescheduling rules, Student PII (`Privacy Act`), and native editable courseware IP rights. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template when developing new operator or maintainer training programs and you want to own the editable course files for future reuse. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

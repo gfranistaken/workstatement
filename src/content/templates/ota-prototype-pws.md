@@ -1,7 +1,7 @@
 ---
 title: "OTA Prototype & Follow-On Production Agreement (10 U.S.C. § 4022) — Milestone PWS"
 shortTitle: "1.7 OTA Prototype Agreement (PWS)"
-description: "Non-FAR/DFARS Canonical 3.1–3.10 Payable-Milestone PWS for 10 U.S.C. § 4022 OTA Prototypes—using AO/AOR governance, zero FAR/DFARS stowaways, § 4022(d) eligibility, bespoke Article-level IP, 6 lightweight commercial artifacts, and § 4022(f) follow-on production triggers."
+description: "Non-FAR Milestone Performance Work Statement for Other Transaction Authority (OTA) prototypes—using fixed-price payable milestones, custom startup-friendly IP terms, and follow-on production eligibility."
 archetypeCode: "1.7"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -16,7 +16,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** while strictly honoring the **non-FAR / non-DFARS** legal regime of **`10 U.S.C. § 4022`**. Uses **Agreements Officer (`AO`)** / **AOR** roles, **Agreement Articles** (not `FAR 52.215-8`), **Fixed-Price Payable Milestones**, a negotiated **Background vs. Foreground IP Article** (no `DFARS 252.227`), and explicit **`10 U.S.C. § 4022(f)` Follow-On Production** completion criteria.
+> **When to Use This Template:** Use this template for non-FAR Other Transaction prototype agreements with startups, non-traditional vendors, or consortia. It removes FAR/DFARS boilerplate, uses Agreements Officer roles, and includes the upfront statutory language needed for sole-source follow-on production.
 <!-- ws-meta-end -->
 
 ## MILESTONE PERFORMANCE WORK STATEMENT (OTA PWS)

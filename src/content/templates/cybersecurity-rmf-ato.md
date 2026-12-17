@@ -1,7 +1,7 @@
 ---
 title: "Cybersecurity Operations, RMF ATO & Compliance Engineering — Performance Work Statement (PWS)"
 shortTitle: "2.4 Cybersecurity, RMF ATO & SOC (PWS)"
-description: "Canonical 3.1–3.10 outcome-based PWS for RMF Authority to Operate (ATO), continuous KEV/CVE vulnerability management, penetration testing, 24/7 MDR/SOC response, and C-SCRM."
+description: "Performance Work Statement for cybersecurity engineering, security accreditation (ATO), continuous monitoring, penetration testing, and 24/7 threat detection and response."
 archetypeCode: "2.4"
 category: "Software, Digital, Data & AI Engineering"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 7
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Because Cybersecurity & SOC Ops IS the core mission (`3.1`), Section `3.7` focuses cleanly on the Contractor's own enclave security, DD 254 clearances, and C-SCRM supply-chain vetting without duplicating `3.1`. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template for standing up security operations, achieving or maintaining system accreditation, and enforcing vulnerability patching timelines. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

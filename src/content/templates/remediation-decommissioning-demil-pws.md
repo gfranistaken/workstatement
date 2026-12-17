@@ -1,7 +1,7 @@
 ---
 title: "Performance-Based Environmental Remediation & Site Closure (PBR) — PWS"
 shortTitle: "5.3 Remediation, D&D & Demilitarization (PWS)"
-description: "Canonical 3.1–3.10 Performance-Based Remediation (PBR) PWS for CERCLA/RCRA/PFAS/DOE-EM/Commercial Voluntary Cleanup—tying milestone payments directly to regulatory concurrence, EPA QAPP lab verification, No Further Action (NFA) / Site Closure, and Long-Term Monitoring."
+description: "Performance Work Statement for outcome-based environmental cleanup—tying fixed-price milestones to regulator-approved remediation plans, verified lab sampling, and formal site closure."
 archetypeCode: "5.3"
 category: "Facilities, Infrastructure & Construction"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** for **Performance-Based Remediation (`PBR`)** across DoD BRAC/FUDS/PFAS, DOE-EM, EPA Superfund, and Commercial Voluntary Cleanup / Brownfield transfers. Transfers remedial-technology selection and execution risk to the Contractor by tying payments strictly to objective **regulatory decision milestones** (`RI/FS`, `ROD`, Remedy-in-Place, Response Complete, and **`No Further Action [NFA]`**). *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this PWS when you want to transfer cleanup execution risk to the contractor by tying payments directly to regulatory milestones and formal No Further Action site closure. Switch to the SOW tab for prescriptive facility decommissioning or equipment demilitarization.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

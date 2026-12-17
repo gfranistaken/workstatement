@@ -1,7 +1,7 @@
 ---
 title: "Enterprise COTS / SaaS Implementation & Systems Integration (DBS) — PWS"
 shortTitle: "2.2 Enterprise COTS / DBS Integration (PWS)"
-description: "Canonical 3.1–3.10 outcome-based PWS for Defense Business Systems (DoDI 5000.75) and commercial ERP/CRM/SaaS deployments—tying milestone payments to Fit-Gap configuration discipline, 100.0% reconciled mock data migration, zero Sev-1/2 Go-Live, and hypercare SLAs."
+description: "Performance Work Statement for configuring and launching commercial off-the-shelf software (such as ERP, CRM, or HR platforms) with strict data-migration accuracy and post-launch support SLAs."
 archetypeCode: "2.2"
 category: "Software, Digital, Data & AI Engineering"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Outcome-based **PWS** companion to the `2.2` Enterprise COTS / DBS Integration SOW (matching `/pathways#dbs` guidance). Enforces **out-of-the-box configuration over custom code**, **100.0% reconciled mock data migrations** before cutover, **0 Sev-1/2 defects at Go-Live**, and **P1 ≤1h hypercare SLAs**. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this outcome-based PWS when deploying commercial software and you want to reward out-of-the-box configuration, clean data migration, and smooth go-live support. Switch to the SOW tab if you need step-by-step task control.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

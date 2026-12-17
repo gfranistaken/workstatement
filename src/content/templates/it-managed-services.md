@@ -1,7 +1,7 @@
 ---
 title: "IT Managed Services, NOC/SOC & Help Desk Operations — Performance Work Statement (PWS)"
 shortTitle: "3.2 IT Managed Services & NOC/SOC (PWS)"
-description: "Canonical 3.1–3.10 ITIL v4 Enterprise MSP / IT O&M PWS with 30/60-day Phase-In/Phase-Out, Tier 1–3 Service Desk, NOC/SOC SLAs, Problem Management, and Fee-at-Risk credits."
+description: "Performance Work Statement for outsourced IT operations, Tier 1–3 help desk, and network/security monitoring—with structured transition periods, response-time SLAs, and service-credit remedies."
 archetypeCode: "3.2"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 10
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Eliminates "ticket-churn" incentives via First-Contact Resolution (FCR ≥75%) + mandatory Problem Management, adds explicit Phase-Out continuity (`§3.8.4`) and a 10-business-day Buyer review clock (`§3.5`). Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template for day-to-day IT service desk, infrastructure operations, and monitoring backed by measurable response times and fee-at-risk credits. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

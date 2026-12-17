@@ -1,7 +1,7 @@
 ---
 title: "Full-Rate Build-to-Print Manufacturing — Statement of Work (SOW)"
 shortTitle: "1.4 Build-to-Print Manufacturing (SOW)"
-description: "Canonical 3.1–3.10 configuration-locked FRP build-to-print SOW with 30-day TDP Verification Gate, FAR 52.209-3 AS9102C FAI Hold Gate + 10-day Buyer SLA, MIL-STD-1916, AS9103B Gage R&R/Cpk, AS5553E/AS6174A counterfeit & GIDEP, and ST/STE governance."
+description: "Statement of Work for full-rate manufacturing from an existing, locked design package—covering drawing verification, First Article Inspection, quality control, and counterfeit-parts prevention."
 archetypeCode: "1.4"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 11
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Enforces a **30-day Post-Award TDP Verification Gate**, **FAR 52.209-3 `AS9102C` FAI Production Hold Gate** paired with a **bilateral 10-business-day Buyer approval clock**, **`MIL-STD-1916`**, **`AS9103B` + MSA/Gage R&R (`P/T ≤ 0.25`)**, **`SAE AS5553E`/`AS6174A` + GIDEP**, and **`ST/STE` ownership/buyout rights**.
+> **When to Use This Template:** Use this template when your design is already complete and you want a manufacturer to build parts strictly to your drawings with zero unauthorized changes. Includes a First Article hold gate so you verify unit one before full production.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

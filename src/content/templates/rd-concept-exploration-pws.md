@@ -1,7 +1,7 @@
 ---
 title: "Clean-Sheet System Research & Concept Exploration — Payable Milestone PWS"
 shortTitle: "1.1 R&D & Concept Exploration (PWS)"
-description: "Canonical 3.1–3.10 Payable Milestone Proof-of-Concept PWS for applied R&D, SBIR/STTR Phase I–II, BAA, and commercial feasibility programs—pairing trade-study and benchtop TRL 4 outcomes with lean 5-deliverable oversight."
+description: "Performance Work Statement for early-stage applied R&D and feasibility studies—tying milestone payments to architecture trade studies, modeling, and a laboratory proof-of-concept demonstration."
 archetypeCode: "1.1"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Companion execution **PWS** to the `1.1` R&D & Concept Exploration SOO. Structured to the **Canonical `1.0–5.0` / `3.1–3.10` Skeleton** with lean `TRL 2→4` R&D tailoring (capped at 5 lightweight deliverables, DAL-first, 5-day review clock) for SBIR/STTR Phase I–II, BAA awards, and commercial PoC engagements. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this lightweight PWS to execute early-stage research, SBIR/STTR, or commercial proof-of-concept projects (TRL 2–4) with just 5 core deliverables and fast 5-day reviews.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

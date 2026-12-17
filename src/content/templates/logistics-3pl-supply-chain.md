@@ -1,7 +1,7 @@
 ---
 title: "Logistics, Supply Chain, Warehousing & 3PL Distribution — Performance Work Statement (PWS)"
 shortTitle: "3.3 Logistics, Warehousing & 3PL (PWS)"
-description: "Canonical 3.1–3.10 3PL warehousing, inventory control, PHS&T packaging, hazmat/cold-chain, FAR 52.245-1 GFP custody, and OTIF fulfillment PWS."
+description: "Performance Work Statement for third-party logistics, warehousing, inventory management, and distribution—with accuracy, on-time fulfillment, and cold-chain or hazmat handling SLAs."
 archetypeCode: "3.3"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 10
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Adds `FAR 52.245-1` GFP inventory custody, wall-to-wall reconciliation, warehouse physical/WMS security, and Phase-In/Phase-Out stock transfer controls. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template when outsourcing warehouse operations, inventory accuracy, packaging, and order fulfillment to a logistics provider. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

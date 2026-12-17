@@ -1,7 +1,7 @@
 ---
 title: "Clean-Sheet New System Development (MCA TMRR / EMD / NPI) — Statement of Work (SOW)"
 shortTitle: "1.5 Clean-Sheet System Development (SOW)"
-description: "Canonical 3.1–3.10 clean-sheet engineering development SOW bridging TRL 4→7 from SRR/SFR through PDR, CDR, and Engineering Development Models (EDMs)—with net-new MOSA/ICD creation, ASoT digital engineering, and concurrent IPS/RAM."
+description: "Statement of Work for full clean-sheet engineering development—taking a new hardware and software system from initial requirements through design reviews, engineering prototypes, and build-to drawings."
 archetypeCode: "1.5"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Fills the clean-sheet engineering gap between `1.1 R&D & Concept Exploration` (TRL 2–4) and `1.3 System Integration & LRIP` (post-CDR). Unlike `1.2 Hardware Redesign`, this template creates net-new specifications, functional/allocated baselines (`SRR → SFR → PDR → CDR`), Engineering Development Models (EDMs), and concurrent Product Support (`IPS/RAM`) engineering.
+> **When to Use This Template:** Use this SOW when developing a brand-new system from scratch (requirements through detailed design and engineering prototypes). Unlike the Hardware Redesign template, this assumes no existing drop-in host baseline.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

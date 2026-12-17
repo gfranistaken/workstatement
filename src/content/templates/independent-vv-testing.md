@@ -1,7 +1,7 @@
 ---
 title: "Independent Test, Verification, Validation & Certification — Statement of Work (SOW)"
 shortTitle: "4.2 Independent V&V & Certification (SOW)"
-description: "Canonical 3.1–3.10 third-party IV&V & ISO/IEC 17025 accredited lab testing SOW covering DUT configuration freeze, NIST calibration, environmental/EMI/Cyber DT&E, and certification filing."
+description: "Statement of Work for hiring an independent test lab or verification team to run unbiased environmental, safety, compliance, or software certification testing."
 archetypeCode: "4.2"
 category: "Professional, Advisory & Technical Services"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 12
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Because Independent V&V Testing IS the core mission (`§3.1`), Section `§3.3` uses Pattern B (`[RESERVED — Governed Under Section 3.1]`) so the contract never contradicts its own core scope.
+> **When to Use This Template:** Use this template when you need an accredited, independent third party to test and certify hardware or software—completely separate from the vendor who built it.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

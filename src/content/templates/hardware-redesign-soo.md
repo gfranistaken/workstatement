@@ -1,7 +1,7 @@
 ---
 title: "Hardware Subsystem Redesign — Statement of Objectives (SOO)"
 shortTitle: "1.2 Hardware Redesign (SOO)"
-description: "True outcome-driven Statement of Objectives for a Form-Fit-Function hardware subsystem redesign and phased prototyping program."
+description: "Statement of Objectives for competing a drop-in hardware subsystem redesign—defining compatibility, schedule, and reliability goals so vendors propose their own engineering plan."
 archetypeCode: "1.2"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -15,11 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Illustrative Scenario:** High-Reliability Thermal Power Module Redesign (Sanitized from legacy weapon-system battery replacement; 100% public-domain safe)
-<!-- ws-meta-end -->
-
-<!-- ws-meta-start -->
-> **Usage Note for Website:** A true SOO does **not** dictate weekly meeting durations or detailed task steps. Instead, it establishes top-level technical, schedule, and management objectives so competing offerors can propose their own tailored Statement of Work (SOW) or Performance Work Statement (PWS), Contract WBS (CWBS), and Integrated Master Schedule (IMS).
+> **When to Use This Template:** Use this short SOO when soliciting competing approaches to replace an obsolete subsystem inside an existing host platform. Vendors respond with their own proposed SOW or PWS, schedule, and work breakdown.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

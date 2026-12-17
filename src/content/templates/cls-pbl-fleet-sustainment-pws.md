@@ -1,7 +1,7 @@
 ---
 title: "Contractor Logistics Support (CLS) & Performance-Based Logistics (PBL) — PWS"
 shortTitle: "3.4 CLS & Fleet Availability PBL (PWS)"
-description: "Canonical 3.1–3.10 outcome-based fleet availability PWS—aligning contractor profit to Operational Availability (Ao/FMC) and Logistics Response Time (LRT) via FFP Availability or Price-per-Flight-Hour, deployed FSRs (DFARS 252.225-7040), PDSS software updates, and 10 U.S.C. § 2464/2466 Core/50-50 boundaries."
+description: "Performance Work Statement for fleet-wide sustainment where contractor payment is tied to equipment uptime and spare-parts response times rather than per-repair billing."
 archetypeCode: "3.4"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Unlike `3.1 Depot MRO` (which pays per broken unit repaired), this **CLS / PBL** template flips financial incentives to reward **higher fleet reliability and Operational Availability (`Ao` / `FMC`)**—integrating Contractor-Managed Inventory (`CMI`), deployed CONUS/OCONUS Field Service Representatives (`DFARS 252.225-7040`), Post-Deployment Software Support (`PDSS`), and `10 U.S.C. § 2464/2466` Core/50-50 organic depot partnering. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this template when you want a contractor responsible for keeping an entire fleet mission-ready—including spares pools, field technicians, and software patches. For simple per-unit depot repairs, use the Depot MRO template instead.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

@@ -1,7 +1,7 @@
 ---
 title: "Product-as-a-Service & Capacity-as-a-Service (XaaS) — Performance Work Statement (PWS)"
 shortTitle: "3.5 Product / Capacity-as-a-Service (PWS)"
-description: "Canonical 3.1–3.10 commercial-item PWS for vendor-owned, metered operational capacity (Commercial SATCOM, EO/SAR ISR-as-a-Service, Drone/Robotics-as-a-Service, GPU/HPC Compute)—with zero GFP, committed vs. burst metering, priority preemption, output data ownership, and SLA credits."
+description: "Performance Work Statement for buying metered operational capacity (such as satellite comms, imagery, drone services, or GPU compute) where the vendor owns and maintains all equipment."
 archetypeCode: "3.5"
 category: "Sustainment, Operations & Managed Services"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** for **`FAR Part 12` / Commercial B2B Product-as-a-Service & Capacity-as-a-Service (`XaaS`)** (e.g., Commercial SATCOM/PLEO, EO/SAR Earth Observation / ISR-as-a-Service, Drone/Robotics-as-a-Service, or AI/GPU Compute-as-a-Service). Unlike `3.1–3.4`, the **Vendor owns, insures, operates, and tech-refreshes 100% of the underlying hardware/fleet (zero GFP)**—the Buyer purchases metered operational outcomes and retains ownership of generated mission outputs. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this commercial-style PWS when you want to buy metered results or capacity as a subscription—with zero government-owned hardware, clear uptime SLAs, and full ownership of your generated data.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

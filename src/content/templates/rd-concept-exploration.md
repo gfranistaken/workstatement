@@ -1,7 +1,7 @@
 ---
 title: "Clean-Sheet System Research & Concept Exploration — Statement of Objectives (SOO)"
 shortTitle: "R&D & Concept Exploration (SOO)"
-description: "Outcome-driven Statement of Objectives for applied R&D, SBIR/STTR, BAA, and commercial feasibility/PoC programs—inviting offerors to propose trade studies, TRL maturation paths, and prototyping architectures."
+description: "Statement of Objectives for early-stage applied R&D, feasibility studies, and proof-of-concept exploration—inviting vendors to propose trade studies and benchtop prototypes."
 archetypeCode: "1.1"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -13,6 +13,10 @@ hasDeliverables: false
 hasPrs: false
 order: 1
 ---
+
+<!-- ws-meta-start -->
+> **When to Use This Template:** Use this short SOO for early-stage research and feasibility competitions (such as SBIR, BAA, or commercial R&D) where multiple technical approaches are still being explored.
+<!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)
 ### Clean-Sheet System Research, Feasibility & Concept Exploration

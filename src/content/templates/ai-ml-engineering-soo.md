@@ -1,7 +1,7 @@
 ---
 title: "Data Engineering, Analytics & AI/ML Model Development — Statement of Objectives (SOO)"
 shortTitle: "2.3 Data & AI/ML Engineering (SOO)"
-description: "Outcome-driven Statement of Objectives for enterprise data platforms, RAG/GenAI pipelines, and mission AI/ML competitions—letting offerors propose model architectures while enforcing Golden Evaluation Sets, grounding thresholds, and zero-external-training IP boundaries."
+description: "Statement of Objectives for competitive data platform and AI/ML projects—letting vendors propose the best model architecture while requiring clear accuracy tests and data privacy."
 archetypeCode: "2.3"
 category: "Software, Digital, Data & AI Engineering"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Companion **SOO** to the `2.3` Data & AI/ML Engineering PWS. Ideal for **competitive AI/ML, GenAI/RAG, or Enterprise Data Platform solicitations (including OTAs & CSOs)** where you want offerors to propose the best model architecture (RAG vs. fine-tuning vs. agentic workflows vs. classical ML) without locking into a single vendor's LLM stack.
+> **When to Use This Template:** Use this SOO when competing AI, analytics, or GenAI approaches and you want vendors to propose the right architecture (such as RAG, fine-tuning, or classical ML) without locking into a single model provider.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

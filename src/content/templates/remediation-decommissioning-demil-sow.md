@@ -1,7 +1,7 @@
 ---
 title: "Decommissioning (D&D), Demilitarization & Hazmat/Ordnance Disposal — SOW"
 shortTitle: "5.3 Remediation, D&D & Demilitarization (SOW)"
-description: "Canonical 3.1–3.10 prescriptive SOW for weapon/equipment demilitarization (DoDM 4160.28), COMSEC/crypto destruction (NSA/CSS PM 9-12), facility D&D, energetics/RCRA Subpart X & UXO clearance, hazmat manifesting, and Certificates of Destruction."
+description: "Statement of Work for facility decommissioning, regulated hazardous-waste disposal, equipment demilitarization, and certified destruction of classified or sensitive assets."
 archetypeCode: "5.3"
 category: "Facilities, Infrastructure & Construction"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Covers **prescriptive regulatory & safety-critical disposal**: **`DoDM 4160.28` Demilitarization (Codes A–Q)**, **`NSA/CSS PM 9-12` COMSEC/classified media destruction**, **facility Deactivation & Decommissioning (D&D)**, energetics/UXO clearance, and `RCRA`/`49 CFR` hazmat manifesting with auditable Certificates of Destruction. *(For outcome-based environmental cleanup achieving regulatory `No Further Action [NFA]` milestones, switch to the companion **PWS** tab).*
+> **When to Use This Template:** Use this SOW when strict step-by-step regulatory compliance, witnessed destruction, and hazardous-waste manifesting are required. Switch to the PWS tab for outcome-based environmental site cleanup.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

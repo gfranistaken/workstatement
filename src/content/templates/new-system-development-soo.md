@@ -1,7 +1,7 @@
 ---
 title: "Clean-Sheet New System Development (TMRR / EMD / NPI) — Statement of Objectives (SOO)"
 shortTitle: "1.5 Clean-Sheet System Development (SOO)"
-description: "Outcome-driven Statement of Objectives for greenfield system/subsystem development from Capability Needs Statement through SRR, SFR, PDR, CDR, and Engineering Development Models (EDMs)—without legacy Form-Fit-Function host constraints."
+description: "Statement of Objectives for developing a brand-new hardware and software system from scratch—setting mission goals and open-interface rules while letting competing teams propose the architecture."
 archetypeCode: "1.5"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Use this SOO for **greenfield / clean-sheet development** (MCA Milestone A→B TMRR/EMD or Commercial NPI Phase 1–3) where no prior Form-Fit-Function baseline exists. Competing offerors propose their own architecture, system specification allocation, SOW/PWS, `MIL-STD-881F` CWBS, and MOSA Key Interface Profiles (KIPs).
+> **When to Use This Template:** Use this SOO for clean-sheet new product or system development where no existing legacy baseline constrains the design. Competing vendors propose their own architecture, work plan, and open interfaces.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

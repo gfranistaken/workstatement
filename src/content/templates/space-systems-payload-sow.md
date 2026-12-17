@@ -1,7 +1,7 @@
 ---
 title: "Space Systems, Hosted Payload & Launch/Ground Integration — SOW"
 shortTitle: "1.12 Space Systems & Payload Integration (SOW)"
-description: "Canonical 3.1–3.10 National Security Space SOW built on MIL-STD-881F Appendix F (Space Vehicle, Launch Integration & Ground TT&C)—covering PMP/EEE-INST-002 radiation control, TVAC/acoustic/pyroshock (MIL-STD-1540E), FlatSat/DITL, CLA/LV ICD, LEOP/OOC holdbacks, DoDI 3100.12 orbital debris, and SPD-5 cyber."
+description: "Statement of Work for high-assurance space vehicles and hosted payloads—covering radiation-hardened parts, thermal-vacuum testing, launch integration, ground compatibility, and on-orbit checkout."
 archetypeCode: "1.12"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** on **`MIL-STD-881F Appendix F` (Space Systems)**. Built for **Class A/B National Security Space & high-assurance missions** where zero on-orbit physical repair demands strict `PMP`/radiation-lot control, `MIL-STD-1540E` TVAC/vibro-acoustic/pyroshock qualification, Contamination Control, Launch Vehicle Coupled Loads (`CLA`), and **LEOP / On-Orbit Checkout (`OOC`)** payment holdbacks. *(For fast-turn Proliferated LEO / SDA PWSA / commercial-derived space constellations, switch to the companion **PWS** tab).*
+> **When to Use This Template:** Use this SOW for complex, high-assurance space missions where zero on-orbit repair requires strict parts screening, environmental qualification, and launch-site integration. Switch to the PWS tab for fast-turn proliferated LEO constellations.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

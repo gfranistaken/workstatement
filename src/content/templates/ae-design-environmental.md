@@ -1,7 +1,7 @@
 ---
 title: "Architect-Engineering (A-E) Design & Environmental Studies — Statement of Work (SOW)"
 shortTitle: "5.1 A-E Design & Environmental Studies (SOW)"
-description: "Canonical 3.1–3.10 Brooks Act Title I/II A-E SOW covering site/NEPA investigation, 35%/65%/95%/100% stamped BIM design, DrChecks/ProjNet review, FAR 52.236-22/-23, and FAR 52.227-17 Special Works."
+description: "Statement of Work for hiring an architect-engineering firm to run site and environmental studies, complete staged facility designs (35% to 100%), and support construction oversight."
 archetypeCode: "5.1"
 category: "Facilities, Infrastructure & Construction"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 14
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Integrates `DrChecks/ProjNet` comment adjudication, `FAR 52.236-22/-23` A-E liability, `FAR 52.227-17` Special Works (preventing architect copyright lock-in on BIM/drawings), and `UFC 4-010-06` FRCS Cyber design requirements.
+> **When to Use This Template:** Use this template when hiring an architect-engineering firm for design and environmental studies separately from construction. It protects your ownership of the final drawings and BIM models so any qualified builder can bid the construction phase.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

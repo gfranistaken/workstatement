@@ -1,7 +1,7 @@
 ---
 title: "OTA Prototype & Follow-On Production Agreement (10 U.S.C. § 4022) — Statement of Objectives (SOO)"
 shortTitle: "1.7 OTA Prototype Agreement (SOO)"
-description: "Non-FAR/DFARS Request for Prototype Proposal (RPP) Statement of Objectives under 10 U.S.C. § 4022—with statutory § 4022(d) NTDC/cost-share eligibility, Payable Milestones, bespoke IP/MOSA framing, and upfront § 4022(f) Follow-On Production notice."
+description: "Non-FAR Statement of Objectives for Other Transaction Authority (OTA) prototype competitions—inviting commercial and dual-use vendors to propose payable milestones and follow-on production paths."
 archetypeCode: "1.7"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -16,7 +16,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** This is a **non-FAR / non-DFARS** Request for Prototype Proposal (RPP) Statement of Objectives under **`10 U.S.C. § 4022`**. It intentionally omits FAR/DFARS citations, `DD Form 1423` CDRL bureaucracy, and `CO/COR` titles—using **Agreements Officer (`AO`)** / **Agreements Officer's Representative (`AOR`)**, **Fixed-Price Payable Milestones**, bespoke Article-level IP, and the mandatory upfront **`10 U.S.C. § 4022(f)` Follow-On Production** notice.
+> **When to Use This Template:** Use this non-FAR solicitation SOO to attract startups and commercial tech firms under Other Transaction Authority. It includes the upfront competitive notice required to award follow-on production without re-competing.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

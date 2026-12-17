@@ -1,7 +1,7 @@
 ---
 title: "Design-Build Construction & Facility Modernization (FAR 36.3) — SOO"
 shortTitle: "5.2 Design-Build Facility (SOO)"
-description: "Outcome-driven Statement of Objectives / Performance Criteria for FAR Subpart 36.3 Two-Phase Design-Build MILCON, SCIF, cleanroom, and commercial turnkey EPC facility acquisitions."
+description: "Statement of Objectives for two-phase design-build construction—setting space, performance, and safety goals so competing builders can propose innovative facility designs and fixed pricing."
 archetypeCode: "5.2"
 category: "Facilities, Infrastructure & Construction"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Companion **SOO** to the `5.2` Design-Build Facility SOW, purpose-built for **`FAR Subpart 36.3` Two-Phase Design-Build** and commercial turnkey EPC solicitations. Establishes functional mission performance criteria, spatial/utility/security envelopes (`SCIF`/`ICD 705`, `ISO` cleanroom, `UFC`), and sustainability targets while letting competing Design-Builders innovate on structural, MEP, and constructability approaches.
+> **When to Use This Template:** Use this SOO during two-phase design-build or turnkey facility competitions to define what the building must do while letting competing teams optimize layout, engineering, and construction cost.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

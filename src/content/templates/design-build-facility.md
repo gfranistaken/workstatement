@@ -1,7 +1,7 @@
 ---
 title: "Turnkey Design-Build Facility & Cleanroom Modernization — Statement of Work (SOW)"
 shortTitle: "5.2 Design-Build Facility Mod (SOW)"
-description: "Canonical 3.1–3.10 MILCON / EPC Design-Build SOW covering 35%/65%/95%/IFC reviews, CSI MasterFormat construction, USACE Three-Phase CQM, UFC 4-010-06 FRCS Cyber ATO, TAB/Commissioning, and As-Built BIM/COBie."
+description: "Statement of Work for turnkey design-build construction and facility modernization—giving one contractor single-point responsibility from architectural design through commissioning and handover."
 archetypeCode: "5.2"
 category: "Facilities, Infrastructure & Construction"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 8
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Closes top MILCON Design-Build failure modes by adding **`UFC 4-010-06` FRCS Cybersecurity / RMF ATO** (`§3.7`), **USACE Three-Phase CQM** (`§3.3`), **10-business-day Submittal Review Clock** (`§3.5`), **`FAR 52.227-17` Special Works BIM Ownership** (`§3.6`), and formal **O&M Staff Training & 10-Month Seasonal Cx Walkthrough** (`§3.8`).
+> **When to Use This Template:** Use this SOW when one contractor owns both design and construction of a facility, lab, cleanroom, or secure space. Switch to the SOO tab if you are running a two-phase design-build competition.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

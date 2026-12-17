@@ -1,7 +1,7 @@
 ---
 title: "MTA Rapid Prototyping & Operational Demonstration (DoDI 5000.80) — Performance Work Statement (PWS)"
 shortTitle: "1.6 MTA Rapid Prototyping (PWS)"
-description: "Streamlined Canonical 3.1–3.10 Milestone PWS for DoDI 5000.80 MTA Rapid Prototyping—intentionally stripped of MCA bureaucracy (≤7 CDRLs, DAL-first, 5-day review clock, Pre-Demo Safety Release, Residual Operational Capability & transition gate)."
+description: "Performance Work Statement for rapid prototyping under Middle Tier of Acquisition (MTA)—focused on fielding a working operational prototype in 2–5 years with minimal paperwork and fast 5-day reviews."
 archetypeCode: "1.6"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** with deliberate **`DoDI 5000.80` MTA Rapid Prototyping tailoring**: waives `SEMP`, `DEMP`, `IPMDAR`, `TRPP/RFA` theater, `FCA/PCA`, and Level-3 TDP; caps Appendix B at **7 lean deliverables** anchored on a `DAL` (`DI-MGMT-81453C`) and Unlimited-Rights Open ICD (`DI-SESS-81248B`); and enforces a **5-business-day** Government review clock. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this lean PWS for rapid prototyping when speed to a field-testable capability matters most. It strips out heavyweight acquisition paperwork down to 7 core deliverables and a 5-day review clock. For non-FAR agreements, use the OTA Prototype template instead.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

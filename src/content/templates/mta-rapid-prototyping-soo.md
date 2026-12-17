@@ -1,7 +1,7 @@
 ---
 title: "MTA Rapid Prototyping & Operational Demonstration (DoDI 5000.80) — Statement of Objectives (SOO)"
 shortTitle: "1.6 MTA Rapid Prototyping (SOO)"
-description: "Lean 3-page JCIDS-exempt Statement of Objectives for DoDI 5000.80 Middle Tier of Acquisition (MTA) Rapid Prototyping—targeting a field-testable Residual Operational Capability within 2–5 years without MCA bureaucracy."
+description: "Statement of Objectives for rapid prototyping under Middle Tier of Acquisition (MTA)—setting mission goals and a 2–5 year timeline to demonstrate a field-ready capability without legacy bureaucracy."
 archetypeCode: "1.6"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Built specifically for **`DoDI 5000.80` / `10 U.S.C. § 3601` Middle Tier of Acquisition (MTA) Rapid Prototyping**. MTA is exempt from JCIDS and traditional `DoDI 5000.85` milestones. Keep this SOO lean (≤4 pages), pair it with a **Data Accession List (`DAL`)** and **Unlimited-Rights Open ICDs**, and avoid importing 25-CDRL MCA boilerplate. *(For non-FAR `10 U.S.C. § 4022` agreements, use the dedicated `1.7 OTA Prototype` template).*
+> **When to Use This Template:** Use this concise SOO to compete rapid prototypes aimed at delivering a real, field-testable capability within 2–5 years. For non-FAR startup or consortium agreements, use the OTA Prototype template instead.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

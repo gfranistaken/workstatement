@@ -1,7 +1,7 @@
 ---
 title: "Agile Custom Software & DevSecOps — Performance Work Statement (PWS)"
 shortTitle: "2.1 Agile Software & DevSecOps (PWS)"
-description: "Canonical 3.1–3.10 DoDI 5000.87 Agile DevSecOps PWS with MVP vs. MVCR gates, MOSA Key Interfaces, Continuous DT&E & Cyber DT&E V3, SBOM/OSS gates, MIL-STD-881F App J WBS, and outcome-based DORA/Flow PRS."
+description: "Performance Work Statement for building and operating custom software with Agile teams, automated security checks, continuous delivery, and measurable release metrics."
 archetypeCode: "2.1"
 category: "Software, Digital, Data & AI Engineering"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 5
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and aligned to `DoDI 5000.87`, the July 2025 *DoD Software Engineering Guidebook*, Jan 2025 *SW DT&E in DevSecOps*, and June 2025 *Cyber DT&E V3*. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template when you want a vendor to deliver working software in short sprints rather than writing lengthy upfront specs. Keep the buyer’s quality surveillance plan (QASP) as a separate companion document rather than embedding it in the contract scope.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

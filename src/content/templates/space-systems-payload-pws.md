@@ -1,7 +1,7 @@
 ---
 title: "Space Systems, Proliferated LEO & Commercial-Derived Space — PWS"
 shortTitle: "1.12 Space Systems & Payload Integration (PWS)"
-description: "Canonical 3.1–3.10 outcome-based PWS for Proliferated LEO (pLEO / SDA PWSA) and commercial-derived space constellations—using FFP Payable Milestones, commercial bus heritage, open optical/RF standards, automated on-orbit checkout holdbacks, and lean 6-deliverable oversight."
+description: "Performance Work Statement for commercial-derived satellites and proliferated LEO constellations—using payable milestones, open link standards, and on-orbit checkout payment holdbacks."
 archetypeCode: "1.12"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** on **`MIL-STD-881F Appendix F`** for **Proliferated LEO (`pLEO` / SDA PWSA / NewSpace)** constellations. Replaces Class-A space paperwork with **FFP Payable Milestones**, commercial bus/parts heritage (risk-tolerant 3–5 yr constellation refresh), open optical/RF link interoperability, and **20–25% On-Orbit Checkout (`OOC`) payment holdbacks** that align contractor profit directly with on-orbit mission performance. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this lean PWS for fast-turn commercial-derived satellites and constellations where a 20% on-orbit checkout holdback replaces heavyweight space paperwork. Switch to the SOW tab for traditional high-assurance national security space missions.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

@@ -1,7 +1,7 @@
 ---
 title: "Autonomous / Unmanned Systems (UxS) & Cyber-Physical Robotics — PWS"
 shortTitle: "1.10 Autonomous / Unmanned Systems (PWS)"
-description: "Canonical 3.1–3.10 cyber-physical PWS built on MIL-STD-881F Appendix G (Vehicle + Autonomy/Payload + GCS/Datalink)—with dual-speed HW/SW decoupling, OMS/STANAG 4586/ROS 2 open interfaces, NDAA §848 FOCI bans, APUC ceilings, HIL/SIL VV&A, and physical safety/DoDD 3000.09 interlocks."
+description: "Performance Work Statement for unmanned vehicles and robotics—separating hardware production lots from rapid autonomy software updates, with open interfaces, safety interlocks, and unit-cost caps."
 archetypeCode: "1.10"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** on **`MIL-STD-881F Appendix G` (Unmanned Systems)**. Solves the core acquisition failure of cyber-physical robotics by decoupling slow **Hardware Vehicle Lots (`HWCI`)** from rapid **CI/CD Autonomy Software Drops (`CSCI`)**, enforcing `NDAA §848` FOCI-free BOMs, `APUC` attritable unit-cost caps, and deterministic physical safety / Runtime Assurance (`RTA`) interlocks. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this template for drones, unmanned vessels/ground vehicles, or industrial robots where physical hardware and onboard autonomy software evolve at different speeds. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

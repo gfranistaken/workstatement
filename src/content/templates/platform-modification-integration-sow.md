@@ -1,7 +1,7 @@
 ---
 title: "Platform Modification, Fleet Retrofit & Mission Systems Integration (A-Kit / B-Kit) — SOW"
 shortTitle: "1.9 Platform Mod & A/B-Kit Integration (SOW)"
-description: "Canonical 3.1–3.10 SOW for aircraft, vessel, vehicle, or industrial fleet modifications—partitioning Group A (host provisions) vs. Group B (mission LRUs), Trial Kit/KITPROOF, Bailment & GFRC (DFARS 252.228-7001), Airworthiness/ShipAlt/TCTO, E3/RF spectrum, and Found-on-Arrival defect boundaries."
+description: "Statement of Work for upgrading existing aircraft, vessels, vehicles, or industrial fleets—covering host-platform modifications, mission equipment kits, trial installation, certification, and fleet rollout."
 archetypeCode: "1.9"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Unlike `1.2 Hardware Redesign` (which prohibits host modifications), this template governs **host-platform modifications and fleet retrofits** (`A-Kit` permanent host structural/power/cooling/harness provisions + `B-Kit` modular C4ISR/EW/sensor/avionics LRUs), including Trial Kit (`KITPROOF`), Bailment/GFRC, Airworthiness/ShipAlt/TCTO certification, and Found-on-Arrival host defect boundaries.
+> **When to Use This Template:** Use this SOW when installing new sensors, electronics, or equipment onto existing operational platforms. It cleanly separates permanent host modifications (A-Kit) from removable mission gear (B-Kit) and protects both sides from pre-existing host defects.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

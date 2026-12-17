@@ -1,7 +1,7 @@
 ---
 title: "Agile Custom Software & DevSecOps — Statement of Objectives (SOO)"
 shortTitle: "2.1 Agile Software & DevSecOps (SOO)"
-description: "DoDI 5000.87 Software Acquisition Pathway SOO separating MVP vs. ≤1-year MVCR, mandating MOSA open interfaces, Cyber DT&E, and zero-lock-in Git/CI-CD ownership."
+description: "Statement of Objectives for competing custom software and cloud delivery teams—defining mission goals and guardrails while letting vendors propose their own architecture and team structure."
 archetypeCode: "2.1"
 category: "Software, Digital, Data & AI Engineering"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 4
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Aligned to the **DoW/DoD Software Acquisition Pathway (`DoDI 5000.87`)**, **DoD Software Engineering Guidebook (July 2025)**, **SW DT&E in DevSecOps Guidebook (Jan 2025)**, and **Cyber DT&E Guidebook V3 (June 2025)**. Keeps the SOO pure (zero `"The Contractor shall..."` prescription) so offerors propose their optimal team topology, modular architecture, and DevSecOps execution plan.
+> **When to Use This Template:** Use this short SOO during early solicitation when you want competing software vendors to propose their own technical approach, team makeup, and delivery plan instead of dictating how they build.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

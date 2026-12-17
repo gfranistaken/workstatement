@@ -1,7 +1,7 @@
 ---
 title: "Data, AI/ML & Autonomous Systems Engineering — Performance Work Statement (PWS)"
 shortTitle: "2.3 Data, AI/ML & Autonomy (PWS)"
-description: "Canonical 3.1–3.10 DoW/DoD AI/ML & Autonomy PWS integrating T&E of AIES (2025), DT&E of Autonomous Systems, M&S VV&A, ODD/OOD bounds, HMT trust calibration, Runtime Assurance, DoDD 3000.09 toggle, MITRE ATLAS, and AIBOM."
+description: "Performance Work Statement for building, testing, and operating enterprise data pipelines and AI/ML models with clear accuracy thresholds, red-teaming, and strict data privacy."
 archetypeCode: "2.3"
 category: "Software, Digital, Data & AI Engineering"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 9
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Integrates the Feb 2025 *T&E of AI-Enabled Systems Guidebook*, *DT&E of Autonomous Systems*, May 2025 *M&S in T&E*, and June 2025 *Cyber DT&E V3*. Keep the Government's QASP as a separate Section E/J companion artifact.
+> **When to Use This Template:** Use this template for production data platforms, analytics, and AI/ML systems where you need measurable accuracy, grounding checks, and a guarantee that your data will never train external models. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

@@ -1,7 +1,7 @@
 ---
 title: "Cloud Migration & Legacy Infrastructure Modernization — Performance Work Statement (PWS)"
 shortTitle: "2.5 Cloud Migration & Modernization (PWS)"
-description: "Canonical 3.1–3.10 PWS for enterprise datacenter/mainframe exit and cloud migration—covering application portfolio discovery, 6R disposition, IaC Landing Zone & FinOps cost-cap guardrails, FedRAMP/TIC 3.0 Zero Trust, wave cutover, and legacy decommission."
+description: "Performance Work Statement for moving legacy applications out of on-premises datacenters into the cloud—covering portfolio discovery, secure cloud landing zones, cost guardrails, and zero-data-loss cutovers."
 archetypeCode: "2.5"
 category: "Software, Digital, Data & AI Engineering"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Fills the modernization gap between greenfield app builds (`2.1`), COTS SaaS (`2.2`), and steady-state NOC/SOC (`3.2`)—preventing "lift-and-shift bill shock" via **FinOps cost-cap guardrails**, **6R portfolio disposition**, **zero-data-loss parallel wave cutovers**, and formal legacy datacenter/mainframe shutdown. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this template when migrating existing systems to the cloud and shutting down legacy datacenters. It includes FinOps cost guardrails to prevent post-migration bill shock. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

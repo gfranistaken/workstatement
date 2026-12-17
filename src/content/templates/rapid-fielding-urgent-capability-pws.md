@@ -1,7 +1,7 @@
 ---
 title: "MTA Rapid Fielding (DoDI 5000.80) & Urgent Capability Acquisition (DoDI 5000.81) — PWS"
 shortTitle: "1.8 Rapid Fielding & Urgent Capability (PWS)"
-description: "Canonical 3.1–3.10 streamlined outcome PWS for DoDI 5000.80 MTA Rapid Fielding and DoDI 5000.81 Urgent Capability Acquisition (JUON/JEON)—covering NDI/COTS delta adaptation, optional UCA definitization, 5-day review clocks, expedited Safety/IATT release, and turnkey NEF/NET/Spares/ICS."
+description: "Performance Work Statement for rapidly adapting and fielding proven commercial or off-the-shelf equipment—bundling safety release, production, unit training, spares, and initial field support."
 archetypeCode: "1.8"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** for **`DoDI 5000.80` MTA Rapid Fielding (2–5 yr)** and **`DoDI 5000.81` Urgent Capability Acquisition (<2 yr JUON/JEON)**. Unlike prototyping templates where `§3.8` is reserved, **Section 3.8 is fully active** here—bundling New Equipment Fielding (`NEF`), New Equipment Training (`NET`), Flyaway Spares, Interim Contractor Support (`ICS`), and a Program-of-Record Sustainment Transition Option so rapidly fielded gear never becomes an unsupportable orphan. *(Keep the Government's QASP as a separate Section E/J companion artifact).*
+> **When to Use This Template:** Use this PWS when you need to field mature, proven equipment quickly (under 2–5 years). Unlike prototyping templates, it bundles training, flyaway spares, and initial field support so fielded gear is ready to use on day one.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

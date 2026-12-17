@@ -1,7 +1,7 @@
 ---
 title: "Autonomous / Unmanned Systems (UxS) & Cyber-Physical Robotics — SOO"
 shortTitle: "1.10 Autonomous / Unmanned Systems (SOO)"
-description: "Outcome-driven Statement of Objectives for attritable or reusable Unmanned Systems (UAS/USV/UGV) and cyber-physical robotics—activating MIL-STD-881F Appendix G, dual-speed hardware/autonomy decoupling, MOSA open interfaces, and APUC unit-cost targets."
+description: "Statement of Objectives for unmanned systems and robotics competitions—setting mission goals, unit-cost ceilings, open interfaces, and physical safety rules while letting vendors propose the platform."
 archetypeCode: "1.10"
 category: "Hardware Engineering & Systems Development"
 format: "SOO"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Use this SOO for **embodied cyber-physical systems** (UAS, USV, UGV, attritable autonomous vehicles, or commercial/industrial AMRs) where physical hardware, sensors, edge compute, autonomy software, and Ground Control Stations (GCS) must co-evolve under **`MIL-STD-881F Appendix G`**. *(For cloud/enterprise AI & LLM pipelines without physical vehicles, use `2.3 Data & AI/ML Engineering`).*
+> **When to Use This Template:** Use this SOO for physical unmanned systems or robotics competitions (air, sea, or ground). For cloud-only AI or data pipelines without physical vehicles, use the Data & AI/ML Engineering template instead.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF OBJECTIVES (SOO)

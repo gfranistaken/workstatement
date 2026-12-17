@@ -1,7 +1,7 @@
 ---
 title: "TDP Reverse Engineering & Second-Source Qualification — Statement of Work (SOW)"
 shortTitle: "1.11 TDP Reverse Engineering & Second-Source (SOW)"
-description: "Canonical 3.1–3.10 SOW for breaking sole-source OEM monopolies—covering Golden-Sample GFP bailment, nondestructive-first 3D/CT metrology, metallurgical/chemical assay, Clean-Room IP clearance, MIL-STD-31000C Level-3 TDP creation, Prove-Out FAI, and SAR/ESA second-source qualification."
+description: "Statement of Work for reverse engineering legacy parts to break sole-source vendor lock-in—covering 3D scanning, material analysis, full manufacturing drawings, and a prove-out build."
 archetypeCode: "1.11"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 1
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Built for **spares breakout and competitive re-procurement** (DLA, organic depots, FAA PMA aftermarket, and legacy industrial parts) where no usable OEM manufacturing drawings exist. Enforces strict **non-destructive-first** Golden-Sample bailment gates, **Clean-Room IP clearance**, and a mandatory physical **Prove-Out First Article Build** verifying the newly created `MIL-STD-31000C` Level-3 TDP actually builds a conforming part.
+> **When to Use This Template:** Use this SOW when you need to recreate a complete manufacturing data package for a legacy part without usable OEM drawings. It protects sample parts with a non-destructive-first gate and requires a physical prove-out build to verify the new drawings work.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

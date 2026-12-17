@@ -1,7 +1,7 @@
 ---
 title: "Hardware Subsystem Redesign — Phased Statement of Work (SOW)"
 shortTitle: "1.2 Hardware Redesign (SOW)"
-description: "Canonical 3.1–3.10 phased developmental SOW with technical approval gates (or optional CLINs), MIL-STD-881F WBS, MOSA, Digital Engineering (DoDI 5000.97), TRPP/RFA governance, and inline verified DIDs."
+description: "Statement of Work for redesigning an obsolete hardware subsystem as a drop-in replacement—covering phased design reviews, prototype testing, qualification, and final manufacturing drawings."
 archetypeCode: "1.2"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 2
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Every core CDRL and active `DIDFinder.com` DID is integrated directly into its canonical section so the downloaded Word (`.docx`) file is immediately workable.
+> **When to Use This Template:** Use this SOW when replacing an obsolete hardware module inside an existing system and you want formal phase-by-phase engineering reviews from preliminary design through qualification.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

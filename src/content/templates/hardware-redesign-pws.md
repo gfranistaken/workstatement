@@ -1,7 +1,7 @@
 ---
 title: "Hardware Subsystem Redesign — Performance Work Statement (PWS)"
 shortTitle: "1.2 Hardware Redesign (PWS)"
-description: "Canonical 3.1–3.10 outcome- and milestone-based PWS for hardware subsystem redesign, synchronized 1:1 with the SOW WBS and CDRL Matrix plus a full Section 4.0 PRS."
+description: "Performance Work Statement for redesigning an obsolete hardware subsystem as a drop-in replacement—tying milestone payments to prototype testing, qualification, and a complete production data package."
 archetypeCode: "1.2"
 category: "Hardware Engineering & Systems Development"
 format: "PWS"
@@ -15,7 +15,7 @@ order: 3
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)** and synchronized 1:1 with the SOW's WBS and `DLV-01`–`DLV-24` CDRLs. Grants the Contractor full autonomy over internal engineering processes while binding outcomes to Section 4.0 PRS thresholds. *(Keep the Government's QASP as a separate Section E/J companion artifact so surveillance methods never freeze bilaterally inside Section C).*
+> **When to Use This Template:** Use this PWS when replacing an aging or obsolete hardware module inside an existing system and you want to focus on verified results rather than micromanaging design steps. Keep the buyer’s surveillance plan (QASP) as a separate document.
 <!-- ws-meta-end -->
 
 ## PERFORMANCE WORK STATEMENT (PWS)

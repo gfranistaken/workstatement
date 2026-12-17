@@ -1,7 +1,7 @@
 ---
 title: "Full-Scale System Integration, Qualification & LRIP — Statement of Work (SOW)"
 shortTitle: "1.3 System Integration & LRIP (SOW)"
-description: "Canonical 3.1–3.10 EMD-through-LRIP SOW with PRR (MRL 8) → LRIP → FAI/PCA gate sequence, MEG 2.0 Mission Threads, MOSA, FRACAS/RGT, DoW Manual 5000.103 Cyber DT&E, and MIL-STD-881F WBS."
+description: "Statement of Work for integrating a completed design into qualification units, running formal environmental and cyber testing, and transitioning into Low-Rate Initial Production (LRIP)."
 archetypeCode: "1.3"
 category: "Hardware Engineering & Systems Development"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 3
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Enforces the doctrinally correct acquisition gate sequence: **Base EMD (Integration → TRR → DVT/Cyber DT&E → FCA → PRR [MRL 8])** unlocks **LRIP (Lot 1 Unit 1 `AS9102C` FAI Hold Gate → PCA [MRL 9] locking the `MIL-STD-31000C` Level-3 Product TDP → LRIP Lot Delivery)**.
+> **When to Use This Template:** Use this SOW once detailed design is finished and you are ready to build qualification units, complete formal testing, verify production readiness, and deliver your first low-rate production lot.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

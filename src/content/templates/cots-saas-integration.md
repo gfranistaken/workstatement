@@ -1,7 +1,7 @@
 ---
 title: "Enterprise COTS / SaaS Implementation & Systems Integration — Statement of Work (SOW)"
 shortTitle: "2.2 Enterprise COTS / SaaS Integration (SOW)"
-description: "Canonical 3.1–3.10 Defense Business System / Enterprise SaaS integration SOW covering fit-gap blueprint, API integration, 100% reconciled data migration, UAT, FedRAMP/RMF, and exit portability."
+description: "Statement of Work for implementing and integrating commercial off-the-shelf software (ERP, CRM, or business platforms)—covering requirements fit-gap, data migration, security approval, and cutover."
 archetypeCode: "2.2"
 category: "Software, Digital, Data & AI Engineering"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 5
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Eliminates COTS/SaaS integration traps by pairing Fit-Gap discipline with 100% reconciled mock migrations, active FedRAMP/RMF controls, a 10-business-day Buyer review clock, and open-format SaaS exit portability.
+> **When to Use This Template:** Use this SOW when implementing a commercial software platform and you want direct control over fit-gap reviews, data migration rehearsals, and go-live gates. Switch to the PWS tab for an outcome-based milestone version.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)

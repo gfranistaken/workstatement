@@ -1,7 +1,7 @@
 ---
 title: "Engineering, Advisory & Technical Assistance Services (SETA) — Statement of Work (SOW)"
 shortTitle: "4.1 Engineering & Advisory (SETA) (SOW)"
-description: "Canonical 3.1–3.10 non-personal services SETA / PMO advisory SOW with inherently governmental boundaries, FAR 9.5 OCI firewalls, independent design reviews, and DCMA 14-point schedule analytics."
+description: "Statement of Work for hiring independent engineering, program management, or technical advisors—with strict boundaries against personal services and vendor conflicts of interest."
 archetypeCode: "4.1"
 category: "Professional, Advisory & Technical Services"
 format: "SOW"
@@ -15,7 +15,7 @@ order: 7
 ---
 
 <!-- ws-meta-start -->
-> **Practitioner Note:** Structured to the **WorkStatement.com Canonical Skeleton (`1.0–5.0`, fixed `3.1–3.10`, `Appendices A–B`)**. Places `Applicable Standards` properly in `§2.0`, uses clean `[RESERVED]` blocks on `§3.3` and `§3.4` (reflecting SETA independence limits), and consolidates Non-Personal Services, OCI (`FAR 9.5`), Third-Party NDAs, and Key Personnel cleanly into `§3.10`.
+> **When to Use This Template:** Use this template when bringing in independent advisors to support your program team without letting them direct government staff or bid on the hardware and software contracts they help evaluate.
 <!-- ws-meta-end -->
 
 ## STATEMENT OF WORK (SOW)
