@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
     '- [60-Second Format Selector](https://workstatement.com/guides/format-selector): Decision guide recommending SOO vs. PWS vs. SOW by maturity, control, and contract pricing.',
     '- [Government ↔ Commercial Rosetta Stone](https://workstatement.com/rosetta): Crosswalk mapping FAR/DoD terms (CDRL, COR, PRS, QASP, CLIN, GRID) to Commercial B2B equivalents (SDRL, TPM, SLA, Stage-Gate, Background/Foreground IP).',
     `- [Project Domain Map (${uniqueGroups} Archetypes)](https://workstatement.com/taxonomy): 5-category, ${uniqueGroups}-archetype catalog of work statement structures across Hardware, Software/AI, Sustainment, Advisory, and Facilities.`,
-    '- [Atomic Clause Library](https://workstatement.com/clauses): Battle-tested copy-paste clauses for Buyer review clocks, MOSA IP boundaries, AI zero-training mandates, Agile DoD, FMS, SBIR Phase III (DFARS 252.227-7018), Subcontractor Flow-Down, and IDIQ/CSO wrappers.',
+    '- [Work Statement Snippet Library](https://workstatement.com/snippets): 44 copy-paste Section C work statement snippets covering MTA Decision Gates, OTA § 4022(f), MOSA IP, CUI/CMMC, GFP/GFI delay shields, FAI/ECP controls, Key Personnel, Phase-Out holdbacks, FMS, SBIR Phase III, and Subcontractor Flow-Downs.',
     '- [Annotated Red-Team Teardowns](https://workstatement.com/teardowns): Forensic dissections of real-world SOW/PWS failures with surgical fixes.',
     '',
     `## Sanitized Downloadable Templates (${templates.length} Full Documents — Gov & Commercial .docx / .md + Standalone WBS .docx)`,

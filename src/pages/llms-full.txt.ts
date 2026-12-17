@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { DID_REGISTRY } from '../data/dids';
 import { ROSETTA_TERMS } from '../data/rosetta';
 import { TAXONOMY } from '../data/taxonomy';
+import { WORK_STATEMENT_SNIPPETS } from '../data/snippets';
 
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
@@ -53,6 +54,12 @@ export const GET: APIRoute = async () => {
     ...DID_REGISTRY.map(
       (d) =>
         `- **${d.did} (${d.title})** [${d.category} · ${d.approvalCode} · Bloat Risk: ${d.bloatRisk} · Data Rights: ${d.dataRights}]: ${d.block16Tailoring} (DIDFinder: ${d.didfinderUrl})`
+    ),
+    '',
+    `## Work Statement Snippet Library (${WORK_STATEMENT_SNIPPETS.length} Drop-In Section C Snippets — https://workstatement.com/snippets)`,
+    ...WORK_STATEMENT_SNIPPETS.map(
+      (s) =>
+        `- **${s.title}** [${s.category} · ${s.sectionHint} · ${s.formats.join('/')}] (https://workstatement.com/snippets#${s.id}): ${s.why}`
     ),
     '',
   ];

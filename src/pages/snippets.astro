@@ -1,0 +1,202 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { WORK_STATEMENT_SNIPPETS, SNIPPET_CATEGORIES } from '../data/snippets';
+---
+
+<DocsLayout
+  title="Work Statement Snippet Library"
+  description={`${WORK_STATEMENT_SNIPPETS.length} copy-paste, dispute-hardened Section C work statement snippets covering MTA Decision Gates, OTA § 4022(f), MOSA IP, CUI/CMMC, GFP/GFI delay shields, FAI/ECP controls, Key Personnel, and Transition-Out—in both Gov (FAR/OTA) and Commercial B2B editions.`}
+  eyebrow={`Drop-In Snippets · ${WORK_STATEMENT_SNIPPETS.length} Gov & Commercial B2B Building Blocks`}
+  schemaType="CollectionPage"
+  wide={true}
+  prev={{ title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook' }}
+  next={{ title: 'Red-Team Contract Teardowns', href: '/teardowns' }}
+>
+  <p class="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    Drop-in <strong>Section C</strong> work statement language—not FAR/DFARS Section I legal clauses. Each snippet solves a specific defense or B2B contracting failure mode and shows exactly where it belongs in a canonical SOW/PWS.
+  </p>
+
+  <!-- Inline Edition Toggle + Live Search + Category Filter Bar -->
+  <div class="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Edition:</span>
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900" role="group" aria-label="Snippet edition">
+          <button
+            type="button"
+            data-snippet-edition="gov"
+            aria-pressed="true"
+            class="snippet-edition-btn rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+          >
+            Gov (FAR / DoD / OTA)
+          </button>
+          <button
+            type="button"
+            data-snippet-edition="comm"
+            aria-pressed="false"
+            class="snippet-edition-btn rounded-md px-3 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
+          >
+            Commercial (B2B / MSA)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+        <input
+          id="snippet-search"
+          type="text"
+          placeholder="Search snippets (e.g., CMMC, GFP, FAI, MOSA, Key Personnel)…"
+          class="w-full sm:w-72 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+        />
+        <span id="snippet-count" class="font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+          Showing {WORK_STATEMENT_SNIPPETS.length} of {WORK_STATEMENT_SNIPPETS.length} snippets
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter snippets by category">
+      {SNIPPET_CATEGORIES.map((cat, idx) => (
+        <button
+          type="button"
+          data-snippet-cat={cat}
+          class:list={[
+            'snippet-cat-btn rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-emerald-500/60 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    {WORK_STATEMENT_SNIPPETS.map((s) => (
+      <section
+        id={s.id}
+        data-snippet-card
+        data-cat={s.category}
+        data-search={`${s.title} ${s.category} ${s.sectionHint} ${s.why} ${s.gov} ${s.comm}`.toLowerCase()}
+        class="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {s.category}
+              </span>
+              <span class="rounded border border-indigo-200/80 bg-indigo-50/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 dark:border-indigo-900/70 dark:bg-indigo-950/50 dark:text-indigo-300">
+                Drop in {s.sectionHint}
+              </span>
+              {s.formats.map((f) => (
+                <span class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  {f}
+                </span>
+              ))}
+            </div>
+            <h2 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{s.title}</h2>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <strong class="text-slate-700 dark:text-slate-300">Why it matters:</strong> {s.why}
+            </p>
+          </div>
+          <button
+            type="button"
+            data-copy-snippet={s.id}
+            class="copy-snippet-btn shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+          >
+            Copy Snippet
+          </button>
+        </div>
+
+        <blockquote
+          id={`snippet-text-${s.id}`}
+          data-gov-text={s.gov}
+          data-comm-text={s.comm}
+          class="mt-4 rounded-xl border-l-3 border-emerald-500 bg-slate-50/90 px-4 py-3 text-[13px] leading-relaxed text-slate-800 dark:bg-slate-950/70 dark:text-slate-200"
+        >
+          {s.gov}
+        </blockquote>
+      </section>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const editionBtns = Array.from(document.querySelectorAll('.snippet-edition-btn'));
+      const catBtns = Array.from(document.querySelectorAll('.snippet-cat-btn'));
+      const cards = Array.from(document.querySelectorAll('[data-snippet-card]'));
+      const searchEl = document.getElementById('snippet-search');
+      const countEl = document.getElementById('snippet-count');
+      let activeCat = 'All';
+
+      function setEdition(ed) {
+        editionBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-snippet-edition') === ed;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-emerald-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-xs', active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('dark:text-slate-400', !active);
+        });
+        document.querySelectorAll('blockquote[data-gov-text][data-comm-text]').forEach((bq) => {
+          bq.textContent = ed === 'comm' ? bq.getAttribute('data-comm-text') : bq.getAttribute('data-gov-text');
+        });
+      }
+
+      function applyFilters() {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((c) => {
+          const okCat = activeCat === 'All' || c.getAttribute('data-cat') === activeCat;
+          const okQ = !q || (c.getAttribute('data-search') || '').includes(q);
+          const show = okCat && okQ;
+          c.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} snippets`;
+      }
+
+      editionBtns.forEach((btn) =>
+        btn.addEventListener('click', () => setEdition(btn.getAttribute('data-snippet-edition') || 'gov'))
+      );
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-snippet-cat') || 'All';
+          catBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('border-emerald-500/60', active);
+            b.classList.toggle('bg-emerald-50', active);
+            b.classList.toggle('text-emerald-700', active);
+            b.classList.toggle('dark:bg-emerald-950/60', active);
+            b.classList.toggle('dark:text-emerald-300', active);
+            b.classList.toggle('border-slate-200', !active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('dark:border-slate-800', !active);
+            b.classList.toggle('dark:bg-slate-900', !active);
+            b.classList.toggle('dark:text-slate-400', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      searchEl?.addEventListener('input', applyFilters);
+
+      document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-copy-snippet');
+          const el = document.getElementById(`snippet-text-${id}`);
+          if (!el) return;
+          await navigator.clipboard.writeText((el.textContent || '').trim());
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = orig), 1500);
+        });
+      });
+    })();
+  </script>
+</DocsLayout>

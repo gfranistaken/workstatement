@@ -17,7 +17,7 @@ export interface TopTab {
 
 export const TOP_TABS: TopTab[] = [
   { label: 'Pathways', href: '/pathways', matchPrefix: ['/pathways'] },
-  { label: 'Guides', href: '/guides', matchPrefix: ['/guides', '/taxonomy', '/clauses', '/teardowns', '/rosetta', '/wbs-881f', '/engineering'] },
+  { label: 'Guides', href: '/guides', matchPrefix: ['/guides', '/taxonomy', '/snippets', '/teardowns', '/rosetta', '/wbs-881f', '/engineering'] },
   { label: 'Templates', href: '/templates', matchPrefix: ['/templates'] },
   { label: 'DIDs & CDRLs', href: '/dids', matchPrefix: ['/dids'] },
 ];
@@ -46,7 +46,7 @@ export const SIDEBAR_NAV: NavGroup[] = [
       { title: 'Data Rights, CDRLs & GRID', href: '/guides/data-ip-rights', badge: 'GUIDE' },
       { title: 'MIL-HDBK-245E Playbook', href: '/guides/mil-hdbk-245-playbook', badge: 'GUIDE' },
       { title: 'Red-Team Anti-Patterns', href: '/guides/red-team-checklist', badge: 'GUIDE' },
-      { title: 'Atomic Clause Library', href: '/clauses', badge: 'GUIDE' },
+      { title: 'Work Statement Snippet Library', href: '/snippets', badge: '44' },
       { title: 'Red-Team Teardowns', href: '/teardowns', badge: 'TOOL' },
     ],
   },

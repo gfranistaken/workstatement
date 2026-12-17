@@ -4,7 +4,7 @@ import { ROSETTA_TERMS } from '../data/rosetta';
 import { TAXONOMY } from '../data/taxonomy';
 import { DID_REGISTRY } from '../data/dids';
 import { ENGINEERING_REFERENCES } from '../data/engineering-standards';
-import { ATOMIC_CLAUSES } from '../data/clauses';
+import { WORK_STATEMENT_SNIPPETS } from '../data/snippets';
 import { getPathwaysForGroup } from '../lib/pathway-composer.mjs';
 
 function extractSnippet(body: string, maxLen = 18000) {
@@ -127,13 +127,13 @@ export const GET: APIRoute = async () => {
       snippet: d.block16Tailoring,
       keywords: `${d.did} ${d.title} ${d.category} ${d.pathways.join(' ')} ${d.block16Tailoring} ${d.dataRights} didfinder dd 1423 cdrl`.toLowerCase(),
     })),
-    ...ATOMIC_CLAUSES.map((c) => ({
-      title: c.title,
-      href: `/clauses#${c.id}`,
-      category: `Atomic Clauses · ${c.category}`,
-      badge: 'CLAUSE',
-      snippet: c.why,
-      keywords: `${c.title} ${c.category} ${c.badge} ${c.why} ${c.govText} ${c.commText}`.toLowerCase(),
+    ...WORK_STATEMENT_SNIPPETS.map((s) => ({
+      title: s.title,
+      href: `/snippets#${s.id}`,
+      category: `Work Statement Snippets · ${s.category}`,
+      badge: 'SNIPPET',
+      snippet: s.why,
+      keywords: `${s.title} ${s.category} ${s.sectionHint} ${s.formats.join(' ')} ${s.why} ${s.gov} ${s.comm}`.toLowerCase(),
     })),
     {
       title: 'Annotated Red-Team Contract Teardowns',
