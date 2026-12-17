@@ -2,6 +2,8 @@
 import DocsLayout from '../layouts/DocsLayout.astro';
 import { TAXONOMY } from '../data/taxonomy';
 
+const totalArchetypes = TAXONOMY.reduce((sum, cat) => sum + cat.archetypes.length, 0);
+
 function fmtBadge(fmt: string) {
   if (fmt === 'SOO') return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800';
   if (fmt === 'SOW') return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
@@ -11,7 +13,7 @@ function fmtBadge(fmt: string) {
 
 <DocsLayout
   title="Project Domain Map"
-  description="WorkStatement.com organizes work statements across 5 domain categories and 16 lifecycle project types—each mapped to Government (FAR/DoD) and Commercial (B2B) contexts and optimal contractual vehicles."
+  description={`WorkStatement.com organizes work statements across ${TAXONOMY.length} domain categories and ${totalArchetypes} lifecycle project types—each mapped to Government (FAR/DoD/OTA) and Commercial (B2B) contexts and optimal contractual vehicles.`}
   eyebrow="Domain Architecture & Roadmap"
   wide={true}
   prev={{ title: '60-Second Format Selector', href: '/guides/format-selector' }}

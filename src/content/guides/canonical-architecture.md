@@ -10,7 +10,7 @@ readTime: "6 min read"
 
 In most acquisition offices, every work statement invents its own numbering from scratch. In one RFP, Program Management is Section `3.4` and Data Rights is `4.2`; in the next, Program Management is `3.7`, Security is buried inside `3.1`, and GFP is missing entirely. Program Managers, Engineers, and Contracting Officers burn hours hunting for basic clauses—and critical requirements silently fall through the cracks.
 
-**WorkStatement.com solves this with one unchanging Canonical Section Architecture across all 16 SOW and PWS templates:**
+**WorkStatement.com solves this with one unchanging Canonical Section Architecture across all 28 lifecycle archetypes (41 full templates):**
 
 - **Section `3.5` is ALWAYS Program Management, Governance, Schedule & Cost Controls.**
 - **Section `3.7` is ALWAYS Security, Cybersecurity, OPSEC, `DD 254` & C-SCRM.**
@@ -21,7 +21,7 @@ When you download any Word (`.docx`) template from WorkStatement.com, every core
 
 ---
 
-## 1. Canonical Top-Level Structure (All 16 SOWs & PWSs)
+## 1. Canonical Top-Level Structure (All SOWs & PWSs)
 
 | Section | Canonical Title | SOW vs. PWS Behavior |
 | :--- | :--- | :--- |
