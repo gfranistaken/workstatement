@@ -99,6 +99,18 @@ import { COMMODITY_PMP_EXAMPLES, WBS_881F_GENERAL } from '../data/wbs881f';
                 <li>├─ {ch}</li>
               ))}
             </ul>
+            <div class="mt-3 pt-2.5 border-t border-emerald-500/20 flex flex-wrap items-center gap-1.5" id="w881-pmp-templates">
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">Matching Templates:</span>
+              {COMMODITY_PMP_EXAMPLES.electronic.templates.map((t) => (
+                <a
+                  href={t.href}
+                  class="inline-flex items-center gap-1 rounded-md border border-emerald-200/80 bg-white px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:border-emerald-500/60 hover:bg-emerald-50/60 dark:border-emerald-900 dark:bg-slate-900 dark:text-emerald-400 transition-colors"
+                >
+                  <span>{t.label}</span>
+                  <span>→</span>
+                </a>
+              ))}
+            </div>
           </div>
         )}
 
@@ -169,6 +181,7 @@ import { COMMODITY_PMP_EXAMPLES, WBS_881F_GENERAL } from '../data/wbs881f';
       const sel = document.getElementById('w881-commodity');
       const pmpHdr = document.getElementById('w881-pmp-header');
       const pmpList = document.getElementById('w881-pmp-list');
+      const pmpTpls = document.getElementById('w881-pmp-templates');
       const optChecks = Array.from(document.querySelectorAll('.w881-opt'));
       const cards = Array.from(document.querySelectorAll('.w881-card'));
 
@@ -177,6 +190,16 @@ import { COMMODITY_PMP_EXAMPLES, WBS_881F_GENERAL } from '../data/wbs881f';
         if (!c || !pmpHdr || !pmpList) return;
         pmpHdr.textContent = `${c.appendix} — Sample Level-3 Product Decomposition:`;
         pmpList.innerHTML = c.children.map((ch) => `<li>├─ ${ch}</li>`).join('');
+        if (pmpTpls && c.templates) {
+          pmpTpls.innerHTML =
+            `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">Matching Templates:</span>` +
+            c.templates
+              .map(
+                (t) =>
+                  `<a href="${t.href}" class="inline-flex items-center gap-1 rounded-md border border-emerald-200/80 bg-white px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:border-emerald-500/60 hover:bg-emerald-50/60 dark:border-emerald-900 dark:bg-slate-900 dark:text-emerald-400 transition-colors"><span>${t.label}</span><span>→</span></a>`
+              )
+              .join('');
+        }
       });
 
       optChecks.forEach((chk) => {

@@ -19,31 +19,65 @@ export interface Wbs881Element {
   considerDids: ConsiderDid[];
 }
 
-export const COMMODITY_PMP_EXAMPLES: Record<string, { label: string; appendix: string; children: string[] }> = {
+export const COMMODITY_PMP_EXAMPLES: Record<
+  string,
+  {
+    label: string;
+    appendix: string;
+    children: string[];
+    templates: { label: string; href: string }[];
+  }
+> = {
   electronic: {
     label: 'Electronic / Hardware Subsystem',
     appendix: 'Appendix B (Electronic Systems)',
     children: ['1.1.1 Prime Mission Hardware / Sensor / Power Unit', '1.1.2 Embedded Firmware & Processing', '1.1.3 Subsystem Integration, Assembly & Checkout'],
+    templates: [
+      { label: 'Hardware Subsystem Redesign (SOO · SOW · PWS)', href: '/templates/hardware-redesign' },
+      { label: 'Clean-Sheet System Development (SOO · SOW)', href: '/templates/new-system-development' },
+      { label: 'System Integration & LRIP (SOW)', href: '/templates/system-integration-lrip' },
+      { label: 'Build-to-Print Manufacturing (SOW)', href: '/templates/build-to-print-manufacturing' },
+    ],
   },
   aircraft: {
     label: 'Aircraft / Air Vehicle System',
     appendix: 'Appendix A (Aircraft Systems)',
     children: ['1.1.1 Airframe & Structures', '1.1.2 Propulsion Subsystem', '1.1.3 Avionics & Mission Systems', '1.1.4 Integration, Assembly, Test & Checkout'],
+    templates: [
+      { label: 'Platform Mod & A/B-Kit Integration (SOW)', href: '/templates/platform-modification-integration' },
+      { label: 'Clean-Sheet System Development (SOO · SOW)', href: '/templates/new-system-development' },
+      { label: 'CLS & Fleet Availability PBL (PWS)', href: '/templates/cls-pbl-fleet-sustainment' },
+    ],
   },
   software: {
     label: 'Software / Enterprise IT Product',
     appendix: 'Appendix J (Information Systems & Defense Business Systems / Software)',
     children: ['1.1.1 Core Application / Value Stream Release', '1.1.2 Cloud Infrastructure & DevSecOps Pipeline', '1.1.3 Data Platform, APIs & External Integrations'],
+    templates: [
+      { label: 'Agile Software & DevSecOps (SOO · PWS)', href: '/templates/agile-software-devsecops' },
+      { label: 'Data & AI/ML Engineering (SOO · PWS)', href: '/templates/ai-ml-engineering' },
+      { label: 'Cloud Migration & Modernization (PWS)', href: '/templates/cloud-migration-modernization' },
+      { label: 'Enterprise COTS / SaaS Integration (SOW · PWS)', href: '/templates/cots-saas-integration' },
+    ],
   },
   unmanned: {
     label: 'Unmanned / Autonomous System',
     appendix: 'Appendix G (Unmanned Systems)',
     children: ['1.1.1 Unmanned Vehicle / Platform', '1.1.2 Payload & Autonomy Software', '1.1.3 Ground Control Station (GCS) & Data Link'],
+    templates: [
+      { label: 'Autonomous / Unmanned Systems (SOO · PWS)', href: '/templates/autonomous-unmanned-systems' },
+      { label: 'MTA Rapid Prototyping (SOO · PWS)', href: '/templates/mta-rapid-prototyping' },
+      { label: 'OTA Prototype Agreement (SOO · PWS)', href: '/templates/ota-prototype' },
+    ],
   },
   space: {
     label: 'Space System',
     appendix: 'Appendix F (Space Systems)',
     children: ['1.1.1 Space Vehicle (Bus + Payload)', '1.1.2 Launch Segment & Integration', '1.1.3 Ground Command & Telemetry Segment'],
+    templates: [
+      { label: 'Space Systems & Payload Integration (SOW · PWS)', href: '/templates/space-systems-payload' },
+      { label: 'Product / Capacity-as-a-Service XaaS (PWS)', href: '/templates/product-capacity-as-a-service' },
+    ],
   },
 };
 

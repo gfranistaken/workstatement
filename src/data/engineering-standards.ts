@@ -3,8 +3,8 @@ export interface EngineeringReference {
   code: string;
   title: string;
   date: string;
-  authority: 'Directive / Manual' | 'Engineering Guidebook';
-  category: 'Systems & Digital Eng' | 'T&E & M&S' | 'Software & Cyber' | 'AI & Autonomy' | 'Manufacturing';
+  authority: 'Directive / Manual' | 'Engineering Guidebook' | 'Statute / FAR';
+  category: 'Systems & Digital Eng' | 'T&E & M&S' | 'Software & Cyber' | 'AI & Autonomy' | 'Manufacturing' | 'Acquisition & Sustainment';
   summary: string;
   whatToPutInSow: string[];
   considerDids: string[];
@@ -272,6 +272,134 @@ export const ENGINEERING_REFERENCES: EngineeringReference[] = [
       { label: 'Build-to-Print Manufacturing (SOW)', href: '/templates/build-to-print-manufacturing' },
       { label: 'System Integration & LRIP (SOW)', href: '/templates/system-integration-lrip' },
       { label: 'Hardware Redesign (SOW)', href: '/templates/hardware-redesign?format=sow' },
+    ],
+  },
+  {
+    id: 'dodi-5000-80',
+    code: 'DoDI 5000.80',
+    title: 'Operation of the Middle Tier of Acquisition (MTA)',
+    date: 'Dec 2019 (Active)',
+    authority: 'Directive / Manual',
+    category: 'Acquisition & Sustainment',
+    summary:
+      'Governs Rapid Prototyping and Rapid Fielding (2–5 year horizon) exempt from JCIDS and DoDI 5000.85 milestones, empowering PMs to replace formal SRR/PDR/CDR/FCA-PCA with tailored Decision Gates and lean deliverables.',
+    whatToPutInSow: [
+      'Replace legacy MCA technical reviews with 2–4 PM-tailored Decision Gates (e.g., Gate 1 Architecture Lock, Gate 2 Prototype Readiness, Gate 3 Operational Demo).',
+      'Waive heavy SEMP, IPMDAR/EVMS, and static PDF CDRLs in favor of a living Data Accession List (DAL) and Unlimited-Rights Open ICDs.',
+      'Enforce a 5-business-day bilateral Government review clock and define clear exit criteria for Residual Operational Capability (ROC) transition.',
+    ],
+    considerDids: ['DI-MGMT-81453C', 'DI-SESS-81248B', 'DI-NDTI-80809B', 'DI-SESS-81000F'],
+    appliedTemplates: [
+      { label: 'MTA Rapid Prototyping (SOO · PWS)', href: '/templates/mta-rapid-prototyping' },
+      { label: 'Hardware Redesign (MTA)', href: '/templates/hardware-redesign?pathway=mta' },
+      { label: 'Clean-Sheet System Development (MTA)', href: '/templates/new-system-development?pathway=mta' },
+      { label: 'Autonomous / Unmanned Systems (MTA)', href: '/templates/autonomous-unmanned-systems?pathway=mta' },
+    ],
+  },
+  {
+    id: 'usc-4022-ota',
+    code: '10 U.S.C. § 4022',
+    title: 'Other Transaction Authority (OTA) for Prototype Projects',
+    date: 'Active Statute',
+    authority: 'Statute / FAR',
+    category: 'Acquisition & Sustainment',
+    summary:
+      'Non-FAR statutory authority enabling rapid prototype agreements with Non-Traditional Defense Contractors (NTDCs) using Fixed-Price Payable Milestones, Agreements Officer (AO) governance, bespoke IP articles, and § 4022(f) follow-on production.',
+    whatToPutInSow: [
+      'Strip all FAR/DFARS/DD 1423 terminology — use Agreements Officer (AO), Agreements Officer’s Representative (AOR), Statement of Need, and Payable Milestone Acceptance Criteria.',
+      'Include explicit 10 U.S.C. § 4022(f) Follow-On Production notice upfront in the solicitation and agreement so successful prototypes can transition without re-competition.',
+      'Negotiate a custom IP & MOSA Open-Interface Article directly in the agreement defining Background IP, Foreground IP, and Unlimited-Rights external ICDs.',
+    ],
+    considerDids: ['DI-SESS-81248B', 'DI-NDTI-80809B'],
+    appliedTemplates: [
+      { label: 'OTA Prototype Agreement (SOO · PWS)', href: '/templates/ota-prototype' },
+      { label: 'Hardware Redesign (OTA)', href: '/templates/hardware-redesign?pathway=ota' },
+      { label: 'Agile Software & DevSecOps (OTA)', href: '/templates/agile-software-devsecops?pathway=ota' },
+      { label: 'Data & AI/ML Engineering (OTA)', href: '/templates/ai-ml-engineering?pathway=ota' },
+    ],
+  },
+  {
+    id: 'dodi-5000-87',
+    code: 'DoDI 5000.87',
+    title: 'Operation of the Software Acquisition Pathway (SWP)',
+    date: 'Oct 2020 (Active)',
+    authority: 'Directive / Manual',
+    category: 'Software & Cyber',
+    summary:
+      'Establishes continuous software acquisition for Custom Software and Embedded Software — requiring a Minimum Viable Product (MVP) or Minimum Viable Capability Release (MVCR) within 1 year of first obligation, User Agreements, and continuous ATO (cATO).',
+    whatToPutInSow: [
+      'Replace waterfall milestones and static document CDRLs with a contractual Definition of Done (DoD), sprint demos, and continuous Git/CI-CD delivery.',
+      'Bind the contractor to objective DORA/Flow metrics (Deployment Frequency, Lead Time, Change Failure Rate, MTTR) rather than gameable story-point velocity.',
+      'Pair automated DevSecOps security gates (SAST/DAST/SCA + CycloneDX SBOM) with machine-readable OSCAL packages for Continuous ATO (cATO).',
+    ],
+    considerDids: ['DI-MGMT-82001A', 'DI-IPSC-81431A', 'DI-IPSC-81442A', 'DI-SCRE-82505'],
+    appliedTemplates: [
+      { label: 'Agile Software & DevSecOps (SWP)', href: '/templates/agile-software-devsecops?pathway=swp' },
+      { label: 'Cloud Migration & Modernization (SWP)', href: '/templates/cloud-migration-modernization?pathway=swp' },
+      { label: 'Cybersecurity, RMF & cATO (cATO)', href: '/templates/cybersecurity-rmf-ato?pathway=cato' },
+    ],
+  },
+  {
+    id: 'far-37-6-pbsa',
+    code: 'FAR Subpart 37.6',
+    title: 'Performance-Based Services Acquisition (PBSA)',
+    date: 'Active FAR / DoDI 5000.74',
+    authority: 'Statute / FAR',
+    category: 'Acquisition & Sustainment',
+    summary:
+      'Mandates outcome-based Performance Work Statements (PWS) as the default for federal services — pairing measurable Acceptable Quality Levels (AQLs) in a PRS with a standalone unilateral Government QASP (FAR 46.4) and Non-Personal Services guardrails (FAR 37.104).',
+    whatToPutInSow: [
+      'Write every Section 3.0 task as a measurable outcome ("what"), never a labor-hour staffing directive ("how"), and map each KPI to a PRS row with an objective AQL and incentive/disincentive.',
+      'Keep the QASP as a separate unilateral Government surveillance plan outside the bilateral contract so surveillance methods can adapt without contract mods.',
+      'For SETA/A&AS advisory support, include explicit FAR 37.104 Non-Personal Services boundaries and FAR 9.5 OCI firewall clauses.',
+    ],
+    considerDids: ['DI-MGMT-81991', 'DI-SESS-80255B', 'DI-MGMT-82273'],
+    appliedTemplates: [
+      { label: 'CLS & Fleet Availability PBL (PWS)', href: '/templates/cls-pbl-fleet-sustainment' },
+      { label: 'Depot MRO & Sustainment (PWS)', href: '/templates/depot-mro-sustainment' },
+      { label: 'IT Managed Services & NOC/SOC (PWS)', href: '/templates/it-managed-services' },
+      { label: 'Engineering & Advisory / SETA (SOW)', href: '/templates/engineering-advisory' },
+    ],
+  },
+  {
+    id: 'mil-hdbk-516c',
+    code: 'MIL-HDBK-516C',
+    title: 'Airworthiness Certification Criteria',
+    date: 'Dec 2014 (Active)',
+    authority: 'Engineering Guidebook',
+    category: 'T&E & M&S',
+    summary:
+      'Comprehensive DoD airworthiness criteria covering flight systems, structures, propulsion, avionics, software (DO-178C / DAL), cybersecurity, and A-Kit/B-Kit platform modifications required to earn Military Flight Release (MFR) or Military Type Certificate (MTC).',
+    whatToPutInSow: [
+      'Require a tailored Airworthiness Certification Basis (ACB) and Compliance Matrix agreed with the Service Airworthiness Authority (TAA) before PDR.',
+      'Clearly separate A-Kit permanent airframe/vehicle modification qualification from B-Kit removable mission payload certification and GFP/Bailment liability.',
+      'Bind software safety criticality levels (DAL A–D) and flight-test safety release packages (SSHA) to gate exit criteria prior to first flight.',
+    ],
+    considerDids: ['DI-SAFT-80101D', 'DI-NDTI-80566A', 'DI-NDTI-80809B', 'DI-SESS-81248B'],
+    appliedTemplates: [
+      { label: 'Platform Mod & A/B-Kit Integration (SOW)', href: '/templates/platform-modification-integration' },
+      { label: 'Autonomous / Unmanned Systems (SOO · PWS)', href: '/templates/autonomous-unmanned-systems' },
+      { label: 'Independent V&V & Certification (SOW)', href: '/templates/independent-vv-testing' },
+    ],
+  },
+  {
+    id: 'mil-std-1540e',
+    code: 'MIL-STD-1540E',
+    title: 'Product Verification Requirements for Launch, Upper Stage & Space Vehicles',
+    date: 'Active Standard',
+    authority: 'Directive / Manual',
+    category: 'T&E & M&S',
+    summary:
+      'Governs space vehicle and payload environmental qualification and acceptance testing (thermal-vacuum, acoustic, pyroshock, random vibration, EMC), parts/materials/processes (PMP) radiation assurance, and Pre-Ship Review (PSR) readiness.',
+    whatToPutInSow: [
+      'Tailor qualification vs. protoflight vs. acceptance test margins explicitly to the mission risk class (Class A–D / DoD Space Risk Classification) to avoid over-testing tactical smallsats.',
+      'Require radiation hardness assurance (TID/SEE) part screening, cleanliness/outgassing compliance, and Orbital Debris Assessment Report (ODAR) / End-of-Life passivation verification.',
+      'Tie final payment holdback (e.g., 10–15%) to successful On-Orbit Checkout (OOC) verification rather than factory dock delivery alone.',
+    ],
+    considerDids: ['DI-NDTI-80566A', 'DI-NDTI-80809B', 'DI-SESS-81000F', 'DI-SESS-81248B'],
+    appliedTemplates: [
+      { label: 'Space Systems & Payload Integration (SOW · PWS)', href: '/templates/space-systems-payload' },
+      { label: 'Clean-Sheet System Development (SOO · SOW)', href: '/templates/new-system-development' },
     ],
   },
 ];

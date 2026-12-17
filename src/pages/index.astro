@@ -5,8 +5,33 @@ import ClauseMorph from '../components/ClauseMorph.astro';
 const flagshipCards = [
   {
     domain: 'Hardware Engineering',
+    title: 'Clean-Sheet System Development',
+    formats: ['SOO', 'SOW'],
+    pathways: 'MCA · MTA · OTA',
+    desc: 'End-to-end TMRR → EMD development with MOSA open interfaces, Digital Engineering ASoT, and switchable MCA/MTA/OTA governance.',
+    href: '/templates/new-system-development',
+  },
+  {
+    domain: 'Rapid Acquisition',
+    title: 'MTA Rapid Prototyping',
+    formats: ['SOO', 'PWS'],
+    pathways: 'DoDI 5000.80',
+    desc: 'PM-tailored Decision Gates, waived JCIDS/SEMP/EVMS overhead, living DAL + Open ICDs, and Residual Operational Capability exit criteria.',
+    href: '/templates/mta-rapid-prototyping',
+  },
+  {
+    domain: 'Non-FAR Prototyping',
+    title: 'OTA Prototype Agreement',
+    formats: ['SOO', 'PWS'],
+    pathways: '10 U.S.C. § 4022',
+    desc: 'Fixed-Price Payable Milestones, AO/AOR governance, custom IP articles, and upfront § 4022(f) non-competitive follow-on production.',
+    href: '/templates/ota-prototype',
+  },
+  {
+    domain: 'Hardware Engineering',
     title: 'Hardware Subsystem Redesign',
     formats: ['SOO', 'SOW', 'PWS'],
+    pathways: 'MCA · MTA · OTA',
     desc: 'Form-Fit-Function obsolescence redesign with stage-gate CLIN options, MIL-STD-881F WBS, and full CDRL/PRS matrices.',
     href: '/templates/hardware-redesign',
   },
@@ -14,35 +39,40 @@ const flagshipCards = [
     domain: 'Software & DevSecOps',
     title: 'Agile Software & DevSecOps',
     formats: ['SOO', 'PWS'],
-    desc: 'Cloud-native delivery with contractual Definition of Done, living Git/CI-CD deliverables, and DORA flow metrics.',
+    pathways: 'SWP · OTA · FAR 12',
+    desc: 'Cloud-native delivery with contractual Definition of Done, living Git/CI-CD deliverables, OSCAL cATO, and DORA flow metrics.',
     href: '/templates/agile-software-devsecops',
   },
   {
     domain: 'Data & AI/ML',
     title: 'Data & AI/ML Engineering',
-    formats: ['PWS'],
+    formats: ['SOO', 'PWS'],
+    pathways: 'SWP · OTA · FAR 12',
     desc: 'Golden Evaluation Sets, grounding thresholds, adversarial red-teaming, Model Cards, and zero-external-training IP clauses.',
     href: '/templates/ai-ml-engineering',
+  },
+  {
+    domain: 'Sustainment & PBL',
+    title: 'CLS & Fleet Availability PBL',
+    formats: ['PWS'],
+    pathways: 'PBSA · FAR 12',
+    desc: 'Outcome-based Operational Availability (Ao), spares pooling, DMSMS management, FRACAS, and fee-at-risk availability bands.',
+    href: '/templates/cls-pbl-fleet-sustainment',
   },
   {
     domain: 'Sustainment & MRO',
     title: 'Depot MRO & Sustainment',
     formats: ['PWS'],
-    desc: 'Asset induction, BER / Over-and-Above governance, DMSMS spares buffering, FRACAS, and Turnaround Time SLAs.',
+    pathways: 'PBSA · FAR 12',
+    desc: 'Asset induction, Found-on-Arrival / BER / Over-and-Above governance, DMSMS spares buffering, and Turnaround Time SLAs.',
     href: '/templates/depot-mro-sustainment',
-  },
-  {
-    domain: 'IT & Cloud Ops',
-    title: 'IT Managed Services & NOC/SOC',
-    formats: ['PWS'],
-    desc: '30/60/90-day transition-in, Tier 1–3 Service Desk, Priority P1–P4 response matrix, and Fee-at-Risk service credits.',
-    href: '/templates/it-managed-services',
   },
   {
     domain: 'Manufacturing',
     title: 'Build-to-Print Manufacturing',
     formats: ['SOW'],
-    desc: 'Strict configuration lock, zero unauthorized variances, AS9102 First Article Inspection (FAI/FAT), SPC, and LAT.',
+    pathways: 'MIL-STD-31000C',
+    desc: 'Strict configuration lock, zero unauthorized variances, AS9102C First Article Inspection (FAI/FAT), SPC, and LAT.',
     href: '/templates/build-to-print-manufacturing',
   },
 ];
@@ -93,7 +123,7 @@ const homeFaqJsonLd = {
       name: 'Are WorkStatement.com SOO, SOW, PWS, and WBS templates free to download in Word (.docx)?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. All 41 sanitized SOO, SOW, and PWS templates—plus 32 standalone WBS & Dictionary Word (.docx) attachments—are completely free to download in both Government (FAR/DFARS/OTA) and Commercial B2B editions with no account required.',
+        text: 'Yes. All 41 sanitized SOO, SOW, and PWS templates—plus 67 standalone WBS & Dictionary Word (.docx) attachments across all supported pathways—are completely free to download in both Government (FAR/DFARS/OTA) and Commercial B2B editions with no account required.',
       },
     },
   ],
@@ -302,8 +332,11 @@ const homeFaqJsonLd = {
               {card.desc}
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            Inspect &amp; Download →
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-emerald-600 dark:text-emerald-400">Inspect &amp; Download →</span>
+            <span class="rounded border border-indigo-200/70 bg-indigo-50/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 dark:border-indigo-900/70 dark:bg-indigo-950/40 dark:text-indigo-300">
+              {card.pathways}
+            </span>
           </div>
         </a>
       ))}

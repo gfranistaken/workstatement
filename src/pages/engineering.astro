@@ -4,7 +4,7 @@ import { ENGINEERING_REFERENCES } from '../data/engineering-standards';
 import { DID_REGISTRY } from '../data/dids';
 
 const didMap = new Map(DID_REGISTRY.map((d) => [d.did, d]));
-const categories = ['All', 'Systems & Digital Eng', 'T&E & M&S', 'Software & Cyber', 'AI & Autonomy', 'Manufacturing'] as const;
+const categories = ['All', 'Systems & Digital Eng', 'T&E & M&S', 'Software & Cyber', 'AI & Autonomy', 'Manufacturing', 'Acquisition & Sustainment'] as const;
 ---
 
 <DocsLayout
@@ -67,6 +67,8 @@ const categories = ['All', 'Systems & Digital Eng', 'T&E & M&S', 'Software & Cyb
                   'rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold',
                   ref.authority === 'Directive / Manual'
                     ? 'border-amber-300/80 bg-amber-50 text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-300'
+                    : ref.authority === 'Statute / FAR'
+                    ? 'border-indigo-300/80 bg-indigo-50 text-indigo-800 dark:border-indigo-800/70 dark:bg-indigo-950/50 dark:text-indigo-300'
                     : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300',
                 ]}
               >
